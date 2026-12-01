@@ -23,7 +23,10 @@ jobs:
       - name: Types
         run: uv run mypy src
       - name: Tests
-        run: uv run pytest -q --cov --cov-report=term-missing
+        # BUILD_PLAN §8: coverage >= 85% on solver and moscow.
+        run: >-
+          uv run pytest -q --cov=src/professor/solver --cov=src/professor/moscow
+          --cov-report=term-missing --cov-fail-under=85
       - name: Solver benchmark checks (small graphs)
         run: uv run python bench/run.py --quick --check
 
