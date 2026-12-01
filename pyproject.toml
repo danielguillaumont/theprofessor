@@ -1,0 +1,62 @@
+[project]
+name = "the-professor"
+version = "0.1.0"
+description = "Attack-path remediation planner for Active Directory and Entra ID. Plans, never executes."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+authors = [{ name = "Daniel Guillaumont" }]
+dependencies = [
+    "jsonschema>=4.21",
+    "pydantic>=2.7",
+    "pyyaml>=6.0",
+    "rustworkx>=0.15",
+    "typer>=0.12",
+]
+
+[project.scripts]
+professor = "professor.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/professor"]
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.100",
+    "mypy>=1.10",
+    "networkx>=3.3",
+    "pytest>=8.2",
+    "pytest-cov>=5.0",
+    "ruff>=0.5",
+    "types-jsonschema>=4.21",
+    "types-pyyaml>=6.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests", "bench"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "T20", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+"bench/**" = ["T20"]
+"scripts/**" = ["T20"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["src/professor"]
+branch = true

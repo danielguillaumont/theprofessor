@@ -160,7 +160,7 @@ Estimates only from collected data: principals that lose the right (direct + inh
 Do not start a phase until the previous gate passes. Each gate is checked by CI or a script in `bench/`.
 
 ### Phase 1 — The Plan (weeks 1–2)
-- [ ] Repo scaffold, uv, ruff, mypy strict, pytest, CI.
+- [x] Repo scaffold, uv, ruff, mypy strict, pytest, CI.
 - [ ] Graph model, Rio ingest for BloodHound CE JSON and OpenGraph.
 - [ ] Cost card schema, loader, 15+ cards for common AD/Entra edge kinds.
 - [ ] Seeded scenario generator; Royal Mint scenario.
