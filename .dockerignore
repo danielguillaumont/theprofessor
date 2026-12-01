@@ -1,0 +1,14 @@
+.git
+.venv
+private
+web/node_modules
+web/dist
+**/__pycache__
+.mypy_cache
+.ruff_cache
+.pytest_cache
+.hypothesis
+bench/results
+docs/media
+*.zip
+professor-plan.json
