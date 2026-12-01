@@ -107,3 +107,40 @@ export const api = {
   card: (sid: string, kind: string) =>
     call<CardOut>("GET", `/api/sessions/${sid}/cards/${encodeURIComponent(kind)}`),
 };
+
+export interface VetoIn {
+  edge_id: string;
+  reason: string;
+}
+export interface TicketOut {
+  key: string;
+  status: "planned" | "vetoed";
+  action: "remove" | "detect" | "keep";
+  title: string;
+  edge_id: string;
+  edge_kind: string;
+  src: string;
+  dst: string;
+  cost: number | null;
+  owner: string;
+  owner_label: string;
+  reason: string;
+  rule: string | null;
+  arturo: string;
+}
+export interface SolveOut {
+  budget: number;
+  spend: number;
+  solver: string;
+  optimal: boolean;
+  objective: number;
+  fixes: { edge_id: string; action: string; cost: number }[];
+  exposure_before: number;
+  exposure_after: number;
+  cheapest_before: Record<string, number | null>;
+  cheapest_after: Record<string, number | null>;
+  tickets: TicketOut[];
+}
+
+export const solve = (sid: string, budget: number, vetoes: VetoIn[]) =>
+  call<SolveOut>("POST", `/api/sessions/${sid}/solve`, { budget, solver: "exact", vetoes });

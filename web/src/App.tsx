@@ -1,7 +1,17 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
-import { api, type CardOut, type EdgeOut, type GraphOut, type Persona, type PlanOut, type Session } from "./api";
+import {
+  api,
+  type CardOut,
+  type EdgeOut,
+  type GraphOut,
+  type Persona,
+  type PlanOut,
+  type Session,
+  type SolveOut,
+} from "./api";
+import { Endgame } from "./Endgame";
 import { GraphView, shortName } from "./GraphView";
 
 interface Banner {
@@ -22,6 +32,9 @@ export function App() {
   const [banners, setBanners] = useState<Banner[]>([]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [mode, setMode] = useState<"heist" | "endgame">("heist");
+  const [endgame, setEndgame] = useState<SolveOut | null>(null);
+  const [fullCut, setFullCut] = useState(0);
 
   useEffect(() => {
     (async () => {
@@ -31,12 +44,21 @@ export function App() {
       setSession(s);
       setGraph(g);
       setPlan(p);
+      setFullCut(Math.ceil(p.containment.cost ?? 0));
     })().catch((e: unknown) => setError(String(e)));
   }, []);
 
   const edges = useMemo(() => new Map(graph?.edges.map((e) => [e.id, e]) ?? []), [graph]);
   const names = useMemo(() => new Map(graph?.nodes.map((n) => [n.id, n.name]) ?? []), [graph]);
-  const fixed = useMemo(() => new Set(plan?.fixes ?? []), [plan]);
+  const fixed = useMemo(
+    () =>
+      new Set(
+        mode === "heist"
+          ? (plan?.fixes ?? [])
+          : (endgame?.fixes.filter((f) => f.action === "remove").map((f) => f.edge_id) ?? []),
+      ),
+    [plan, mode, endgame],
+  );
   const label = (id: string) => (id === "T0" ? "TIER ZERO" : shortName(names.get(id) ?? id));
 
   const announce = useCallback((text: string) => {
@@ -109,7 +131,7 @@ export function App() {
         <section className="board">
           <GraphView
             data={graph}
-            routes={plan.routes}
+            routes={mode === "heist" ? plan.routes : []}
             active={active}
             fixed={fixed}
             onEdgeClick={openCard}
@@ -132,6 +154,27 @@ export function App() {
           </div>
         </section>
         <aside>
+          <nav className="modes">
+            <button className={mode === "heist" ? "on" : ""} onClick={() => setMode("heist")}>
+              Heist
+            </button>
+            <button
+              className={mode === "endgame" ? "on" : ""}
+              onClick={() => setMode("endgame")}
+              data-testid="mode-endgame"
+            >
+              Endgame · tickets
+            </button>
+          </nav>
+          {mode === "endgame" ? (
+            <Endgame
+              sessionId={session.id}
+              personas={personas}
+              maxBudget={fullCut}
+              onPlan={setEndgame}
+            />
+          ) : (
+          <>
           <div className="metrics">
             <div>
               <span className="k">Exposure</span>
@@ -234,6 +277,8 @@ export function App() {
               </button>
             )}
           </div>
+          </>
+          )}
           {error && <div className="error">{error}</div>}
         </aside>
       </main>

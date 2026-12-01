@@ -82,6 +82,7 @@ class PlanState(BaseModel):
     signins: InputFile | None = None
     vetoes: list[VetoRecord] = Field(default_factory=list)
     overrides: dict[str, dict[str, int | float | bool | str]] = Field(default_factory=dict)
+    owners: dict[str, str] = Field(default_factory=dict)
     plan: PlanRecord | None = None
 
 
@@ -226,6 +227,14 @@ class Workspace:
             counts = load_signins_csv(Path(self.state.signins.path), self.graph).counts
         overrides: dict[str, Value] = dict(self.state.overrides.get(edge_id, {}))
         return estimate_impact(self.graph, edge_id, counts, overrides or None)
+
+    def assign(self, edge_id: str, owner: str) -> None:
+        """Record who owns the change to ``edge_id`` (Lisbon tickets)."""
+        if not self.graph.has_edge(edge_id):
+            raise ProfessorError(f"unknown edge {edge_id}")
+        if not owner.strip():
+            raise ProfessorError("owner must not be empty")
+        self.state.owners[edge_id] = owner.strip()
 
     def override(self, edge_id: str, field: str, value: Value) -> Impact:
         """Record an admin override for one Arturo field and return the updated impact."""

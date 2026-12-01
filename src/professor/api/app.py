@@ -1,4 +1,4 @@
-"""FastAPI app: load a scenario, list paths, apply fixes, re-plan.
+"""FastAPI app: load a scenario, list paths, apply fixes, re-plan, budget solve with vetoes.
 
 The API only reads shipped scenario and card files and answers requests. It makes no outbound
 network calls and never touches a directory or target system.
@@ -14,6 +14,7 @@ from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from professor import __version__
+from professor.api.endgame import solve_session
 from professor.api.layout import layered_layout
 from professor.api.schemas import (
     CardOut,
@@ -33,6 +34,8 @@ from professor.api.schemas import (
     ScenarioOut,
     SessionIn,
     SessionOut,
+    SolveIn,
+    SolveOut,
 )
 from professor.api.session import Session, SessionNotFoundError, SessionStore
 from professor.errors import ProfessorError
@@ -209,6 +212,10 @@ def create_app(store: SessionStore | None = None, static_dir: Path | None = None
         s = sessions.get(sid)
         s.undo()
         return plan_of(s)
+
+    @app.post("/api/sessions/{sid}/solve")
+    def solve(sid: str, body: SolveIn) -> SolveOut:
+        return solve_session(sessions.get(sid), body)
 
     @app.get("/api/sessions/{sid}/cards/{kind}")
     def card(sid: str, kind: str) -> CardOut:

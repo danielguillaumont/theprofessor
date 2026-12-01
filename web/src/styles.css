@@ -95,3 +95,24 @@ aside {
 .card td { padding: 2px 12px 2px 0; }
 .card p { font-size: 13px; }
 .card a { color: #8a2b1f; }
+
+/* Endgame + Lisbon tickets */
+.modes { display: flex; gap: 6px; margin-bottom: 10px; }
+.modes button { flex: 1; background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 6px 8px; font: inherit; cursor: pointer; }
+.modes button.on { color: var(--ink); border-color: var(--cyan); }
+.endgame .budget { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 10px; }
+.endgame .budget input { width: 100%; accent-color: var(--cyan); }
+.endgame table.routes { width: 100%; font-size: 12px; margin: 6px 0 12px; border-collapse: collapse; }
+.endgame table.routes td { padding: 2px 4px; }
+.ticket { border: 1px solid var(--line); border-left: 3px solid var(--cyan); padding: 8px 10px; margin: 8px 0; font-size: 12px; }
+.ticket.detect { border-left-color: #f9a825; }
+.ticket.vetoed { border-left-color: var(--muted); opacity: 0.85; }
+.ticket .head { display: flex; gap: 8px; font-family: var(--type); }
+.ticket .head .action { text-transform: uppercase; letter-spacing: 0.08em; }
+.ticket .head .cost { margin-left: auto; }
+.ticket .title { margin: 4px 0; font-weight: 600; }
+.ticket .owner em { color: var(--muted); font-style: normal; }
+.ticket .why, .ticket .rule, .ticket .arturo { color: var(--muted); margin-top: 3px; }
+.ticket button.veto, .veto-form button { margin-top: 6px; background: transparent; color: var(--red); border: 1px solid currentColor; padding: 2px 8px; font: inherit; cursor: pointer; }
+.veto-form { display: flex; gap: 6px; margin-top: 6px; }
+.veto-form input { flex: 1; background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 3px 6px; font: inherit; }

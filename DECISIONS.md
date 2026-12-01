@@ -215,3 +215,19 @@ each. Newest at the bottom.
       with `E-NNNN`, and input paths with `input-N`. It drops veto reasons and string-valued
       overrides entirely, because free text can hold names that no mapping would catch. A test
       checks that no node name or id from the graph survives in any format.
+
+25. **Lisbon change tickets: owners and the UI view.**
+    - *No ownership data in the inputs.* BloodHound exports do not say which team owns an
+      object. Each ticket therefore shows an admin-assigned owner (`professor tickets --assign
+      EDGE=OWNER`, saved in the planning state) or, failing that, a suggested team derived from
+      the target object's kind. The suggestion is labelled `estimate`, the same convention
+      Arturo uses.
+    - *Reasons* are generated from the plan: which personas' cheapest routes cross the edge,
+      and the plan's effect on every persona's cheapest route. For a vetoed fix the reason is
+      the admin's own.
+    - *View.* `POST /api/sessions/{sid}/solve` takes a budget, vetoes and owners, and returns the
+      plan and its tickets. It is stateless: the same request gives the same answer. The Heist
+      Board gained an "Endgame · tickets" mode: a budget slider, exposure and route costs before
+      and after, ticket cards, and a veto box that re-solves. This also gives the UI demo steps 4
+      and 6 (budget solve; veto with Arturo, after which the kept edge becomes a detection).
+      Checked in a real browser with Playwright.

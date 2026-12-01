@@ -187,7 +187,7 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 ### Phase 4 — The Getaway (weeks 7–8)
 - [x] Denver: Sigma rules with positive/negative samples; compile to KQL; tests.
 - [x] Exports: Attack Flow (STIX 2.1), ATT&CK Navigator layer, Markdown report, redaction mode.
-- [ ] Change tickets view (Lisbon).
+- [x] Change tickets view (Lisbon).
 - [ ] Bank of Spain scenario.
 - [ ] Public site with Pyodide demo + conformance tests.
 - [ ] Threat model, README, 5-minute demo video.

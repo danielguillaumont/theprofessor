@@ -240,9 +240,10 @@ def arturo(
 
 
 def _register_extra_commands() -> None:
-    from professor import cli_denver
+    from professor import cli_denver, cli_lisbon
 
     cli_denver.register(app)
+    cli_lisbon.register(app)
 
 
 _register_extra_commands()

@@ -1,5 +1,7 @@
 """Pydantic models for the API's requests and responses."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -161,3 +163,60 @@ class CardOut(BaseModel):
     rationale: str
     sources: list[dict[str, str]]
     is_default: bool
+
+
+class VetoIn(BaseModel):
+    """A rejected fix and the admin's reason."""
+
+    edge_id: str = Field(min_length=1)
+    reason: str = Field(min_length=1)
+
+
+class SolveIn(BaseModel):
+    """Budget solve with vetoes and assigned owners (the Endgame and Lisbon views)."""
+
+    budget: float = Field(ge=0)
+    solver: Literal["exact", "double-oracle"] = "exact"
+    vetoes: list[VetoIn] = Field(default_factory=list)
+    owners: dict[str, str] = Field(default_factory=dict)
+
+
+class PlannedFixOut(BaseModel):
+    edge_id: str
+    action: str
+    cost: float
+
+
+class TicketOut(BaseModel):
+    """A Lisbon change ticket."""
+
+    key: str
+    status: str
+    action: str
+    title: str
+    edge_id: str
+    edge_kind: str
+    src: str
+    dst: str
+    cost: float | None
+    owner: str
+    owner_label: str
+    reason: str
+    rule: str | None
+    arturo: str
+
+
+class SolveOut(BaseModel):
+    """The budget plan, its effect, and the change tickets."""
+
+    budget: float
+    spend: float
+    solver: str
+    optimal: bool
+    objective: float
+    fixes: list[PlannedFixOut]
+    exposure_before: float
+    exposure_after: float
+    cheapest_before: dict[str, float | None]
+    cheapest_after: dict[str, float | None]
+    tickets: list[TicketOut]

@@ -41,6 +41,7 @@ uv run professor veto <edge_id> --reason "..."             # lock, log, show Art
 uv run professor arturo <edge_id> [--set field=value]       # impact estimates / admin overrides
 uv run professor detections [--kind DCSync] [--kql]        # Sigma rules (Denver) and their KQL
 uv run professor export markdown|attack-flow|navigator [--redact] [--out F]  # plan exports
+uv run professor tickets [--format text|markdown|csv] [--assign EDGE=OWNER] [--redact]  # Lisbon
 docker compose up                # API + UI with Royal Mint loaded
 uv run professor serve --ui web/dist  # API on 127.0.0.1:8000 (+ built UI)
 cd web && npm ci && npm run dev  # front end (proxies /api to :8000)
