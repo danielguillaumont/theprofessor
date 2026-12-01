@@ -101,3 +101,21 @@ each. Newest at the bottom.
     any fixed plan. SCIP solution hints were tried first, but OR-Tools 9.15's SCIP fails the
     re-solve with `INVALIDCALL` (-8) on a 1k-node graph, so hints are not used. `bench/run.py
     --check` now fails if the double oracle does not converge on the small CI graphs.
+
+18. **Robust mode details (§6.3).**
+    - *What gets sampled:* "N cost tables" means one draw per card (edge kind), applied to every
+      edge of that kind, because the uncertainty is in the card's estimate. Each of effort, noise
+      and reliability is Latin hypercube sampled uniformly over the card's [low, high].
+    - *How the two objectives choose:* they pick among the nominal plan plus the 19 most frequent
+      sample-optimal plans, each scored on every sample. This is not a full sample-average MIP,
+      whose size grows with N and would not scale to 2,000 samples on large graphs.
+    - *Comparable scores:* all samples share one big-M per persona, computed from every card's
+      worst case.
+    - *Breaking samples:* "the samples that broke any rejected fix" means, for each nominal fix
+      the robust plan drops, the indices of the samples whose optimum left it out. Those samples
+      can be regenerated from the seed.
+    - *Royal Mint shows no unstable fix:* at every whole budget from 1 to 22 admin-hours, with 100
+      samples, every nominal fix has stability ≥ 0.6. Its chokepoints (DCSync, the delegation
+      edge) stay optimal across the card ranges. Demo step 5 ("one fix turns amber and is
+      swapped") therefore cannot be shown honestly on Royal Mint. It needs a scenario where it
+      actually happens; see PROGRESS.md.

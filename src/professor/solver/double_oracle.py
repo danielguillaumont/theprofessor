@@ -190,8 +190,13 @@ def solve_double_oracle(
     time_limit_s: float = 60.0,
     max_iterations: int = 10_000,
     backend: str = "SCIP",
+    route_pool: dict[str, set[tuple[str, ...]]] | None = None,
 ) -> Plan:
     """Solve ``problem`` by double oracle. ``optimal`` is True when the bounds met.
+
+    ``route_pool`` (persona -> routes, as planning edge ids) seeds the master and receives every
+    route found, so related problems on the same planning graph (robust-mode samples) can warm
+    start each other.
 
     Each iteration solves one small MIP and ``P`` Dijkstra runs; the number of iterations is at
     most the number of distinct simple routes but is small in practice. When optimality is
@@ -210,6 +215,10 @@ def solve_double_oracle(
     lower = _value(problem, responses)
     if not _add_routes(master, responses):
         return evaluate(problem, [], solver=SOLVER_NAME, optimal=True, bound=lower, oracle=oracle)
+    if route_pool:
+        for key in problem.personas.keys:
+            for route in sorted(route_pool.get(key, ())):
+                master.add_route(key, route)
 
     upper = float("inf")
     iterations = 0
@@ -237,6 +246,9 @@ def solve_double_oracle(
 
     if proven:
         best = _polish(problem, master, oracle, best, lower, deadline)
+    if route_pool is not None:
+        for key, routes in master.routes.items():
+            route_pool.setdefault(key, set()).update(routes)
     return evaluate(
         problem,
         best,

@@ -39,6 +39,7 @@ from professor.scenario import load_spec  # noqa: E402
 from professor.solver.double_oracle import solve_double_oracle  # noqa: E402
 from professor.solver.exact import solve_exact  # noqa: E402
 from professor.solver.problem import Plan, Problem, fix_options, prepare  # noqa: E402
+from professor.solver.robust import solve_robust  # noqa: E402
 
 RESULTS_JSON = ROOT / "bench" / "results" / "solvers.json"
 RESULTS_MD = ROOT / "bench" / "RESULTS.md"
@@ -133,6 +134,66 @@ def run_case(name: str, solvers: list[str], limit: float) -> list[Row]:
     return rows
 
 
+@dataclass
+class RobustRow:
+    case: str
+    budget: float
+    objective: str
+    samples: int
+    seed: int
+    candidates: int
+    nominal_fixes: int
+    robust_fixes: int
+    swapped: bool
+    mean_stability: float
+    min_nominal_stability: float
+    mean_value: float
+    worst_value: float
+    nominal_mean_value: float
+    nominal_worst_value: float
+    runtime_s: float
+
+
+def run_robust(name: str, samples: int, limit: float) -> list[RobustRow]:
+    """Robust mode at half the min-cut budget, both objectives."""
+    graph = build_case(name)
+    cards = load_card_set(default_cards_dir())
+    starts = graph.principal_ids()
+    budget = round(min_cut(prune_to_tier_zero(graph), starts).cost * 0.5, 3)
+    problem = prepare(graph, starts, load_personas(), budget, fix_options(graph, cards))
+    rows = []
+    for objective in ("average", "worst"):
+        logging.info(
+            "robust %s budget=%s objective=%s samples=%d", name, budget, objective, samples
+        )
+        t0 = time.perf_counter()
+        r = solve_robust(
+            problem, cards, samples=samples, seed=SEED, objective=objective, time_limit_s=limit
+        )
+        nominal_stab = list(r.fix_stability(r.nominal).values())
+        rows.append(
+            RobustRow(
+                case=name,
+                budget=budget,
+                objective=objective,
+                samples=samples,
+                seed=SEED,
+                candidates=r.candidates,
+                nominal_fixes=len(r.nominal.fixes),
+                robust_fixes=len(r.plan.fixes),
+                swapped=r.plan.key() != r.nominal.key(),
+                mean_stability=round(r.mean_stability, 4),
+                min_nominal_stability=round(min(nominal_stab, default=1.0), 4),
+                mean_value=round(r.mean_value, 4),
+                worst_value=round(r.worst_value, 4),
+                nominal_mean_value=round(r.nominal_mean_value, 4),
+                nominal_worst_value=round(r.nominal_worst_value, 4),
+                runtime_s=round(time.perf_counter() - t0, 2),
+            )
+        )
+    return rows
+
+
 def environment() -> dict[str, Any]:
     try:
         commit = subprocess.run(
@@ -156,7 +217,7 @@ def environment() -> dict[str, Any]:
     }
 
 
-def to_markdown(env: dict[str, Any], rows: list[Row]) -> str:
+def to_markdown(env: dict[str, Any], rows: list[Row], robust: list[RobustRow]) -> str:
     lines = [
         START,
         "## Solver benchmarks",
@@ -229,6 +290,7 @@ def main() -> int:
     ap.add_argument("--time-limit", type=float, default=60.0)
     ap.add_argument("--quick", action="store_true", help="Royal Mint and 1k only, no file output")
     ap.add_argument("--check", action="store_true", help="exit 1 on regressions")
+    ap.add_argument("--robust-samples", type=int, default=2000, help="0 skips robust mode")
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
 
@@ -236,6 +298,11 @@ def main() -> int:
     cases = ["royal-mint", *(f"scaled-{s}" for s in sizes)]
     solvers = [s for s in args.solvers.split(",") if s]
     rows = [row for case in cases for row in run_case(case, solvers, args.time_limit)]
+    robust = (
+        run_robust("royal-mint", args.robust_samples, args.time_limit)
+        if not args.quick and args.robust_samples > 0
+        else []
+    )
     env = environment()
     for r in rows:
         print(
@@ -249,7 +316,7 @@ def main() -> int:
             json.dumps({"environment": env, "rows": [asdict(r) for r in rows]}, indent=2) + "\n",
             encoding="utf-8",
         )
-        write_markdown(to_markdown(env, rows))
+        write_markdown(to_markdown(env, rows, robust))
     if args.check:
         failures = check(rows)
         for f in failures:
