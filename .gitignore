@@ -16,3 +16,6 @@ web/dist/
 # Real BloodHound exports must never be committed (CLAUDE.md hard rule 4).
 private/
 *.zip
+
+# Planning state (may reference real input files)
+professor-plan.json

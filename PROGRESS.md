@@ -6,13 +6,19 @@
   (GIF in README, run log in bench/phase2/).
 
 ## Current
-- Phase 3 — The Endgame: exact MIP solver.
+- Phase 3 — The Endgame. Done: exact MIP, double oracle, robust mode. Next: veto loop + Arturo,
+  Hypothesis properties, benchmarks (1k/10k/100k, IJCAI 2024 comparison), gate.
 
 ## For you to decide when you're back
 - **Raw SharpHound parity.** Ingesting raw SharpHound files misses edges that BloodHound CE
   derives in post-processing (AD CS ESC paths, ClaimSpecialIdentity, ...): 37 vs 50 principals
   reaching Tier Zero on the CE sample data. Exporting from CE and ingesting that JSON matches
   exactly. Reimplementing CE post-processing is not in BUILD_PLAN; tell me if you want it.
+
+- **Robust-mode demo step.** The demo script (§10 step 5) wants "one fix turns amber and is
+  swapped". On Royal Mint no fix is unstable at any budget (DECISIONS 18), so that step can't be
+  shown honestly there. I'll check whether Bank of Spain (Phase 4) produces it naturally. If it
+  doesn't, the options are to drop the step or to add a scenario with a genuinely uncertain card.
 
 Decisions taken on your behalf are in DECISIONS.md.
 

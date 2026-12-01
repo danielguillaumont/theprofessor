@@ -179,7 +179,7 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 - [x] Exact MIP solver.
 - [x] Double-oracle solver.
 - [x] Robust mode with stability scores.
-- [ ] Veto loop + Arturo estimates.
+- [x] Veto loop + Arturo estimates.
 - [ ] Hypothesis property tests (see §8).
 - [ ] Benchmarks at 1k / 10k / 100k nodes vs exact and vs the IJCAI 2024 published code on the same graphs.
 - **Gate:** optimality gap and runtimes published in `bench/RESULTS.md` and checked in CI on small graphs.

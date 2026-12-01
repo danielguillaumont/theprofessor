@@ -119,3 +119,16 @@ each. Newest at the bottom.
       edge) stay optimal across the card ranges. Demo step 5 ("one fix turns amber and is
       swapped") therefore cannot be shown honestly on Royal Mint. It needs a scenario where it
       actually happens; see PROGRESS.md.
+
+19. **Veto loop state and Arturo semantics (§6.4, §6.7).**
+    - *State file:* `professor plan` writes `professor-plan.json` (gitignored), which `veto` and
+      `arturo` re-read. "Re-solves from last state" means re-solving with every recorded veto.
+      The state stores input SHA-256 hashes and the card-set hash. A re-solve refuses to run if
+      either changed, because silently planning on different data would make plans
+      irreproducible.
+    - *"Principals that lose the right":* the edge's source principal plus every enabled
+      principal that inherits from it through MemberOf/AZMemberOf, transitively. The exception
+      is `HasSession`, where the affected principal is the signed-in user (the edge's target).
+      "Tier Zero touch" means the source or target is Tier Zero.
+    - *Sign-in CSV:* columns `principal,sign_ins`. Activity fields appear only when a CSV was
+      imported; absent is never reported as zero.
