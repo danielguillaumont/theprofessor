@@ -1,0 +1,17 @@
+edge_kind: AZOwns
+card_version: 1
+effort:      {low: 1, typical: 2, high: 3}
+noise:       {low: 2, typical: 4, high: 6}
+reliability: {low: 0.8, typical: 0.95, high: 1}
+removal_cost: {typical: 1, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 2, unit: admin_hours}
+rationale: >
+  Owners of apps, service principals or groups can add credentials or members. The abuse
+  depends on the target type.
+sources:
+  - title: "BloodHound documentation: AZOwns edge"
+    url: https://bloodhound.specterops.io/resources/edges/az-owns
+  - title: "Microsoft Learn: Microsoft Entra audit log activity reference"
+    url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities

@@ -1,0 +1,16 @@
+edge_kind: SyncedToEntraUser
+card_version: 1
+effort:      {low: 0.5, typical: 1, high: 2}
+noise:       {low: 1, typical: 2, high: 4}
+reliability: {low: 0.5, typical: 0.8, high: 1}
+removal_cost: {typical: 8, unit: admin_hours}
+detectable: false
+rationale: >
+  With password hash sync the on-premises password also works in Entra, so owning the AD
+  account usually means owning the cloud one. MFA and Conditional Access reduce reliability.
+  The fix is cloud-only admin accounts, a larger change.
+sources:
+  - title: "BloodHound documentation: SyncedToEntraUser edge"
+    url: https://bloodhound.specterops.io/resources/edges/synced-to-entra-user
+  - title: "MITRE ATT&CK T1078.004: Valid Accounts: Cloud Accounts"
+    url: https://attack.mitre.org/techniques/T1078/004/

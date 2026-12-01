@@ -1,0 +1,17 @@
+edge_kind: SQLAdmin
+card_version: 1
+effort:      {low: 2, typical: 3, high: 5}
+noise:       {low: 2, typical: 4, high: 6}
+reliability: {low: 0.6, typical: 0.8, high: 0.95}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  SQL sysadmin can usually run OS commands through the database engine as the service
+  account. Feature availability varies, so reliability is moderate.
+sources:
+  - title: "BloodHound documentation: SQLAdmin edge"
+    url: https://bloodhound.specterops.io/resources/edges/sql-admin
+  - title: "MITRE ATT&CK T1505.001: Server Software Component: SQL Stored Procedures"
+    url: https://attack.mitre.org/techniques/T1505/001/

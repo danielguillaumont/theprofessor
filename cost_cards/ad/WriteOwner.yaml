@@ -1,0 +1,17 @@
+edge_kind: WriteOwner
+card_version: 1
+effort:      {low: 3, typical: 4, high: 6}
+noise:       {low: 3, typical: 6, high: 9}
+reliability: {low: 0.7, typical: 0.9, high: 1}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 4
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Taking ownership, then rewriting the DACL, then abusing it is three steps. Owner and DACL
+  changes both log 5136 when auditing is on.
+sources:
+  - title: "BloodHound documentation: WriteOwner edge"
+    url: https://bloodhound.specterops.io/resources/edges/write-owner
+  - title: "Microsoft Learn: event 5136, a directory service object was modified"
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136

@@ -1,0 +1,17 @@
+edge_kind: AllExtendedRights
+card_version: 1
+effort:      {low: 1, typical: 2, high: 3}
+noise:       {low: 3, typical: 5, high: 8}
+reliability: {low: 0.7, typical: 0.9, high: 1}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 4
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Grants password reset on users, LAPS reads on computers and replication on domains. The
+  abuse depends on the target type, so the range is wide.
+sources:
+  - title: "BloodHound documentation: AllExtendedRights edge"
+    url: https://bloodhound.specterops.io/resources/edges/all-extended-rights
+  - title: "Microsoft Learn: event 4662, an operation was performed on an object"
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4662

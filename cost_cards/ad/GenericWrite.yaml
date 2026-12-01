@@ -1,0 +1,18 @@
+edge_kind: GenericWrite
+card_version: 1
+effort:      {low: 2, typical: 3, high: 5}
+noise:       {low: 2, typical: 4, high: 7}
+reliability: {low: 0.6, typical: 0.85, high: 1}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 4
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Write access to attributes enables targeted Kerberoasting, a logon script or shadow
+  credentials. Each route takes more setup than a reset and some depend on cracking or
+  PKINIT support, so effort is higher and reliability lower than GenericAll.
+sources:
+  - title: "BloodHound documentation: GenericWrite edge"
+    url: https://bloodhound.specterops.io/resources/edges/generic-write
+  - title: "Microsoft Learn: event 5136, a directory service object was modified"
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136

@@ -1,0 +1,14 @@
+edge_kind: Contains
+card_version: 1
+effort:      {low: 2, typical: 3, high: 5}
+noise:       {low: 2, typical: 4, high: 7}
+reliability: {low: 0.7, typical: 0.85, high: 1}
+removal_cost: {typical: 6, unit: admin_hours}
+detectable: false
+rationale: >
+  Control of an OU or container lets the attacker add an inheritable ACE that applies to its
+  children, then wait for it to propagate. Fixing it means moving objects or blocking
+  inheritance, which is disruptive, so removal is priced high.
+sources:
+  - title: "BloodHound documentation: Contains edge"
+    url: https://bloodhound.specterops.io/resources/edges/contains

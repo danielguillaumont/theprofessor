@@ -1,0 +1,20 @@
+edge_kind: AdminTo
+card_version: 1
+effort:      {low: 1, typical: 2, high: 3}
+noise:       {low: 3, typical: 5, high: 8}
+reliability: {low: 0.7, typical: 0.9, high: 1}
+removal_cost: {typical: 3, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Local admin gives remote execution over SMB, WMI or services. Network logons and service
+  installs are logged by default, and EDR often flags remote service creation. Removing
+  local admin rights usually means a GPO or LAPS change, priced at three hours.
+sources:
+  - title: "BloodHound documentation: AdminTo edge"
+    url: https://bloodhound.specterops.io/resources/edges/admin-to
+  - title: "MITRE ATT&CK T1021.002: Remote Services: SMB/Windows Admin Shares"
+    url: https://attack.mitre.org/techniques/T1021/002/
+  - title: "MITRE ATT&CK T1569.002: System Services: Service Execution"
+    url: https://attack.mitre.org/techniques/T1569/002/

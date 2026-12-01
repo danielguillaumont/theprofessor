@@ -1,0 +1,19 @@
+edge_kind: AZMGGrantAppRoles
+card_version: 1
+effort:      {low: 1, typical: 2, high: 3}
+noise:       {low: 3, typical: 5, high: 8}
+reliability: {low: 0.9, typical: 0.95, high: 1}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 2, unit: admin_hours}
+rationale: >
+  Lets a service principal grant itself any Graph app role, including RoleManagement, which
+  leads to Global Administrator.
+sources:
+  - title: "BloodHound documentation: AZMGGrantAppRoles edge"
+    url: https://bloodhound.specterops.io/resources/edges/az-mg-grant-app-roles
+  - title: "MITRE ATT&CK T1098.003: Account Manipulation: Additional Cloud Roles"
+    url: https://attack.mitre.org/techniques/T1098/003/
+  - title: "Microsoft Learn: Microsoft Entra audit log activity reference"
+    url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities

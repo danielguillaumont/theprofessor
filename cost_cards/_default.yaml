@@ -1,0 +1,15 @@
+edge_kind: _default
+card_version: 1
+effort:      {low: 1, typical: 3, high: 6}
+noise:       {low: 1, typical: 4, high: 8}
+reliability: {low: 0.5, typical: 0.8, high: 1}
+removal_cost: {typical: 4, unit: admin_hours}
+detectable: false
+rationale: >
+  Fallback for edge kinds without their own card, including custom OpenGraph kinds. The
+  ranges are deliberately wide and mid-scale so an unpriced edge is neither treated as free
+  nor as impossible. Every plan lists the kinds that fell back to this card so they can be
+  priced properly.
+sources:
+  - title: "BloodHound documentation: edges reference"
+    url: https://bloodhound.specterops.io/resources/edges/overview

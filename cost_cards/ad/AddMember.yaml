@@ -1,0 +1,19 @@
+edge_kind: AddMember
+card_version: 1
+effort:      {low: 1, typical: 1, high: 2}
+noise:       {low: 3, typical: 6, high: 8}
+reliability: {low: 0.9, typical: 0.95, high: 1}
+removal_cost: {typical: 1, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 2, unit: admin_hours}
+rationale: >
+  Adding a principal to a group is one command and very reliable. Group-change events
+  (4728/4732/4756) are widely collected and alerted on for sensitive groups.
+sources:
+  - title: "BloodHound documentation: AddMember edge"
+    url: https://bloodhound.specterops.io/resources/edges/add-member
+  - title: "Microsoft Learn: audit security group management (events 4728, 4732, 4756)"
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/audit-security-group-management
+  - title: "MITRE ATT&CK T1098.007: Additional Local or Domain Groups"
+    url: https://attack.mitre.org/techniques/T1098/007/

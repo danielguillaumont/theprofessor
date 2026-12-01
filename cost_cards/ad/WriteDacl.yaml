@@ -1,0 +1,17 @@
+edge_kind: WriteDacl
+card_version: 1
+effort:      {low: 2, typical: 3, high: 5}
+noise:       {low: 3, typical: 6, high: 9}
+reliability: {low: 0.7, typical: 0.9, high: 1}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 4
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  The attacker first grants themselves a right, then abuses it: two writes instead of one.
+  DACL changes are a classic audit signal (5136 on nTSecurityDescriptor), so noise is high.
+sources:
+  - title: "BloodHound documentation: WriteDacl edge"
+    url: https://bloodhound.specterops.io/resources/edges/write-dacl
+  - title: "Microsoft Learn: event 5136, a directory service object was modified"
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136

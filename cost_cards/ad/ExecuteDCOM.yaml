@@ -1,0 +1,17 @@
+edge_kind: ExecuteDCOM
+card_version: 1
+effort:      {low: 2, typical: 3, high: 5}
+noise:       {low: 3, typical: 5, high: 8}
+reliability: {low: 0.5, typical: 0.75, high: 0.95}
+removal_cost: {typical: 1, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 2, unit: admin_hours}
+rationale: >
+  DCOM lateral movement works but is finicky across OS versions and firewalls, hence the
+  lower reliability.
+sources:
+  - title: "BloodHound documentation: ExecuteDCOM edge"
+    url: https://bloodhound.specterops.io/resources/edges/execute-dcom
+  - title: "MITRE ATT&CK T1021.003: Remote Services: Distributed Component Object Model"
+    url: https://attack.mitre.org/techniques/T1021/003/

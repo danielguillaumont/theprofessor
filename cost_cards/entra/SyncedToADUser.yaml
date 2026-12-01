@@ -1,0 +1,15 @@
+edge_kind: SyncedToADUser
+card_version: 1
+effort:      {low: 1, typical: 1, high: 2}
+noise:       {low: 2, typical: 3, high: 5}
+reliability: {low: 0.6, typical: 0.8, high: 1}
+removal_cost: {typical: 6, unit: admin_hours}
+detectable: false
+rationale: >
+  Control of the Entra user can reach the AD account through password writeback. It depends
+  on writeback being enabled, hence moderate reliability.
+sources:
+  - title: "BloodHound documentation: SyncedToADUser edge"
+    url: https://bloodhound.specterops.io/resources/edges/synced-to-ad-user
+  - title: "MITRE ATT&CK T1078.004: Valid Accounts: Cloud Accounts"
+    url: https://attack.mitre.org/techniques/T1078/004/

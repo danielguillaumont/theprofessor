@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danielguillaumont/theprofessor/cost_cards/_schema.json",
+  "title": "The Professor cost card",
+  "description": "Attacker cost and defender fix cost for one edge kind. See docs/cost-cards.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "edge_kind",
+    "card_version",
+    "effort",
+    "noise",
+    "reliability",
+    "removal_cost",
+    "detectable",
+    "rationale",
+    "sources"
+  ],
+  "properties": {
+    "edge_kind": {
+      "type": "string",
+      "pattern": "^(_default|[A-Za-z][A-Za-z0-9_]*)$",
+      "description": "BloodHound edge kind this card prices, or _default for the fallback card."
+    },
+    "card_version": { "type": "integer", "minimum": 1 },
+    "effort": {
+      "$ref": "#/$defs/range",
+      "description": "Attacker effort score (0 = free, 10 = days of work)."
+    },
+    "noise": {
+      "$ref": "#/$defs/range",
+      "description": "Likelihood of leaving default logs (0 = silent, 10 = certain alert)."
+    },
+    "reliability": {
+      "$ref": "#/$defs/probability_range",
+      "description": "Probability the step works when attempted."
+    },
+    "removal_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["typical", "unit"],
+      "properties": {
+        "low": { "type": "number", "minimum": 0 },
+        "typical": { "type": "number", "minimum": 0 },
+        "high": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["admin_hours"] }
+      }
+    },
+    "removable": {
+      "type": "boolean",
+      "default": true,
+      "description": "False when the edge cannot be removed by a configuration change."
+    },
+    "detectable": { "type": "boolean" },
+    "detection_rule": {
+      "type": "string",
+      "pattern": "^detections/.+\\.ya?ml$",
+      "description": "Repo-relative path of the Sigma rule that detects abuse of this edge."
+    },
+    "noise_uplift": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Extra noise an attacker incurs once the detection is deployed."
+    },
+    "detection_cost": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["typical", "unit"],
+      "properties": {
+        "typical": { "type": "number", "minimum": 0 },
+        "unit": { "enum": ["admin_hours"] }
+      }
+    },
+    "rationale": { "type": "string", "minLength": 40 },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url"],
+        "properties": {
+          "title": { "type": "string", "minLength": 3 },
+          "url": { "type": "string", "pattern": "^https://" }
+        }
+      }
+    }
+  },
+  "if": { "properties": { "detectable": { "const": true } } },
+  "then": { "required": ["noise_uplift", "detection_cost"] },
+  "$defs": {
+    "range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["low", "typical", "high"],
+      "properties": {
+        "low": { "type": "number", "minimum": 0 },
+        "typical": { "type": "number", "minimum": 0 },
+        "high": { "type": "number", "minimum": 0 }
+      }
+    },
+    "probability_range": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["low", "typical", "high"],
+      "properties": {
+        "low": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "typical": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "high": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      }
+    }
+  }
+}

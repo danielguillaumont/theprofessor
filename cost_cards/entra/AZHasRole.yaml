@@ -1,0 +1,13 @@
+edge_kind: AZHasRole
+card_version: 1
+effort:      {low: 0, typical: 0, high: 0.5}
+noise:       {low: 0, typical: 0, high: 1}
+reliability: {low: 1, typical: 1, high: 1}
+removal_cost: {typical: 1, unit: admin_hours}
+detectable: false
+rationale: >
+  An active role assignment applies at sign-in with no extra action. Removing it is a quick
+  change; making it eligible through PIM is the usual fix.
+sources:
+  - title: "BloodHound documentation: AZHasRole edge"
+    url: https://bloodhound.specterops.io/resources/edges/az-has-role

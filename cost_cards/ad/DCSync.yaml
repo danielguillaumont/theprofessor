@@ -1,0 +1,19 @@
+edge_kind: DCSync
+card_version: 1
+effort:      {low: 1, typical: 1, high: 2}
+noise:       {low: 5, typical: 7, high: 9}
+reliability: {low: 0.9, typical: 0.98, high: 1}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 2
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Replicating secrets from a DC is one command and almost always works. Replication requests
+  from non-DC hosts are a well-known detection (4662 with replication GUIDs).
+sources:
+  - title: "BloodHound documentation: DCSync edge"
+    url: https://bloodhound.specterops.io/resources/edges/dc-sync
+  - title: "MITRE ATT&CK T1003.006: OS Credential Dumping: DCSync"
+    url: https://attack.mitre.org/techniques/T1003/006/
+  - title: "Microsoft Learn: event 4662, an operation was performed on an object"
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4662

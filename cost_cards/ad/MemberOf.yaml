@@ -1,0 +1,14 @@
+edge_kind: MemberOf
+card_version: 1
+effort:      {low: 0, typical: 0, high: 0}
+noise:       {low: 0, typical: 0, high: 0}
+reliability: {low: 1, typical: 1, high: 1}
+removal_cost: {typical: 1, unit: admin_hours}
+detectable: false
+rationale: >
+  Group membership is inherited automatically in the attacker's token, so walking it costs
+  nothing and makes no noise. Removing a member is a quick directory change, priced at one
+  admin hour; business impact is estimated separately by Arturo.
+sources:
+  - title: "BloodHound documentation: MemberOf edge"
+    url: https://bloodhound.specterops.io/resources/edges/member-of

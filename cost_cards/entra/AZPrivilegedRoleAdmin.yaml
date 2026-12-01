@@ -1,0 +1,19 @@
+edge_kind: AZPrivilegedRoleAdmin
+card_version: 1
+effort:      {low: 1, typical: 1, high: 2}
+noise:       {low: 3, typical: 5, high: 7}
+reliability: {low: 0.9, typical: 0.95, high: 1}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Can assign any directory role, including Global Administrator, in one call. Role
+  assignment changes are audited.
+sources:
+  - title: "BloodHound documentation: AZPrivilegedRoleAdmin edge"
+    url: https://bloodhound.specterops.io/resources/edges/az-privileged-role-admin
+  - title: "MITRE ATT&CK T1098.003: Account Manipulation: Additional Cloud Roles"
+    url: https://attack.mitre.org/techniques/T1098/003/
+  - title: "Microsoft Learn: Microsoft Entra audit log activity reference"
+    url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities

@@ -1,0 +1,19 @@
+edge_kind: ADCSESC1
+card_version: 1
+effort:      {low: 1, typical: 2, high: 3}
+noise:       {low: 2, typical: 4, high: 7}
+reliability: {low: 0.8, typical: 0.95, high: 1}
+removal_cost: {typical: 3, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  A template that lets the enrollee supply the subject name issues a certificate for any
+  user in one request. Fixing the template is quick but needs PKI owner sign-off.
+sources:
+  - title: "BloodHound documentation: ADCSESC1 edge"
+    url: https://bloodhound.specterops.io/resources/edges/adcs-esc1
+  - title: "SpecterOps: Certified Pre-Owned (Schroeder and Christensen, 2021)"
+    url: https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf
+  - title: "MITRE ATT&CK T1649: Steal or Forge Authentication Certificates"
+    url: https://attack.mitre.org/techniques/T1649/

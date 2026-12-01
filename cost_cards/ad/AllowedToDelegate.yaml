@@ -1,0 +1,17 @@
+edge_kind: AllowedToDelegate
+card_version: 1
+effort:      {low: 2, typical: 3, high: 5}
+noise:       {low: 2, typical: 4, high: 6}
+reliability: {low: 0.7, typical: 0.9, high: 1}
+removal_cost: {typical: 3, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Constrained delegation lets the account request service tickets as any user (S4U). It
+  needs the account's secret first. Changing delegation needs the service owner's sign-off.
+sources:
+  - title: "BloodHound documentation: AllowedToDelegate edge"
+    url: https://bloodhound.specterops.io/resources/edges/allowed-to-delegate
+  - title: "MITRE ATT&CK T1558: Steal or Forge Kerberos Tickets"
+    url: https://attack.mitre.org/techniques/T1558/

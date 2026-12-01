@@ -1,0 +1,13 @@
+edge_kind: AZMemberOf
+card_version: 1
+effort:      {low: 0, typical: 0, high: 0}
+noise:       {low: 0, typical: 0, high: 0}
+reliability: {low: 1, typical: 1, high: 1}
+removal_cost: {typical: 1, unit: admin_hours}
+detectable: false
+rationale: >
+  Entra group membership applies automatically, so walking it is free. Removing a member is
+  a quick change.
+sources:
+  - title: "BloodHound documentation: AZMemberOf edge"
+    url: https://bloodhound.specterops.io/resources/edges/az-member-of

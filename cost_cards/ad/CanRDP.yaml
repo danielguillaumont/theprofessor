@@ -1,0 +1,18 @@
+edge_kind: CanRDP
+card_version: 1
+effort:      {low: 1, typical: 2, high: 3}
+noise:       {low: 2, typical: 4, high: 6}
+reliability: {low: 0.5, typical: 0.8, high: 1}
+removal_cost: {typical: 1, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 2, unit: admin_hours}
+rationale: >
+  Interactive logon over RDP is easy but only useful if the attacker can escalate on the
+  host or finds credentials there, so reliability is moderate. Logon type 10 is logged by
+  default.
+sources:
+  - title: "BloodHound documentation: CanRDP edge"
+    url: https://bloodhound.specterops.io/resources/edges/can-rdp
+  - title: "MITRE ATT&CK T1021.001: Remote Services: Remote Desktop Protocol"
+    url: https://attack.mitre.org/techniques/T1021/001/

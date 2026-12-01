@@ -1,0 +1,21 @@
+edge_kind: GoldenCert
+card_version: 1
+effort:      {low: 3, typical: 4, high: 6}
+noise:       {low: 3, typical: 5, high: 8}
+reliability: {low: 0.8, typical: 0.95, high: 1}
+removal_cost: {typical: 8, unit: admin_hours}
+removable: false
+detectable: true
+noise_uplift: 2
+detection_cost: {typical: 8, unit: admin_hours}
+rationale: >
+  Admin on a CA host can steal the CA key and forge certificates for anyone. The edge cannot
+  be removed by configuration: the CA host must be treated as Tier Zero, so the fix lies
+  upstream of this edge.
+sources:
+  - title: "BloodHound documentation: GoldenCert edge"
+    url: https://bloodhound.specterops.io/resources/edges/golden-cert
+  - title: "SpecterOps: Certified Pre-Owned (Schroeder and Christensen, 2021)"
+    url: https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf
+  - title: "MITRE ATT&CK T1649: Steal or Forge Authentication Certificates"
+    url: https://attack.mitre.org/techniques/T1649/

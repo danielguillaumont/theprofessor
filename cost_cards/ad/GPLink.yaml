@@ -1,0 +1,17 @@
+edge_kind: GPLink
+card_version: 1
+effort:      {low: 3, typical: 4, high: 6}
+noise:       {low: 3, typical: 5, high: 8}
+reliability: {low: 0.7, typical: 0.9, high: 1}
+removal_cost: {typical: 4, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Editing a linked GPO runs code on every computer or user in scope at the next refresh. It
+  takes setup and waiting. Unlinking a GPO can break policy, so removal is costly.
+sources:
+  - title: "BloodHound documentation: GPLink edge"
+    url: https://bloodhound.specterops.io/resources/edges/gp-link
+  - title: "MITRE ATT&CK T1484.001: Domain or Tenant Policy Modification: Group Policy Modification"
+    url: https://attack.mitre.org/techniques/T1484/001/

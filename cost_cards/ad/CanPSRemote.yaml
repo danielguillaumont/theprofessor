@@ -1,0 +1,17 @@
+edge_kind: CanPSRemote
+card_version: 1
+effort:      {low: 1, typical: 2, high: 3}
+noise:       {low: 2, typical: 4, high: 7}
+reliability: {low: 0.6, typical: 0.85, high: 1}
+removal_cost: {typical: 1, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 2, unit: admin_hours}
+rationale: >
+  WinRM gives a remote shell. PowerShell script block logging and WinRM operational logs
+  record it when enabled.
+sources:
+  - title: "BloodHound documentation: CanPSRemote edge"
+    url: https://bloodhound.specterops.io/resources/edges/can-ps-remote
+  - title: "MITRE ATT&CK T1021.006: Remote Services: Windows Remote Management"
+    url: https://attack.mitre.org/techniques/T1021/006/

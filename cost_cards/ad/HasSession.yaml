@@ -1,0 +1,19 @@
+edge_kind: HasSession
+card_version: 1
+effort:      {low: 2, typical: 4, high: 6}
+noise:       {low: 4, typical: 7, high: 9}
+reliability: {low: 0.4, typical: 0.7, high: 0.9}
+removal_cost: {typical: 6, unit: admin_hours}
+detectable: true
+noise_uplift: 2
+detection_cost: {typical: 6, unit: admin_hours}
+rationale: >
+  A session lets an admin on the host harvest the user's credentials from LSASS. EDR watches
+  LSASS access closely, Credential Guard can block it, and the session may be gone by the
+  time the attacker arrives, so reliability is low. Removing it means tiered logon
+  restrictions, which takes planning.
+sources:
+  - title: "BloodHound documentation: HasSession edge"
+    url: https://bloodhound.specterops.io/resources/edges/has-session
+  - title: "MITRE ATT&CK T1003.001: OS Credential Dumping: LSASS Memory"
+    url: https://attack.mitre.org/techniques/T1003/001/

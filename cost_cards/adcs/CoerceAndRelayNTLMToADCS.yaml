@@ -1,0 +1,19 @@
+edge_kind: CoerceAndRelayNTLMToADCS
+card_version: 1
+effort:      {low: 2, typical: 3, high: 5}
+noise:       {low: 3, typical: 5, high: 7}
+reliability: {low: 0.6, typical: 0.8, high: 0.95}
+removal_cost: {typical: 3, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Coerce a computer to authenticate, relay it to web enrollment and get its certificate
+  (ESC8). It needs network position and an HTTP enrollment endpoint without EPA.
+sources:
+  - title: "BloodHound documentation: CoerceAndRelayNTLMToADCS edge"
+    url: https://bloodhound.specterops.io/resources/edges/coerce-and-relay-ntlm-to-adcs
+  - title: "SpecterOps: Certified Pre-Owned (Schroeder and Christensen, 2021)"
+    url: https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf
+  - title: "MITRE ATT&CK T1557.001: Adversary-in-the-Middle: LLMNR/NBT-NS Poisoning and SMB Relay"
+    url: https://attack.mitre.org/techniques/T1557/001/

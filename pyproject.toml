@@ -24,6 +24,10 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/professor"]
 
+[tool.hatch.build.targets.wheel.force-include]
+"cost_cards" = "professor/_data/cost_cards"
+"scenarios" = "professor/_data/scenarios"
+
 [dependency-groups]
 dev = [
     "hypothesis>=6.100",

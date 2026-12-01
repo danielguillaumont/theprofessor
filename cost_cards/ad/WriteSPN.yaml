@@ -1,0 +1,17 @@
+edge_kind: WriteSPN
+card_version: 1
+effort:      {low: 2, typical: 3, high: 5}
+noise:       {low: 2, typical: 4, high: 7}
+reliability: {low: 0.3, typical: 0.6, high: 0.9}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Targeted Kerberoasting: set an SPN, request a ticket, crack it offline. Success depends on
+  password strength, so reliability is low and wide.
+sources:
+  - title: "BloodHound documentation: WriteSPN edge"
+    url: https://bloodhound.specterops.io/resources/edges/write-spn
+  - title: "MITRE ATT&CK T1558.003: Steal or Forge Kerberos Tickets: Kerberoasting"
+    url: https://attack.mitre.org/techniques/T1558/003/

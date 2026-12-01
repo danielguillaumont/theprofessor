@@ -1,0 +1,17 @@
+edge_kind: Owns
+card_version: 1
+effort:      {low: 2, typical: 3, high: 5}
+noise:       {low: 3, typical: 6, high: 9}
+reliability: {low: 0.7, typical: 0.9, high: 1}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 4
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Owners can rewrite the DACL implicitly, so the attack is one DACL write plus the abuse.
+  Fix by reassigning ownership to a Tier Zero group.
+sources:
+  - title: "BloodHound documentation: Owns edge"
+    url: https://bloodhound.specterops.io/resources/edges/owns
+  - title: "Microsoft Learn: event 5136, a directory service object was modified"
+    url: https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136

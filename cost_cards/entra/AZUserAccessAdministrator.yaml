@@ -1,0 +1,17 @@
+edge_kind: AZUserAccessAdministrator
+card_version: 1
+effort:      {low: 1, typical: 1, high: 2}
+noise:       {low: 3, typical: 5, high: 7}
+reliability: {low: 0.9, typical: 0.95, high: 1}
+removal_cost: {typical: 2, unit: admin_hours}
+detectable: true
+noise_uplift: 3
+detection_cost: {typical: 4, unit: admin_hours}
+rationale: >
+  Can grant any Azure RBAC role, including Owner, on the scope. Role assignments are
+  audited.
+sources:
+  - title: "BloodHound documentation: AZUserAccessAdministrator edge"
+    url: https://bloodhound.specterops.io/resources/edges/az-user-access-administrator
+  - title: "MITRE ATT&CK T1098.003: Account Manipulation: Additional Cloud Roles"
+    url: https://attack.mitre.org/techniques/T1098/003/
