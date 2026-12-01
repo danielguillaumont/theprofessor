@@ -5,6 +5,7 @@ noise:       {low: 3, typical: 5, high: 8}
 reliability: {low: 0.9, typical: 0.95, high: 1}
 removal_cost: {typical: 2, unit: admin_hours}
 detectable: true
+detection_rule: detections/entra/app_role_assignment_granted.yml
 noise_uplift: 3
 detection_cost: {typical: 2, unit: admin_hours}
 rationale: >

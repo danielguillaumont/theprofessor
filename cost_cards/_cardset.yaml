@@ -1,2 +1,2 @@
-# Version of the shipped cost-card set. Bump when any card's numbers change.
-version: "1.0.0"
+# Version of the shipped cost-card set. Bump when any card changes (numbers or links).
+version: "1.1.0"

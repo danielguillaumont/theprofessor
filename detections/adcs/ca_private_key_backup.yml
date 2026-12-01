@@ -1,0 +1,27 @@
+title: CA private key backed up with certutil
+id: 06ee9772-0808-5552-97c3-348443fea3df
+status: experimental
+description: 'Abuse of GoldenCert: the CA''s private key is exported so the attacker can forge certificates
+  for any user.'
+references:
+- https://attack.mitre.org/techniques/T1552/004/
+- https://specterops.io/wp-content/uploads/sites/3/2022/06/Certified_Pre-Owned.pdf
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.credential-access
+- attack.t1552.004
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4688
+    NewProcessName|endswith: \certutil.exe
+    CommandLine|contains:
+    - -backupkey
+    - '-backup '
+  condition: selection
+falsepositives:
+- Documented CA backup procedures.
+level: high

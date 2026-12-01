@@ -1,0 +1,15 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- OperationName: Add member to group
+  Category: Directory
+  Result: success
+  InitiatedBy: '{"user":{"userPrincipalName":"t.ortiz@royalmint.test"}}'
+negative:
+- OperationName: Remove member from group
+  Category: Directory
+  Result: success
+  InitiatedBy: '{"user":{"userPrincipalName":"t.ortiz@royalmint.test"}}'
+- OperationName: Add member to group
+  Category: Directory
+  Result: failure
+  InitiatedBy: '{"user":{"userPrincipalName":"t.ortiz@royalmint.test"}}'

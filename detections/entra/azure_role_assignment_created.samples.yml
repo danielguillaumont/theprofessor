@@ -1,0 +1,15 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- OperationNameValue: MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE
+  ActivityStatusValue: Success
+  CategoryValue: Administrative
+  Caller: t.ortiz@royalmint.test
+negative:
+- OperationNameValue: MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/DELETE
+  ActivityStatusValue: Success
+  CategoryValue: Administrative
+  Caller: t.ortiz@royalmint.test
+- OperationNameValue: MICROSOFT.AUTHORIZATION/ROLEASSIGNMENTS/WRITE
+  ActivityStatusValue: Failure
+  CategoryValue: Administrative
+  Caller: t.ortiz@royalmint.test

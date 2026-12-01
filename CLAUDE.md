@@ -39,6 +39,7 @@ uv run professor scenario royal-mint --seed 7
 uv run professor plan --scenario royal-mint --budget 11.5   # or: professor plan FILES... --budget B
 uv run professor veto <edge_id> --reason "..."             # lock, log, show Arturo impact, re-solve
 uv run professor arturo <edge_id> [--set field=value]       # impact estimates / admin overrides
+uv run professor detections [--kind DCSync] [--kql]        # Sigma rules (Denver) and their KQL
 docker compose up                # API + UI with Royal Mint loaded
 uv run professor serve --ui web/dist  # API on 127.0.0.1:8000 (+ built UI)
 cd web && npm ci && npm run dev  # front end (proxies /api to :8000)

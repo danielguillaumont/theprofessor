@@ -5,6 +5,7 @@ noise:       {low: 1, typical: 2, high: 4}
 reliability: {low: 0.8, typical: 0.95, high: 1}
 removal_cost: {typical: 2, unit: admin_hours}
 detectable: true
+detection_rule: detections/ad/sid_history_added.yml
 noise_uplift: 3
 detection_cost: {typical: 4, unit: admin_hours}
 rationale: >

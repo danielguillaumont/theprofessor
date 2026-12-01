@@ -5,6 +5,7 @@ noise:       {low: 3, typical: 5, high: 7}
 reliability: {low: 0.6, typical: 0.8, high: 0.95}
 removal_cost: {typical: 3, unit: admin_hours}
 detectable: true
+detection_rule: detections/adcs/coercion_named_pipe_access.yml
 noise_uplift: 3
 detection_cost: {typical: 4, unit: admin_hours}
 rationale: >

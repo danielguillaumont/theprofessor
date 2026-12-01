@@ -1,0 +1,15 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 4688
+  Computer: SRV-SQL01.royalmint.test
+  SubjectUserName: svc_deploy
+  ParentProcessName: C:\Windows\System32\wsmprovhost.exe
+  NewProcessName: C:\Windows\System32\whoami.exe
+  CommandLine: whoami /groups
+negative:
+- EventID: 4688
+  Computer: SRV-SQL01.royalmint.test
+  SubjectUserName: svc_deploy
+  ParentProcessName: C:\Windows\System32\svchost.exe
+  NewProcessName: C:\Windows\System32\wsmprovhost.exe
+  CommandLine: wsmprovhost.exe -Embedding

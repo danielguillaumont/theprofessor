@@ -1,0 +1,19 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- OperationName: Add owner to application
+  Category: Directory
+  Result: success
+  InitiatedBy: '{"user":{"userPrincipalName":"t.ortiz@royalmint.test"}}'
+- OperationName: Add owner to service principal
+  Category: Directory
+  Result: success
+  InitiatedBy: '{"user":{"userPrincipalName":"t.ortiz@royalmint.test"}}'
+negative:
+- OperationName: Remove owner from application
+  Category: Directory
+  Result: success
+  InitiatedBy: '{"user":{"userPrincipalName":"t.ortiz@royalmint.test"}}'
+- OperationName: Add owner to application
+  Category: Directory
+  Result: failure
+  InitiatedBy: '{"user":{"userPrincipalName":"t.ortiz@royalmint.test"}}'

@@ -5,6 +5,7 @@ noise:       {low: 2, typical: 4, high: 6}
 reliability: {low: 0.6, typical: 0.8, high: 0.95}
 removal_cost: {typical: 2, unit: admin_hours}
 detectable: true
+detection_rule: detections/ad/sql_server_shell.yml
 noise_uplift: 3
 detection_cost: {typical: 4, unit: admin_hours}
 rationale: >

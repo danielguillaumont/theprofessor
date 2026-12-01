@@ -1,0 +1,21 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 4688
+  Computer: SRV-HR01.royalmint.test
+  SubjectUserName: j.morales
+  ParentProcessName: C:\Windows\System32\mmc.exe
+  NewProcessName: C:\Windows\System32\cmd.exe
+  CommandLine: cmd.exe /c whoami
+negative:
+- EventID: 4688
+  Computer: SRV-HR01.royalmint.test
+  SubjectUserName: j.morales
+  ParentProcessName: C:\Windows\explorer.exe
+  NewProcessName: C:\Windows\System32\cmd.exe
+  CommandLine: cmd.exe
+- EventID: 4688
+  Computer: SRV-HR01.royalmint.test
+  SubjectUserName: j.morales
+  ParentProcessName: C:\Windows\System32\mmc.exe
+  NewProcessName: C:\Windows\System32\notepad.exe
+  CommandLine: notepad.exe

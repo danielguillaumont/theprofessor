@@ -1,0 +1,21 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 4728
+  Computer: DC01.royalmint.test
+  SubjectUserName: t.ortiz
+  TargetUserName: IT Admins
+  MemberName: CN=t.ortiz,OU=Staff,DC=royalmint,DC=test
+- EventID: 4756
+  Computer: DC01.royalmint.test
+  SubjectUserName: svc_helpdesk
+  TargetUserName: Server Operators
+  MemberName: CN=svc_helpdesk,OU=Service,DC=royalmint,DC=test
+negative:
+- EventID: 4729
+  Computer: DC01.royalmint.test
+  SubjectUserName: t.ortiz
+  TargetUserName: IT Admins
+- EventID: 4727
+  Computer: DC01.royalmint.test
+  SubjectUserName: t.ortiz
+  TargetUserName: New Group

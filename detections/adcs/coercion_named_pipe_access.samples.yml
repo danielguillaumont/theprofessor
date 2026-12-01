@@ -1,0 +1,18 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 5145
+  Computer: DC01.royalmint.test
+  SubjectUserName: j.morales
+  ShareName: \\*\IPC$
+  RelativeTargetName: efsrpc
+negative:
+- EventID: 5145
+  Computer: DC01.royalmint.test
+  SubjectUserName: j.morales
+  ShareName: \\*\IPC$
+  RelativeTargetName: srvsvc
+- EventID: 5145
+  Computer: DC01.royalmint.test
+  SubjectUserName: FS01$
+  ShareName: \\*\IPC$
+  RelativeTargetName: netdfs

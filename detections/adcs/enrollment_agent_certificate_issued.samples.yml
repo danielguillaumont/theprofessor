@@ -1,0 +1,11 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 4887
+  Computer: CA01.royalmint.test
+  Requester: ROYALMINT\svc_deploy
+  Attributes: CertificateTemplate:EnrollmentAgent
+negative:
+- EventID: 4887
+  Computer: CA01.royalmint.test
+  Requester: ROYALMINT\svc_deploy
+  Attributes: CertificateTemplate:User

@@ -1,0 +1,27 @@
+title: Service ticket obtained through constrained delegation
+id: f4b6ff97-b2f4-54c6-9df4-c231b2a0cd5f
+status: experimental
+description: 'Use of AllowedToDelegate or AllowedToAct: a service ticket (4769) is issued through S4U2Proxy,
+  so the TransitedServices field names the delegating account. Scope to the delegating account named in
+  the plan.'
+references:
+- https://attack.mitre.org/techniques/T1550/003/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4769
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.lateral-movement
+- attack.t1550.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4769
+    EventData|contains: <Data Name="TransitedServices">
+  filter_none:
+    EventData|contains: <Data Name="TransitedServices">-</Data>
+  condition: selection and not filter_none
+falsepositives:
+- Applications that legitimately use constrained delegation (web front ends to SQL).
+level: medium

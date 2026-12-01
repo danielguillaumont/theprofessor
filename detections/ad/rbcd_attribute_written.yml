@@ -1,0 +1,26 @@
+title: Resource-based constrained delegation configured
+id: 15757e6b-955a-58a4-b043-22701a9fb331
+status: experimental
+description: 'Abuse of AddAllowedToAct: the attacker writes msDS-AllowedToActOnBehalfOfOtherIdentity so
+  an account they control can impersonate users to the target computer.'
+references:
+- https://attack.mitre.org/techniques/T1134/001/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.privilege-escalation
+- attack.t1134.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    EventData|contains: msDS-AllowedToActOnBehalfOfOtherIdentity
+  filter_machine:
+    SubjectUserName|endswith: $
+  condition: selection and not filter_machine
+falsepositives:
+- Delegated administrators changing this attribute as part of normal work.
+level: high

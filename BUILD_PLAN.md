@@ -185,7 +185,7 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 - **Gate:** optimality gap and runtimes published in `bench/RESULTS.md` and checked in CI on small graphs. ✅ Passed 2026-12-01 (bench/RESULTS.md).
 
 ### Phase 4 — The Getaway (weeks 7–8)
-- [ ] Denver: Sigma rules with positive/negative samples; compile to KQL; tests.
+- [x] Denver: Sigma rules with positive/negative samples; compile to KQL; tests.
 - [ ] Exports: Attack Flow (STIX 2.1), ATT&CK Navigator layer, Markdown report, redaction mode.
 - [ ] Change tickets view (Lisbon).
 - [ ] Bank of Spain scenario.

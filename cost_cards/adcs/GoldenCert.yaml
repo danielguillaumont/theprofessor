@@ -6,6 +6,7 @@ reliability: {low: 0.8, typical: 0.95, high: 1}
 removal_cost: {typical: 8, unit: admin_hours}
 removable: false
 detectable: true
+detection_rule: detections/adcs/ca_private_key_backup.yml
 noise_uplift: 2
 detection_cost: {typical: 8, unit: admin_hours}
 rationale: >

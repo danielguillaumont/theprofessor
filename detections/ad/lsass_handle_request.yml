@@ -1,0 +1,30 @@
+title: Handle to LSASS requested with memory-read rights
+id: d11f7bbd-6bf7-509f-985d-a9df4da6d113
+status: experimental
+description: 'Use of HasSession: credentials of a logged-on user are read from LSASS memory. Requires
+  kernel object auditing with a SACL on lsass.exe.'
+references:
+- https://attack.mitre.org/techniques/T1003/001/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4656
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.credential-access
+- attack.t1003.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4656
+    ObjectName|endswith: \lsass.exe
+    AccessMask:
+    - '0x1010'
+    - '0x1410'
+    - '0x1438'
+    - '0x143a'
+    - '0x1fffff'
+  condition: selection
+falsepositives:
+- Endpoint protection and backup agents; exclude them by process.
+level: high

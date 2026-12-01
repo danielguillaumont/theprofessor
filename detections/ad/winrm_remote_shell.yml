@@ -1,0 +1,24 @@
+title: Process started by a WinRM remote session
+id: 3dfe9367-3713-5be7-9d59-eaac5213b098
+status: experimental
+description: 'Use of CanPSRemote: commands run through PowerShell remoting start under wsmprovhost.exe
+  on the target.'
+references:
+- https://attack.mitre.org/techniques/T1021/006/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.lateral-movement
+- attack.t1021.006
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4688
+    ParentProcessName|endswith: \wsmprovhost.exe
+  condition: selection
+falsepositives:
+- Remote administration with PowerShell remoting.
+level: medium

@@ -22,3 +22,8 @@ def default_cards_dir() -> Path:
 def default_scenarios_dir() -> Path:
     """Directory holding the shipped scenario definitions."""
     return data_dir("scenarios")
+
+
+def default_detections_dir() -> Path:
+    """Directory holding the shipped Sigma rules and their log samples."""
+    return data_dir("detections")

@@ -1,0 +1,15 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- OperationNameValue: MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION
+  ActivityStatusValue: Success
+  CategoryValue: Administrative
+  Caller: t.ortiz@royalmint.test
+negative:
+- OperationNameValue: MICROSOFT.COMPUTE/VIRTUALMACHINES/RESTART/ACTION
+  ActivityStatusValue: Success
+  CategoryValue: Administrative
+  Caller: t.ortiz@royalmint.test
+- OperationNameValue: MICROSOFT.COMPUTE/VIRTUALMACHINES/RUNCOMMAND/ACTION
+  ActivityStatusValue: Failure
+  CategoryValue: Administrative
+  Caller: t.ortiz@royalmint.test

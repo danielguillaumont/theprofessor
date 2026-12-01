@@ -1,0 +1,33 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 5136
+  Computer: DC01.royalmint.test
+  SubjectUserName: svc_helpdesk
+  SubjectDomainName: ROYALMINT
+  EventData: <Data Name="OpCorrelationID">{4d1c2e8a-1b7f-4c36-9a0e-0d5b8c7f6e21}</Data><Data Name="ObjectDN">CN=SRV-SQL01,OU=Servers,DC=royalmint,DC=test</Data><Data
+    Name="AttributeLDAPDisplayName">servicePrincipalName</Data><Data Name="OperationType">%%14674</Data>
+- EventID: 5136
+  Computer: DC01.royalmint.test
+  SubjectUserName: j.morales
+  SubjectDomainName: ROYALMINT
+  EventData: <Data Name="OpCorrelationID">{4d1c2e8a-1b7f-4c36-9a0e-0d5b8c7f6e21}</Data><Data Name="ObjectDN">CN=SRV-SQL01,OU=Servers,DC=royalmint,DC=test</Data><Data
+    Name="AttributeLDAPDisplayName">servicePrincipalName</Data><Data Name="OperationType">%%14674</Data>
+negative:
+- EventID: 5136
+  Computer: DC01.royalmint.test
+  SubjectUserName: DC01$
+  SubjectDomainName: ROYALMINT
+  EventData: <Data Name="OpCorrelationID">{4d1c2e8a-1b7f-4c36-9a0e-0d5b8c7f6e21}</Data><Data Name="ObjectDN">CN=SRV-SQL01,OU=Servers,DC=royalmint,DC=test</Data><Data
+    Name="AttributeLDAPDisplayName">servicePrincipalName</Data><Data Name="OperationType">%%14674</Data>
+- EventID: 5136
+  Computer: DC01.royalmint.test
+  SubjectUserName: svc_helpdesk
+  SubjectDomainName: ROYALMINT
+  EventData: <Data Name="OpCorrelationID">{4d1c2e8a-1b7f-4c36-9a0e-0d5b8c7f6e21}</Data><Data Name="ObjectDN">CN=SRV-SQL01,OU=Servers,DC=royalmint,DC=test</Data><Data
+    Name="AttributeLDAPDisplayName">description</Data><Data Name="OperationType">%%14674</Data>
+- EventID: 5136
+  Computer: DC01.royalmint.test
+  SubjectUserName: svc_helpdesk
+  SubjectDomainName: ROYALMINT
+  EventData: <Data Name="OpCorrelationID">{4d1c2e8a-1b7f-4c36-9a0e-0d5b8c7f6e21}</Data><Data Name="ObjectDN">CN=SRV-SQL01,OU=Servers,DC=royalmint,DC=test</Data><Data
+    Name="AttributeLDAPDisplayName">servicePrincipalName</Data><Data Name="OperationType">%%14675</Data>

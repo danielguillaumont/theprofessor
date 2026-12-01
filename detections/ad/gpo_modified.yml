@@ -1,0 +1,26 @@
+title: Group Policy object modified
+id: 198b8657-6f98-5020-aa94-f5187ced43cd
+status: experimental
+description: 'Abuse of a GPLink edge: a Group Policy object linked to the target is edited to run attacker-chosen
+  settings on every computer or user it applies to.'
+references:
+- https://attack.mitre.org/techniques/T1484/001/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.privilege-escalation
+- attack.t1484.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    EventData|contains: groupPolicyContainer
+  filter_machine:
+    SubjectUserName|endswith: $
+  condition: selection and not filter_machine
+falsepositives:
+- Planned Group Policy changes by GPO administrators.
+level: medium

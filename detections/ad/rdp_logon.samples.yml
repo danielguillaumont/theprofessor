@@ -1,0 +1,17 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 4624
+  Computer: SRV-HR01.royalmint.test
+  TargetUserName: j.morales
+  LogonType: 10
+  AuthenticationPackageName: Negotiate
+negative:
+- EventID: 4624
+  Computer: SRV-HR01.royalmint.test
+  TargetUserName: j.morales
+  LogonType: 3
+  AuthenticationPackageName: Kerberos
+- EventID: 4625
+  Computer: SRV-HR01.royalmint.test
+  TargetUserName: j.morales
+  LogonType: 10

@@ -1,0 +1,28 @@
+title: Shell started by a DCOM host process
+id: f4b0bba0-84ad-5b0d-9244-7e2f0c51fc3f
+status: experimental
+description: 'Use of ExecuteDCOM: MMC20.Application and similar DCOM objects make mmc.exe start a shell
+  on the target. Needs process creation auditing with command lines (4688).'
+references:
+- https://attack.mitre.org/techniques/T1021/003/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.lateral-movement
+- attack.t1021.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4688
+    ParentProcessName|endswith: \mmc.exe
+    NewProcessName|endswith:
+    - \cmd.exe
+    - \powershell.exe
+    - \pwsh.exe
+  condition: selection
+falsepositives:
+- Administrators launching a shell from an MMC snap-in.
+level: high

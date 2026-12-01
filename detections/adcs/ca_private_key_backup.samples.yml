@@ -1,0 +1,13 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 4688
+  Computer: CA01.royalmint.test
+  SubjectUserName: t.ortiz
+  NewProcessName: C:\Windows\System32\certutil.exe
+  CommandLine: certutil.exe -backupKey C:\Temp\ca
+negative:
+- EventID: 4688
+  Computer: CA01.royalmint.test
+  SubjectUserName: t.ortiz
+  NewProcessName: C:\Windows\System32\certutil.exe
+  CommandLine: certutil.exe -ping

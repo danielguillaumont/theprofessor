@@ -1,0 +1,28 @@
+title: Service principal name added to an account
+id: 62c54f00-2d92-5853-9061-77f87a3fac25
+status: experimental
+description: 'Abuse of WriteSPN: an SPN is added to a user so a service ticket can be requested and cracked
+  offline (targeted Kerberoasting).'
+references:
+- https://attack.mitre.org/techniques/T1558/003/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5136
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.credential-access
+- attack.t1558.003
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5136
+    EventData|contains|all:
+    - servicePrincipalName
+    - '%%14674'
+  filter_machine:
+    SubjectUserName|endswith: $
+  condition: selection and not filter_machine
+falsepositives:
+- Delegated administrators changing this attribute as part of normal work.
+level: medium

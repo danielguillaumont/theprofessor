@@ -1,0 +1,28 @@
+title: Administrative share accessed over the network
+id: b6a9dda9-4f36-58aa-9aa3-cbed86f01a3b
+status: experimental
+description: 'Use of AdminTo: a user account opens ADMIN$ or C$ on a computer, the first step of most
+  remote execution tools.'
+references:
+- https://attack.mitre.org/techniques/T1021/002/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5140
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.lateral-movement
+- attack.t1021.002
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5140
+    ShareName|endswith:
+    - \ADMIN$
+    - \C$
+  filter_machine:
+    SubjectUserName|endswith: $
+  condition: selection and not filter_machine
+falsepositives:
+- Software deployment and backup accounts.
+level: medium

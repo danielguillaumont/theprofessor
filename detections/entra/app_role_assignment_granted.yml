@@ -1,0 +1,25 @@
+title: Application permission granted to a service principal
+id: 29f5b616-f7f3-5113-afe1-0e0e19b25fa1
+status: experimental
+description: 'Abuse of AZMGGrantAppRoles: an app role (application permission) is assigned to a service
+  principal, for example RoleManagement.ReadWrite.Directory.'
+references:
+- https://attack.mitre.org/techniques/T1098/003/
+- https://learn.microsoft.com/en-us/entra/identity/monitoring-health/reference-audit-activities
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.persistence
+- attack.t1098.003
+logsource:
+  product: azure
+  service: auditlogs
+detection:
+  selection:
+    OperationName:
+    - Add app role assignment to service principal
+    Result: success
+  condition: selection
+falsepositives:
+- Routine identity administration.
+level: high

@@ -1,0 +1,27 @@
+title: Shell started by SQL Server
+id: 515ef606-8435-5bf8-a606-a663c396e55d
+status: experimental
+description: 'Use of SQLAdmin: xp_cmdshell or an agent job makes sqlservr.exe start a shell.'
+references:
+- https://attack.mitre.org/techniques/T1505/001/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-4688
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.persistence
+- attack.t1505.001
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 4688
+    ParentProcessName|endswith: \sqlservr.exe
+    NewProcessName|endswith:
+    - \cmd.exe
+    - \powershell.exe
+    - \pwsh.exe
+  condition: selection
+falsepositives:
+- Maintenance jobs that shell out (rare; list them).
+level: high

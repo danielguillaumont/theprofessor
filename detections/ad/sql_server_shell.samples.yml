@@ -1,0 +1,15 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 4688
+  Computer: SRV-SQL01.royalmint.test
+  SubjectUserName: svc_sql
+  ParentProcessName: C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\Binn\sqlservr.exe
+  NewProcessName: C:\Windows\System32\cmd.exe
+  CommandLine: cmd.exe /c whoami
+negative:
+- EventID: 4688
+  Computer: SRV-SQL01.royalmint.test
+  SubjectUserName: svc_sql
+  ParentProcessName: C:\Program Files\Microsoft SQL Server\MSSQL16.MSSQLSERVER\MSSQL\Binn\sqlservr.exe
+  NewProcessName: C:\Windows\System32\conhost.exe
+  CommandLine: conhost.exe

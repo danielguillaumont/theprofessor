@@ -169,3 +169,27 @@ each. Newest at the bottom.
 22. **Demo step 5 (robust swap) (owner decision, 2026-12-01).** Check Bank of Spain in Phase 4. If
     no fix is unstable there, add a small seeded scenario where robust mode really swaps a fix,
     and say in the README that the scenario was built to illustrate it.
+
+23. **Denver detections: KQL target and toolchain.**
+    - *Pins:* `pysigma-backend-kusto` 0.4.5 (the latest) imports names that pySigma 1.x/2.x
+      removed, and pySigma 0.11 mis-parses conditions with pyparsing >= 3.2. The project pins
+      `pysigma>=0.11,<1` and `pyparsing>=3.1,<3.2`, the newest combination that compiles
+      correctly. Checked: `selection and not filter` rules convert, and no network call happens
+      (socket-guarded test).
+    - *KQL dialect:* Microsoft Sentinel / Log Analytics tables through pySigma's Azure Monitor
+      pipeline. The table comes from the rule's log source: Windows Security -> `SecurityEvent`,
+      Entra audit -> `AuditLogs`, Azure activity -> `AzureActivity`. The pipeline validates field
+      names against the real table schema. Directory-change (5136) and Kerberos-delegation (4769)
+      details exist only inside `SecurityEvent.EventData`, so those rules match on `EventData`.
+    - *Coverage:* all 42 detectable cost cards link to one of 31 rules. Edge kinds abused the same
+      way share a rule (for example, WriteDacl/WriteOwner/Owns/GenericAll all end in a
+      security-descriptor change). Linking the cards bumped the card set to 1.1.0. No cost numbers
+      changed, so benchmarks and earlier gate results stay valid.
+    - *Honest limits, written into the rule descriptions:*
+      - The LAPS rule needs the forest-specific legacy LAPS attribute GUID to be precise.
+      - The ESC1 rule sees only SANs supplied as request attributes.
+      - Several rules should be scoped to the accounts or groups named in the plan.
+      - All rules are `status: experimental`.
+    - *Sample evaluation:* samples are matched by walking pySigma's own parsed condition tree
+      (`professor.denver.sigma.matches`), so the tests read each rule exactly as the KQL compiler
+      does.

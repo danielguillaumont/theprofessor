@@ -19,7 +19,7 @@ def sid(client: TestClient) -> str:
     r = client.post("/api/sessions", json={"scenario": "royal-mint", "seed": 7})
     assert r.status_code == 201, r.text
     body = r.json()
-    assert body["card_set"]["version"] == "1.0.0" and len(body["card_set"]["hash"]) == 64
+    assert body["card_set"]["version"] == "1.1.0" and len(body["card_set"]["hash"]) == 64
     return str(body["id"])
 
 

@@ -1,0 +1,30 @@
+title: RPC named pipe used for authentication coercion
+id: 052f51f3-1a46-5841-a9d7-36ab5127c071
+status: experimental
+description: 'First step of CoerceAndRelayNTLMToADCS: a user account opens the efsrpc, lsarpc or netdfs
+  pipe on a server to make it authenticate to an attacker relay.'
+references:
+- https://attack.mitre.org/techniques/T1187/
+- https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-10/security/threat-protection/auditing/event-5145
+author: The Professor
+date: '2026-12-01'
+tags:
+- attack.credential-access
+- attack.t1187
+logsource:
+  product: windows
+  service: security
+detection:
+  selection:
+    EventID: 5145
+    ShareName|endswith: \IPC$
+    RelativeTargetName:
+    - efsrpc
+    - lsarpc
+    - netdfs
+  filter_machine:
+    SubjectUserName|endswith: $
+  condition: selection and not filter_machine
+falsepositives:
+- Legitimate EFS and DFS clients; baseline the accounts that use these pipes.
+level: medium

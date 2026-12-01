@@ -30,3 +30,11 @@ class SolverError(ProfessorError):
 
 class VetoError(ProfessorError):
     """A veto referenced an unknown edge or conflicts with the current plan."""
+
+
+class DetectionError(ProfessorError):
+    """A Sigma rule or its log samples are invalid, or a rule cannot be compiled."""
+
+
+class ExportError(ProfessorError):
+    """A plan cannot be exported."""

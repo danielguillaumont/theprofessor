@@ -1,0 +1,36 @@
+# Synthetic events (ROYALMINT.TEST). Field names follow the rule's KQL table.
+positive:
+- EventID: 4662
+  Computer: DC01.royalmint.test
+  SubjectUserName: svc_legacy
+  SubjectDomainName: ROYALMINT
+  AccessMask: '0x100'
+  ObjectName: DC=royalmint,DC=test
+  Properties: '%%7688 {1131f6ad-9c07-11d1-f79f-00c04fc2dcd2} {19195a5b-6da0-11d0-afd3-00c04fd930c9}'
+- EventID: 4662
+  Computer: DC01.royalmint.test
+  SubjectUserName: r.vance
+  SubjectDomainName: ROYALMINT
+  AccessMask: '0x100'
+  ObjectName: DC=royalmint,DC=test
+  Properties: '%%7688 {1131f6aa-9c07-11d1-f79f-00c04fc2dcd2}'
+negative:
+- EventID: 4662
+  Computer: DC01.royalmint.test
+  SubjectUserName: DC02$
+  SubjectDomainName: ROYALMINT
+  AccessMask: '0x100'
+  ObjectName: DC=royalmint,DC=test
+  Properties: '%%7688 {1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}'
+- EventID: 4662
+  Computer: DC01.royalmint.test
+  SubjectUserName: MSOL_3f2a1b0c9d8e
+  SubjectDomainName: ROYALMINT
+  AccessMask: '0x100'
+  Properties: '%%7688 {1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}'
+- EventID: 4662
+  Computer: DC01.royalmint.test
+  SubjectUserName: svc_legacy
+  SubjectDomainName: ROYALMINT
+  AccessMask: '0x10'
+  Properties: '%%7685 {bf967a86-0de6-11d0-a285-00aa003049e2}'

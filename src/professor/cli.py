@@ -239,6 +239,15 @@ def arturo(
         ws.save(state)
 
 
+def _register_extra_commands() -> None:
+    from professor import cli_denver
+
+    cli_denver.register(app)
+
+
+_register_extra_commands()
+
+
 def main() -> None:
     """Entry point used by ``python -m professor``."""
     app()
