@@ -7,11 +7,13 @@ requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"
 authors = [{ name = "Daniel Guillaumont" }]
 dependencies = [
+    "fastapi>=0.165.0",
     "jsonschema>=4.21",
     "pydantic>=2.7",
     "pyyaml>=6.0",
     "rustworkx>=0.15",
     "typer>=0.12",
+    "uvicorn>=0.55.0",
 ]
 
 [project.scripts]
@@ -30,6 +32,7 @@ packages = ["src/professor"]
 
 [dependency-groups]
 dev = [
+    "httpx>=0.29.0",
     "hypothesis>=6.100",
     "mypy>=1.10",
     "networkx>=3.3",

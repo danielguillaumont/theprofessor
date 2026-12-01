@@ -61,6 +61,24 @@ def scenario(
         typer.echo(f"  wrote {len(paths)} files to {out}")
 
 
+@app.command()
+def serve(
+    host: Annotated[
+        str, typer.Option(help="Interface to bind. Keep 127.0.0.1 unless you need LAN access.")
+    ] = "127.0.0.1",
+    port: Annotated[int, typer.Option(help="Port to listen on.")] = 8000,
+    ui: Annotated[
+        Path | None, typer.Option(help="Built Heist Board directory (web/dist) to serve at /.")
+    ] = None,
+) -> None:
+    """Run the API (and optionally the Heist Board UI)."""
+    import uvicorn
+
+    from professor.api import create_app
+
+    uvicorn.run(create_app(static_dir=ui), host=host, port=port, log_level="info")
+
+
 def main() -> None:
     """Entry point used by ``python -m professor``."""
     app()
