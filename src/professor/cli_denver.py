@@ -1,8 +1,11 @@
-"""``professor detections`` (Denver): list the shipped Sigma rules and print their KQL.
+"""Denver commands: ``professor detections`` (Sigma rules, KQL) and ``professor export``.
 
 Registered on the main Typer app by :func:`register`. Reads local files only.
 """
 
+import os
+import time
+from pathlib import Path
 from typing import Annotated
 
 import typer
@@ -45,6 +48,54 @@ def detections(
         raise typer.Exit(1) from exc
 
 
+FORMATS = ("markdown", "attack-flow", "navigator")
+
+
+def stix_time() -> str:
+    """STIX timestamp: ``SOURCE_DATE_EPOCH`` when set (reproducible builds), else now (UTC)."""
+    raw = os.environ.get("SOURCE_DATE_EPOCH")
+    seconds = int(raw) if raw and raw.isdigit() else int(time.time())
+    return time.strftime("%Y-%m-%dT%H:%M:%S.000Z", time.gmtime(seconds))
+
+
+def export(
+    fmt: Annotated[
+        str, typer.Argument(metavar="FORMAT", help="markdown, attack-flow or navigator.")
+    ],
+    out: Annotated[Path | None, typer.Option(help="Write here instead of stdout.")] = None,
+    redact: Annotated[
+        bool, typer.Option("--redact", help="Replace names and ids with stable pseudonyms.")
+    ] = False,
+    state: Annotated[Path, typer.Option(help="Planning state file.")] = Path("professor-plan.json"),
+) -> None:
+    """Export the saved plan as a Markdown report, an Attack Flow bundle or a Navigator layer."""
+    from professor.denver.exports import dumps, to_attack_flow, to_markdown, to_navigator
+    from professor.denver.view import build_view
+    from professor.workspace import Workspace
+
+    if fmt not in FORMATS:
+        typer.echo(f"error: FORMAT must be one of {', '.join(FORMATS)}", err=True)
+        raise typer.Exit(2)
+    try:
+        view = build_view(Workspace.load(state), redact=redact)
+    except ProfessorError as exc:
+        typer.echo(f"error: {exc}", err=True)
+        raise typer.Exit(1) from exc
+    if fmt == "markdown":
+        text = to_markdown(view)
+    elif fmt == "attack-flow":
+        text = dumps(to_attack_flow(view, stix_time()))
+    else:
+        text = dumps(to_navigator(view))
+    if out is None:
+        typer.echo(text, nl=False)
+    else:
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(text, encoding="utf-8")
+        typer.echo(f"Wrote {fmt} to {out}" + (" (redacted)" if redact else ""))
+
+
 def register(app: typer.Typer) -> None:
     """Add the Denver commands to ``app``."""
     app.command()(detections)
+    app.command()(export)

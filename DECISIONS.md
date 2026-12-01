@@ -193,3 +193,25 @@ each. Newest at the bottom.
     - *Sample evaluation:* samples are matched by walking pySigma's own parsed condition tree
       (`professor.denver.sigma.matches`), so the tests read each rule exactly as the KQL compiler
       does.
+
+24. **Exports: what each format contains and how redaction works.**
+    - *One view, three renderers.* `professor.denver.view.build_view` builds a single view from
+      the saved planning state: each persona's cheapest route before and after the plan, fixes
+      with rule, KQL and Arturo estimates, vetoes, and exposure. Markdown, Attack Flow and
+      Navigator all render that view, so they cannot disagree.
+    - *Attack Flow* models each persona's cheapest route **before** the plan, which is the
+      attack the plan defends against. Each action's description says whether the plan removes,
+      detects or leaves that step open. Scope is `attack-tree`. The CTID extension-definition
+      and identity objects are included verbatim (Apache-2.0). Bundles validate against the
+      official Attack Flow 2.0 schema, kept in `tests/fixtures/attack_flow/` with the OASIS
+      common schemas stubbed so the test runs offline.
+    - *Determinism.* Markdown has no timestamp. STIX ids are UUIDv5 of their content. STIX
+      `created` uses `SOURCE_DATE_EPOCH` when set, otherwise the current time, because STIX
+      requires real timestamps.
+    - *Navigator* uses layer format 4.5 with ATT&CK 16. Techniques come from the detection
+      rule linked to each edge kind's card. Edge kinds with no rule (MemberOf, Contains, ...)
+      have no technique and do not appear.
+    - *Redaction* replaces every node name and id with a stable pseudonym by kind, every edge id
+      with `E-NNNN`, and input paths with `input-N`. It drops veto reasons and string-valued
+      overrides entirely, because free text can hold names that no mapping would catch. A test
+      checks that no node name or id from the graph survives in any format.
