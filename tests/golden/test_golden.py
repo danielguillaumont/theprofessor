@@ -22,7 +22,9 @@ from professor.moscow import (
     prune_to_tier_zero,
     shortest_path,
 )
-from tests.helpers import build, effort
+from professor.solver.exact import solve_exact
+from professor.solver.problem import prepare
+from tests.helpers import build, effort, effort_personas
 
 GOLDEN = sorted((Path(__file__).parent / "graphs").glob("*.yaml"))
 
@@ -87,3 +89,26 @@ def test_golden(path: Path) -> None:
         assert cut.feasible
         assert math.isclose(cut.cost, exp["min_cut"]["cost"])
         assert sorted(cut.edges) == sorted(exp["min_cut"]["edges"])
+
+
+INTERDICTION = [p for p in GOLDEN if "interdiction" in yaml.safe_load(p.read_text())["expected"]]
+
+
+def test_interdiction_goldens_cover_most_graphs() -> None:
+    assert len(INTERDICTION) >= 10
+
+
+@pytest.mark.parametrize("path", INTERDICTION, ids=[p.stem for p in INTERDICTION])
+def test_golden_interdiction_exact(path: Path) -> None:
+    g, doc = load(path)
+    for case in doc["expected"]["interdiction"]:
+        problem = prepare(g, g.principal_ids(), effort_personas(), case["budget"])
+        plan = solve_exact(problem)
+        assert plan.optimal
+        assert sorted(f.edge_id for f in plan.fixes) == sorted(case["fixes"]), case
+        assert all(f.action == "remove" for f in plan.fixes)
+        (outcome,) = plan.outcomes
+        if case["cost"] is None:
+            assert outcome.contained, case
+        else:
+            assert outcome.cost == pytest.approx(case["cost"]), case

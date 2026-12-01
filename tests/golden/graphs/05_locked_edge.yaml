@@ -12,3 +12,6 @@ expected:
   shortest: {cost: 2}
   k_paths: [2, 4]
   min_cut: {cost: 5, edges: ["GenericAll:u->a", "AdminTo:u->b"]}
+  interdiction:
+    - {budget: 4, fixes: ["GenericAll:u->a"], cost: 4}
+    - {budget: 5, fixes: ["AdminTo:u->b", "GenericAll:u->a"], cost: null}

@@ -31,7 +31,8 @@ uv run ruff check . && uv run ruff format --check .
 uv run mypy src
 uv run pytest -q                 # all tests
 uv run pytest tests/property -q  # property tests
-uv run python bench/run.py       # benchmarks -> bench/RESULTS.md
+uv run python bench/run.py       # benchmarks -> bench/RESULTS.md, bench/results/solvers.json
+uv run python bench/run.py --quick --check  # small-graph solver checks (CI)
 uv run professor scenario royal-mint --seed 7
 docker compose up                # API + UI with Royal Mint loaded
 uv run professor serve --ui web/dist  # API on 127.0.0.1:8000 (+ built UI)

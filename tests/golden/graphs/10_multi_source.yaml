@@ -11,3 +11,6 @@ expected:
   shortest: {cost: 1, edges: ["MemberOf:a->c", "HasSession:c->da", "TierZero:da->T0"]}
   k_paths: [1, 2, 4]
   min_cut: {cost: 2, edges: ["GenericAll:a->da", "HasSession:c->da"]}
+  interdiction:
+    - {budget: 1, fixes: ["HasSession:c->da"], cost: 4}
+    - {budget: 2, fixes: ["GenericAll:a->da", "HasSession:c->da"], cost: null}

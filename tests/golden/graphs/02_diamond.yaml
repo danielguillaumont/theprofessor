@@ -11,3 +11,7 @@ expected:
   shortest: {cost: 2, edges: ["GenericAll:u->a", "WriteDacl:a->da", "TierZero:da->T0"]}
   k_paths: [2, 4]
   min_cut: {cost: 3, edges: ["WriteDacl:a->da", "AdminTo:u->b"]}
+  interdiction:
+    - {budget: 1, fixes: [], cost: 2}  # AdminTo alone fits but helps nobody: spend nothing
+    - {budget: 2, fixes: ["WriteDacl:a->da"], cost: 4}
+    - {budget: 3, fixes: ["AdminTo:u->b", "WriteDacl:a->da"], cost: null}

@@ -9,3 +9,6 @@ expected:
   shortest: {cost: 1, edges: ["WriteDacl:u->da", "TierZero:da->T0"]}
   k_paths: [1, 3]
   min_cut: {cost: 4, edges: ["GenericAll:u->da", "WriteDacl:u->da"]}
+  interdiction:
+    - {budget: 2, fixes: ["WriteDacl:u->da"], cost: 3}
+    - {budget: 4, fixes: ["GenericAll:u->da", "WriteDacl:u->da"], cost: null}

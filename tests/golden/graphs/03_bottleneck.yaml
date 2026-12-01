@@ -13,3 +13,6 @@ expected:
   k_paths: [2, 2, 2]
   min_cut: {cost: 2, edges: ["AddMember:h->da"]}
   contracted_nodes: []
+  interdiction:
+    - {budget: 1, fixes: [], cost: 2}
+    - {budget: 2, fixes: ["AddMember:h->da"], cost: null}

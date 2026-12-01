@@ -8,3 +8,6 @@ expected:
   shortest: {cost: 2, edges: ["GenericAll:u->da", "TierZero:da->T0"]}
   k_paths: [2]
   min_cut: {cost: 3, edges: ["GenericAll:u->da"]}
+  interdiction:  # hand-worked: budget -> fixes removed, attacker cost after (null = contained)
+    - {budget: 2, fixes: [], cost: 2}
+    - {budget: 3, fixes: ["GenericAll:u->da"], cost: null}

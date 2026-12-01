@@ -12,3 +12,6 @@ expected:
   k_paths: [2]
   min_cut: {cost: 1, edges: ["MemberOf:g1->g2"]}
   contracted_nodes: [g1, g2]
+  interdiction:  # the chain is contracted; the fix resolves to its cheapest member
+    - {budget: 0, fixes: [], cost: 2}
+    - {budget: 1, fixes: ["MemberOf:g1->g2"], cost: null}

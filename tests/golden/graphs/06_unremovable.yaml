@@ -11,3 +11,5 @@ expected:
   shortest: {cost: 2}
   k_paths: [2, 5]
   min_cut: {feasible: false}
+  interdiction:
+    - {budget: 10, fixes: [], cost: 2}

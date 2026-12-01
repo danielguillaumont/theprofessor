@@ -13,3 +13,7 @@ expected:
   k_paths: [2, 5]
   min_cut: {cost: 3, edges: ["GenericAll:u->da", "AdminTo:u->y"]}
   pruned_edges: ["GenericAll:da->x"]
+  interdiction:
+    - {budget: 1, fixes: [], cost: 2}
+    - {budget: 2, fixes: ["AdminTo:u->y"], cost: 5}
+    - {budget: 3, fixes: ["AdminTo:u->y", "GenericAll:u->da"], cost: null}

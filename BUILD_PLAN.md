@@ -176,7 +176,7 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 - **Gate:** live re-plan animates on Royal Mint in the UI; recorded GIF in README. ✅ Passed 2026-12-01 (bench/RESULTS.md).
 
 ### Phase 3 — The Endgame (weeks 5–6)
-- [ ] Exact MIP solver.
+- [x] Exact MIP solver.
 - [ ] Double-oracle solver.
 - [ ] Robust mode with stability scores.
 - [ ] Veto loop + Arturo estimates.

@@ -67,3 +67,30 @@ each. Newest at the bottom.
 
 14. **The first route is "Plan A"; a persona with no route is "Contained".** Taken from the demo
     script (§10: "Plan A — Tokyo's route", "Plan Paris activated").
+
+## Phase 3
+
+15. **Exact MIP modelling choices (§6.2).**
+    - *Detection is its own action.* §6.2 gives one `x_a` per edge but two kinds of fix. Each
+      edge gets a removal variable (priced by `removal_cost`) and, if its card is detectable, a
+      detection variable (priced by the card's `detection_cost`, uplift `noise_uplift × w_noise`).
+      At most one action per edge, and both count against the same budget B.
+    - *Detection stays available on vetoed edges*, so §6.4's "offer the detection" falls out of
+      the model.
+    - *Removal big-M and containment cap.* `BIG` is `M_p = Σ_a (c_a^p + max uplift) + 1`, which
+      exceeds any simple path. The persona's potential at T0 is bounded by `M_p`, so a contained
+      persona scores exactly `M_p`. Without the cap, cutting one route twice would look better
+      than cutting two routes once.
+    - *Ties.* A second pass holds the optimum and minimizes spend, so the plan never pays for
+      fixes that change nothing.
+    - *Backend.* SCIP via OR-Tools `pywraplp`, single-threaded for determinism. CP-SAT is not
+      used because the potentials are continuous.
+    - *Problem size.* The MIP runs on the Moscow planning graph: nodes that reach T0 and are
+      reachable from the start set, with MemberOf chains contracted. Fixes on contracted edges
+      resolve to the cheapest original member.
+
+16. **Benchmark graphs are Royal Mint scaled up** (`bench/scale.py`). §7 asks for 1k / 10k / 100k
+    nodes but not which graphs. Royal Mint's spec is multiplied by a factor fitted from two
+    probes, giving about 1k / 10k / 100k nodes with the same shape. All of it is synthetic
+    (`.TEST` domains, seed 7). To make 100k possible, the name generator now falls back to a
+    counter suffix after 100 collisions. Royal Mint itself is unchanged (same node and edge hash).

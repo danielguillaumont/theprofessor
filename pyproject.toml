@@ -9,6 +9,7 @@ authors = [{ name = "Daniel Guillaumont" }]
 dependencies = [
     "fastapi>=0.165.0",
     "jsonschema>=4.21",
+    "ortools>=9.15.6755",
     "pydantic>=2.7",
     "pyyaml>=6.0",
     "rustworkx>=0.15",
@@ -52,7 +53,7 @@ src = ["src", "tests", "bench"]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "T20", "N"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["professor", "tests"]
+known-first-party = ["bench", "professor", "tests"]
 
 [tool.ruff.lint.per-file-ignores]
 "bench/**" = ["T20"]
@@ -63,6 +64,12 @@ python_version = "3.12"
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["src"]
+
+[[tool.mypy.overrides]]
+# OR-Tools ships unannotated .pyi stubs and no py.typed marker; its use is confined to
+# professor/solver/exact.py and solver/oracle.py, which cast every value they read back.
+module = ["ortools", "ortools.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

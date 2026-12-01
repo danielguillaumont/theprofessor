@@ -11,3 +11,6 @@ expected:
   shortest: {cost: 3}
   k_paths: [3, 3]
   min_cut: {cost: 4, edges: ["AdminTo:h->m"]}
+  interdiction:
+    - {budget: 3, fixes: [], cost: 3}
+    - {budget: 4, fixes: ["AdminTo:h->m"], cost: null}

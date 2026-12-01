@@ -7,6 +7,12 @@ from hypothesis import strategies as st
 
 from professor.graph import CostVector, Edge, Graph, Node, with_super_sink
 from professor.kinds import T0_ID
+from professor.solver.personas import Persona, PersonaSet
+
+
+def effort_personas(noise: float = 0.0) -> PersonaSet:
+    """A single persona that scores edges by effort (plus ``noise`` x noise), prior 1."""
+    return PersonaSet((Persona("effort", "Effort", "test persona", 1.0, 1.0, noise, 0.0),), "test")
 
 
 def build(

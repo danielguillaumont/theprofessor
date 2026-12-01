@@ -12,7 +12,6 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any
 
-from professor.errors import ScenarioError
 from professor.scenario.spec import ScenarioSpec
 
 FIRST = [
@@ -137,7 +136,8 @@ class _Domain:
         return obj
 
     def person_name(self) -> str:
-        for _ in range(10_000):
+        n = ""
+        for _ in range(100):
             n = f"{self.rng.choice(FIRST)}.{self.rng.choice(LAST)}"
             if n not in self._names:
                 self._names.add(n)
@@ -146,7 +146,10 @@ class _Domain:
             if n not in self._names:
                 self._names.add(n)
                 return n
-        raise ScenarioError("synthetic name space exhausted")  # pragma: no cover
+        # Very large scenarios exhaust first.last[2-99]; fall back to a unique counter suffix.
+        n = f"{n}.{len(self._names)}"
+        self._names.add(n)
+        return n
 
 
 def _ref(obj: _Obj) -> dict[str, str]:
