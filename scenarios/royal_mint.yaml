@@ -1,0 +1,32 @@
+# Royal Mint: small seeded single-domain AD (~300 nodes) used by the demo, UI and docs.
+# Entirely synthetic. The domain uses the reserved .test TLD.
+name: royal-mint
+title: Royal Mint
+description: >
+  A small printing works with one domain, a helpdesk with too much reach, a few stale ACL
+  grants, admins who log on to ordinary servers, and a legacy service account that can DCSync.
+seed: 7
+domain: ROYALMINT.TEST
+staff_users: 160
+admin_users: 8
+domain_admins: 3
+service_accounts: 6
+workstations: 64
+servers: 20
+domain_controllers: 2
+departments: [Printing, Engraving, Vault, Logistics, Finance, Security]
+disabled_fraction: 0.05
+misconfig:
+  helpdesk_reset_fraction: 0.25
+  helpdesk_reset_admins: 1
+  domain_users_rdp_servers: 2
+  da_sessions_on_servers: 2
+  admin_sessions_on_workstations: 2
+  stale_acl_grants: 6
+  dcsync_service_account: true
+  laps_readers: true
+  svc_delegation_to_dc: 1
+  rbcd_grants: 1
+  it_admins_add_member_server_admins: true
+  gpo_editors: true
+  legacy_wrapper_groups: 3
