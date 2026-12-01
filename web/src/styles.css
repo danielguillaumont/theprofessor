@@ -116,3 +116,18 @@ aside {
 .ticket button.veto, .veto-form button { margin-top: 6px; background: transparent; color: var(--red); border: 1px solid currentColor; padding: 2px 8px; font: inherit; cursor: pointer; }
 .veto-form { display: flex; gap: 6px; margin-top: 6px; }
 .veto-form input { flex: 1; background: transparent; color: var(--ink); border: 1px solid var(--line); padding: 3px 6px; font: inherit; }
+
+/* Robust mode */
+.meta select { background: var(--panel); color: var(--ink); border: 1px solid var(--line); font: inherit; padding: 1px 4px; }
+.robust-toggle { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; cursor: pointer; }
+.robust-toggle small { color: var(--muted); }
+.robust-toggle input { accent-color: #ffb300; }
+.pending { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+.robust-summary { border: 1px dashed var(--line); padding: 8px 10px; margin: 6px 0 12px; font-size: 12px; color: var(--muted); }
+.robust-summary.swapped { border-color: #ffb300; color: var(--ink); }
+.ticket.unstable, .ticket.swapped-out { border-left-color: #ffb300; }
+.ticket.swapped-out { opacity: 0.85; }
+.ticket.swapped-out .title { text-decoration: line-through; text-decoration-color: #ffb300; }
+.ticket.swapped-out .action, .ticket.unstable .stability { color: #ffb300; }
+.ticket .stability { margin-top: 3px; color: var(--muted); }
+.ticket .head .added { color: var(--cyan); text-transform: uppercase; letter-spacing: 0.06em; }

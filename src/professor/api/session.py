@@ -15,6 +15,7 @@ from professor.paths import default_cards_dir
 from professor.rio.cost_cards import CardSet, apply_cards, load_card_set
 from professor.rio.personas import load_personas
 from professor.scenario import generate, load_spec
+from professor.scenario.spec import scenario_path
 from professor.solver.counterplay import CounterplayEvent, Heist, apply_fix, start_heist
 from professor.solver.personas import PersonaSet
 
@@ -54,17 +55,24 @@ class Session:
         self.history.pop()
 
 
-class SessionStore:
-    """Thread-safe registry of sessions."""
+MAX_SESSIONS = 16
+"""Live sessions kept by default; creating one more evicts the oldest (threat model T5)."""
 
-    def __init__(self) -> None:
+
+class SessionStore:
+    """Thread-safe registry of at most ``max_sessions`` sessions, oldest evicted first."""
+
+    def __init__(self, max_sessions: int = MAX_SESSIONS) -> None:
+        if max_sessions < 1:
+            raise ValueError("max_sessions must be at least 1")
+        self.max_sessions = max_sessions
         self._sessions: dict[str, Session] = {}
         self._next = 1
         self._lock = threading.Lock()
 
     def create(self, scenario: str, seed: int | None = None) -> Session:
         """Generate and price a scenario, then compute every persona's Plan A."""
-        spec = load_spec(scenario)
+        spec = load_spec(scenario_path(scenario))
         used_seed = spec.seed if seed is None else seed
         cards = load_card_set(default_cards_dir())
         personas = load_personas()
@@ -77,6 +85,8 @@ class SessionStore:
             self._next += 1
             session = Session(sid, spec.name, used_seed, cards, personas, full, principals, [heist])
             self._sessions[sid] = session
+            while len(self._sessions) > self.max_sessions:
+                del self._sessions[next(iter(self._sessions))]
         return session
 
     def get(self, sid: str) -> Session:

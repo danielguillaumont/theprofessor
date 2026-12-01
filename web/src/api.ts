@@ -8,6 +8,12 @@ export interface Persona {
   weights: Record<string, number>;
   rationale: Record<string, string>;
 }
+export interface ScenarioOut {
+  name: string;
+  title: string;
+  description: string;
+  seed: number;
+}
 export interface Session {
   id: string;
   scenario: string;
@@ -97,6 +103,7 @@ async function call<T>(method: string, path: string, body?: unknown): Promise<T>
 
 export const api = {
   personas: () => call<Persona[]>("GET", "/api/personas"),
+  scenarios: () => call<ScenarioOut[]>("GET", "/api/scenarios"),
   createSession: (scenario: string, seed?: number) =>
     call<Session>("POST", "/api/sessions", { scenario, seed: seed ?? null }),
   graph: (sid: string) => call<GraphOut>("GET", `/api/sessions/${sid}/graph`),
@@ -134,13 +141,39 @@ export interface SolveOut {
   solver: string;
   optimal: boolean;
   objective: number;
-  fixes: { edge_id: string; action: string; cost: number }[];
+  fixes: PlannedFix[];
   exposure_before: number;
   exposure_after: number;
   cheapest_before: Record<string, number | null>;
   cheapest_after: Record<string, number | null>;
   tickets: TicketOut[];
+  robust: RobustOut | null;
+}
+export interface PlannedFix {
+  edge_id: string;
+  action: string;
+  cost: number;
+}
+export interface RobustOut {
+  samples: number;
+  seed: number;
+  swapped: boolean;
+  stability: Record<string, number>;
+  nominal_fixes: PlannedFix[];
+  nominal_stability: Record<string, number>;
+  mean_value: number;
+  worst_value: number;
+  nominal_mean_value: number;
+  nominal_worst_value: number;
 }
 
-export const solve = (sid: string, budget: number, vetoes: VetoIn[]) =>
-  call<SolveOut>("POST", `/api/sessions/${sid}/solve`, { budget, solver: "exact", vetoes });
+export const ROBUST_SAMPLES = 32;
+
+export const solve = (sid: string, budget: number, vetoes: VetoIn[], robust = false) =>
+  call<SolveOut>("POST", `/api/sessions/${sid}/solve`, {
+    budget,
+    solver: "exact",
+    vetoes,
+    robust,
+    samples: ROBUST_SAMPLES,
+  });

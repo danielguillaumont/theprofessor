@@ -16,6 +16,14 @@
       "peak_rss_gb": 3.31,
       "min_available_gb": 0.32,
       "total_gb": 15.7
+    },
+    {
+      "command": "uv run --with psutil python bench/peakmem.py uv run python bench/run.py --append --skip-royal-mint --sizes \"\" --scenarios bank-of-spain --robust-cases bank-of-spain --robust-samples 200",
+      "case": "bank-of-spain (solvers + robust, 200 samples)",
+      "exit": 0,
+      "peak_rss_gb": 1.72,
+      "min_available_gb": 0.06,
+      "total_gb": 15.7
     }
   ]
 }

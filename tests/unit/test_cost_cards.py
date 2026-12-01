@@ -33,7 +33,7 @@ def test_shipped_cards_validate_and_cover_common_kinds() -> None:
         assert card.sources and all(s.url.startswith("https://") for s in card.sources)
         if card.detectable:
             assert card.detection_cost > 0
-    assert cs.version == "1.1.0"
+    assert cs.version == "1.2.0"
     assert len(cs.hash) == 64
 
 

@@ -28,7 +28,8 @@ class PersonaOut(BaseModel):
 class SessionIn(BaseModel):
     """Request to load a scenario."""
 
-    scenario: str = "royal-mint"
+    scenario: str = Field("royal-mint", pattern=r"^[a-z0-9][a-z0-9-]{0,63}$")
+    """A shipped scenario name. Paths are not accepted over the API."""
     seed: int | None = None
 
 
@@ -179,6 +180,9 @@ class SolveIn(BaseModel):
     solver: Literal["exact", "double-oracle"] = "exact"
     vetoes: list[VetoIn] = Field(default_factory=list)
     owners: dict[str, str] = Field(default_factory=dict)
+    robust: bool = False
+    samples: int = Field(32, ge=1, le=500)
+    """Latin-hypercube cost samples for robust mode (BUILD_PLAN §6.6)."""
 
 
 class PlannedFixOut(BaseModel):
@@ -206,6 +210,22 @@ class TicketOut(BaseModel):
     arturo: str
 
 
+class RobustOut(BaseModel):
+    """Robust mode: how stable each fix is, and what the nominal plan would have done."""
+
+    samples: int
+    seed: int
+    swapped: bool
+    stability: dict[str, float]
+    """Robust plan's fixes: edge id -> share of cost samples whose own optimum also picks it."""
+    nominal_fixes: list[PlannedFixOut]
+    nominal_stability: dict[str, float]
+    mean_value: float
+    worst_value: float
+    nominal_mean_value: float
+    nominal_worst_value: float
+
+
 class SolveOut(BaseModel):
     """The budget plan, its effect, and the change tickets."""
 
@@ -220,3 +240,4 @@ class SolveOut(BaseModel):
     cheapest_before: dict[str, float | None]
     cheapest_after: dict[str, float | None]
     tickets: list[TicketOut]
+    robust: RobustOut | None = None

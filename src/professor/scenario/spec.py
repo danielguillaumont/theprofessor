@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from professor.errors import ScenarioError
 from professor.paths import default_scenarios_dir
+from professor.scenario.entra import EntraSpec
 
 RESERVED_TLDS = (".TEST", ".EXAMPLE", ".INVALID")
 """RFC 2606 reserved TLDs. Synthetic domains must use one so they can never be real."""
@@ -33,7 +34,7 @@ class MisconfigSpec(BaseModel):
 
 
 class ScenarioSpec(BaseModel):
-    """A seeded synthetic Active Directory domain."""
+    """A seeded synthetic Active Directory domain, optionally with an Entra ID tenant."""
 
     model_config = ConfigDict(extra="forbid")
 
@@ -52,6 +53,8 @@ class ScenarioSpec(BaseModel):
     departments: list[str] = Field(min_length=1)
     disabled_fraction: float = Field(0.05, ge=0, lt=1)
     misconfig: MisconfigSpec = Field(default_factory=MisconfigSpec)
+    entra: EntraSpec | None = None
+    """Optional Entra ID tenant synced with the domain (hybrid scenarios)."""
 
     @field_validator("domain")
     @classmethod

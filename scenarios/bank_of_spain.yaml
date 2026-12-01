@@ -1,0 +1,52 @@
+# Bank of Spain: large seeded hybrid scenario, an AD domain synced to an Entra ID tenant.
+# Entirely synthetic. The domain uses the reserved .test TLD; tenant ids are seeded UUIDs.
+name: bank-of-spain
+title: Bank of Spain
+description: >
+  A central bank with a large domain synced to Entra ID with password writeback. Cloud
+  helpdesk admins can reset users who hold app roles, app owners and app admins can add
+  secrets to a service principal that can grant itself directory roles, a VM's managed
+  identity holds a privileged role, and synced AD admins carry cloud roles.
+seed: 11
+domain: BANKOFSPAIN.TEST
+staff_users: 1500
+admin_users: 30
+domain_admins: 4
+service_accounts: 12
+workstations: 400
+servers: 80
+domain_controllers: 3
+departments: [Treasury, Markets, Supervision, Payments, Statistics, Vault, Legal, Security]
+disabled_fraction: 0.06
+misconfig:
+  helpdesk_reset_fraction: 0.2
+  helpdesk_reset_admins: 2
+  domain_users_rdp_servers: 3
+  da_sessions_on_servers: 3
+  admin_sessions_on_workstations: 4
+  stale_acl_grants: 18
+  dcsync_service_account: true
+  laps_readers: true
+  svc_delegation_to_dc: 2
+  rbcd_grants: 2
+  it_admins_add_member_server_admins: true
+  gpo_editors: true
+  legacy_wrapper_groups: 4
+entra:
+  synced_fraction: 0.85
+  cloud_users: 120
+  global_admins: 3
+  groups: 24
+  apps: 18
+  vms: 12
+  misconfig:
+    password_writeback: true
+    helpdesk_admins: 4
+    reset_targets_with_roles: 3
+    app_admins: 3
+    app_owners: 6
+    privileged_app: true
+    role_group_owner: true
+    vm_contributors: 3
+    privileged_managed_identity: true
+    synced_ad_admins_with_roles: 3

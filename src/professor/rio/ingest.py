@@ -53,21 +53,41 @@ def add_document(doc: Any, builder: GraphBuilder) -> str:
     return fmt
 
 
+MAX_ZIP_MEMBER_BYTES = 4 << 30
+"""Largest uncompressed JSON member read from a zip (4 GiB). Guards against zip bombs."""
+
+
 def _decode(raw: bytes, label: str) -> Any:
     try:
         return json.loads(raw.decode("utf-8-sig"))
     except (UnicodeDecodeError, json.JSONDecodeError) as exc:
         raise IngestError(f"{label}: not valid UTF-8 JSON ({exc})") from exc
+    except RecursionError as exc:
+        raise IngestError(f"{label}: JSON nested too deeply") from exc
 
 
 def _documents(path: Path) -> Iterator[tuple[str, Any]]:
     if not path.is_file():
         raise IngestError(f"input file not found: {path}")
     if path.suffix.lower() == ".zip":
-        with zipfile.ZipFile(path) as archive:
-            for name in sorted(archive.namelist()):
-                if name.lower().endswith(".json"):
-                    yield f"{path}!{name}", _decode(archive.read(name), name)
+        try:
+            archive = zipfile.ZipFile(path)
+        except zipfile.BadZipFile as exc:
+            raise IngestError(f"{path}: not a valid zip file ({exc})") from exc
+        with archive:
+            for info in sorted(archive.infolist(), key=lambda i: i.filename):
+                if not info.filename.lower().endswith(".json"):
+                    continue
+                if info.file_size > MAX_ZIP_MEMBER_BYTES:
+                    raise IngestError(
+                        f"{path}!{info.filename}: {info.file_size:,} bytes uncompressed is over "
+                        f"the {MAX_ZIP_MEMBER_BYTES:,}-byte limit"
+                    )
+                try:
+                    raw = archive.read(info)
+                except (zipfile.BadZipFile, OSError) as exc:
+                    raise IngestError(f"{path}!{info.filename}: unreadable ({exc})") from exc
+                yield f"{path}!{info.filename}", _decode(raw, info.filename)
         return
     yield str(path), _decode(path.read_bytes(), str(path))
 

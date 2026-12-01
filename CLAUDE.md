@@ -34,8 +34,10 @@ uv run pytest tests/property -q  # property tests
 uv run python bench/run.py       # benchmarks -> bench/RESULTS.md, bench/results/solvers.json
 uv run python bench/run.py --quick --check  # small-graph solver checks (CI)
 uv run python bench/run.py --sizes 10000 --append --skip-royal-mint --robust-samples 0  # one size at a time
+uv run python bench/run.py --append --skip-royal-mint --sizes "" --scenarios bank-of-spain --robust-cases bank-of-spain --robust-samples 200
 uv run --with "pulp<3" --with heapdict --with gurobipy python bench/ijcai24_compare.py  # needs private/ijcai24
 uv run professor scenario royal-mint --seed 7
+uv run professor scenario bank-of-spain        # large hybrid AD + Entra (seed 11)
 uv run professor plan --scenario royal-mint --budget 11.5   # or: professor plan FILES... --budget B
 uv run professor veto <edge_id> --reason "..."             # lock, log, show Arturo impact, re-solve
 uv run professor arturo <edge_id> [--set field=value]       # impact estimates / admin overrides

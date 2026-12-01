@@ -8,10 +8,16 @@
   Hypothesis properties, benchmarks (1k / 10k / 100k + IJCAI 2024); gate passed 2026-12-01
   (bench/RESULTS.md, "Phase 3 gate").
 
+- **Phase 4 so far**: Denver (31 Sigma rules with samples, KQL), exports (Markdown, Attack
+  Flow, Navigator, redaction), Lisbon change tickets (CLI, API, "Endgame · tickets" UI mode).
+
 ## Current
-- Phase 4 — The Getaway, starting with Denver (Sigma rules + KQL).
+- Phase 4: Bank of Spain scenario (large hybrid AD + Entra, robust mode in the UI). Next:
+  public site + Pyodide demo, threat model / README / demo video, signed release + SBOM.
 - Docker Desktop is quit (your instruction). `docker compose` waits until Docker is running
   again, so the other Phase 4 tasks go first.
+- Demo step 5 (robust swap) uses Bank of Spain at its half-min-cut budget (28.5 h): a real
+  swap, so no illustrative scenario was needed (DECISIONS 26).
 
 ## For you to decide when you're back
 - **Double oracle at 100k.** With a 60 s limit it does not converge at 100k, and at full budget
@@ -28,7 +34,7 @@
   reaching Tier Zero on the CE sample data. Exporting from CE and ingesting that JSON matches
   exactly. Reimplementing CE post-processing is not in BUILD_PLAN; tell me if you want it.
 
-Decisions taken on your behalf, and the ones you made, are in DECISIONS.md (latest: 20–22).
+Decisions taken on your behalf, and the ones you made, are in DECISIONS.md (latest: 23–26).
 
 ## Environment notes
 - The three `firedoor-*` containers were stopped (not removed) to free memory, at your request.

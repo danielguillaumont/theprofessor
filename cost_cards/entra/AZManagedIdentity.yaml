@@ -1,0 +1,16 @@
+edge_kind: AZManagedIdentity
+card_version: 1
+effort:      {low: 1, typical: 1, high: 2}
+noise:       {low: 1, typical: 2, high: 4}
+reliability: {low: 0.9, typical: 1, high: 1}
+removal_cost: {typical: 4, unit: admin_hours}
+detectable: false
+rationale: >
+  Code running on the VM can request tokens for its managed identity without knowing any
+  credential. Removing the identity, or its role assignments, means checking what the
+  workload on the VM still needs.
+sources:
+  - title: "BloodHound documentation: AZManagedIdentity edge"
+    url: https://bloodhound.specterops.io/resources/edges/az-managed-identity
+  - title: "MITRE ATT&CK T1078.004: Valid Accounts: Cloud Accounts"
+    url: https://attack.mitre.org/techniques/T1078/004/

@@ -89,9 +89,11 @@ class Row:
 
 
 def build_case(name: str) -> Graph:
-    if name == "royal-mint":
-        return priced_graph(load_spec("royal-mint"), SEED)
-    return priced_graph(scaled_spec(int(name.removeprefix("scaled-"))), SEED)
+    """A shipped scenario at its own seed, or ``scaled-N`` at :data:`SEED`."""
+    if name.startswith("scaled-"):
+        return priced_graph(scaled_spec(int(name.removeprefix("scaled-"))), SEED)
+    spec = load_spec(name)
+    return priced_graph(spec, spec.seed)
 
 
 def run_case(name: str, solvers: list[str], limit: float) -> list[Row]:
@@ -158,12 +160,21 @@ class RobustRow:
     runtime_s: float
 
 
-def run_robust(name: str, samples: int, limit: float) -> list[RobustRow]:
-    """Robust mode at half the min-cut budget, both objectives."""
+def parse_robust_case(text: str) -> tuple[str, float | None]:
+    """``"name"`` or ``"name@budget"`` -> (name, budget or None for half the min cut)."""
+    name, _, budget = text.partition("@")
+    return name, float(budget) if budget else None
+
+
+def run_robust(
+    name: str, samples: int, limit: float, budget: float | None = None
+) -> list[RobustRow]:
+    """Robust mode, both objectives, at ``budget`` (default: half the min-cut budget)."""
     graph = build_case(name)
     cards = load_card_set(default_cards_dir())
     starts = graph.principal_ids()
-    budget = round(min_cut(prune_to_tier_zero(graph), starts).cost * 0.5, 3)
+    if budget is None:
+        budget = round(min_cut(prune_to_tier_zero(graph), starts).cost * 0.5, 3)
     problem = prepare(graph, starts, load_personas(), budget, fix_options(graph, cards))
     rows = []
     for objective in ("average", "worst"):
@@ -249,7 +260,8 @@ def to_markdown(env: dict[str, Any], rows: list[Row], robust: list[RobustRow]) -
             "",
             "### Robust mode",
             "",
-            "Latin-hypercube samples of every cost card's range, at half the min-cut budget. "
+            "Latin-hypercube samples of every cost card's range, at half the min-cut budget "
+            "unless the run named one. "
             "Candidates are the nominal plan and the most frequent sample-optimal plans, each "
             "scored on every sample. *Stability* = share of samples whose optimal plan includes "
             "the fix.",
@@ -270,7 +282,9 @@ def to_markdown(env: dict[str, Any], rows: list[Row], robust: list[RobustRow]) -
 
 
 def _case_order(case: str) -> tuple[int, int]:
-    return (0, 0) if case == "royal-mint" else (1, int(case.removeprefix("scaled-")))
+    if case.startswith("scaled-"):
+        return (1, int(case.removeprefix("scaled-")))
+    return (0, 0) if case == "royal-mint" else (0, 1)
 
 
 def merge(
@@ -278,13 +292,16 @@ def merge(
 ) -> tuple[list[Row], list[RobustRow]]:
     """Merge a previous solvers.json with this run: rows of cases run now replace older ones.
 
-    Robust rows are kept from the old file unless this run computed new ones.
+    Robust rows are merged the same way, keyed by (case, budget).
     """
     ran = {r.case for r in rows}
     kept = [Row(**r) for r in old.get("rows", []) if r["case"] not in ran]
     merged = sorted([*kept, *rows], key=lambda r: (_case_order(r.case), r.budget_fraction))
+    ran_robust = {(r.case, r.budget) for r in robust}
     old_robust = [RobustRow(**r) for r in old.get("robust", [])]
-    return merged, robust or old_robust
+    kept_robust = [r for r in old_robust if (r.case, r.budget) not in ran_robust]
+    merged_robust = sorted([*kept_robust, *robust], key=lambda r: (_case_order(r.case), r.budget))
+    return merged, merged_robust
 
 
 def write_markdown(section: str, start: str = START, end: str = END) -> None:
@@ -337,6 +354,10 @@ def main() -> int:
     ap.add_argument("--robust-samples", type=int, default=2000, help="0 skips robust mode")
     ap.add_argument("--append", action="store_true", help="merge into solvers.json by case")
     ap.add_argument("--skip-royal-mint", action="store_true")
+    ap.add_argument("--scenarios", default="royal-mint", help="shipped scenarios to solve")
+    ap.add_argument(
+        "--robust-cases", default="royal-mint", help="robust cases: name or name@budget, comma list"
+    )
     ap.add_argument(
         "--render-only", action="store_true", help="rewrite RESULTS.md from solvers.json, no runs"
     )
@@ -349,11 +370,18 @@ def main() -> int:
         return 0
 
     sizes = ["1000"] if args.quick else [s for s in args.sizes.split(",") if s]
-    cases = [*([] if args.skip_royal_mint else ["royal-mint"]), *(f"scaled-{s}" for s in sizes)]
+    scenarios = [s for s in args.scenarios.split(",") if s]
+    if args.skip_royal_mint:
+        scenarios = [s for s in scenarios if s != "royal-mint"]
+    cases = [*scenarios, *(f"scaled-{s}" for s in sizes)]
     solvers = [s for s in args.solvers.split(",") if s]
     rows = [row for case in cases for row in run_case(case, solvers, args.time_limit)]
     robust = (
-        run_robust("royal-mint", args.robust_samples, args.time_limit)
+        [
+            row
+            for name, budget in (parse_robust_case(t) for t in args.robust_cases.split(",") if t)
+            for row in run_robust(name, args.robust_samples, args.time_limit, budget)
+        ]
         if not args.quick and args.robust_samples > 0
         else []
     )

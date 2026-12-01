@@ -16,7 +16,9 @@ interface Props {
 const STEP_MS = 170; // delay between revealing successive edges of a new route
 const GHOST_MS = 1100; // how long the abandoned route stays visible
 
-export const shortName = (name: string): string => name.split("@")[0].split(".")[0];
+/** "ADA.ALDER@CORP.TEST" -> "ADA.ALDER"; "DC01.CORP.TEST" -> "DC01"; "CORP.TEST" -> "CORP". */
+export const shortName = (name: string): string =>
+  name.includes("@") ? name.split("@")[0] : name.split(".")[0];
 
 /** Sigma.js view of the planning graph. Re-routes animate edge by edge. */
 export function GraphView({ data, routes, active, fixed, onEdgeClick }: Props) {

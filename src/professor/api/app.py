@@ -5,6 +5,7 @@ network calls and never touches a directory or target system.
 """
 
 import math
+from collections.abc import Sequence
 from pathlib import Path
 from typing import Annotated
 
@@ -12,6 +13,7 @@ import yaml
 from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.middleware.trustedhost import TrustedHostMiddleware
 
 from professor import __version__
 from professor.api.endgame import solve_session
@@ -77,13 +79,26 @@ def plan_of(s: Session) -> PlanOut:
     )
 
 
-def create_app(store: SessionStore | None = None, static_dir: Path | None = None) -> FastAPI:
-    """Build the app. ``static_dir`` (the built UI) is served at ``/`` when given."""
+LOOPBACK_HOSTS = ("127.0.0.1", "localhost")
+"""Host headers accepted by default. Anything else is refused, which stops DNS rebinding."""
+
+
+def create_app(
+    store: SessionStore | None = None,
+    static_dir: Path | None = None,
+    allowed_hosts: Sequence[str] = (),
+) -> FastAPI:
+    """Build the app. ``static_dir`` (the built UI) is served at ``/`` when given.
+
+    Requests must carry a loopback ``Host`` header or one in ``allowed_hosts`` (threat model
+    T4). No CORS headers are sent, so other origins cannot read responses.
+    """
     app = FastAPI(
         title="The Professor",
         version=__version__,
         description="Attack-path remediation planner. Plans, never executes.",
     )
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=[*LOOPBACK_HOSTS, *allowed_hosts])
     sessions = store or SessionStore()
 
     @app.exception_handler(SessionNotFoundError)

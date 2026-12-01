@@ -274,6 +274,23 @@ def test_load_files_json_and_zip(tmp_path: Path) -> None:
         load_files([bad])
 
 
+def test_hostile_files_raise_typed_errors(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    deep = tmp_path / "deep.json"
+    deep.write_text("[" * 200_000 + "]" * 200_000)
+    with pytest.raises(IngestError, match="nested too deeply"):
+        load_files([deep])
+    fake = tmp_path / "fake.zip"
+    fake.write_bytes(b"not a zip at all")
+    with pytest.raises(IngestError, match="not a valid zip"):
+        load_files([fake])
+    big = tmp_path / "big.zip"
+    with zipfile.ZipFile(big, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("a.json", "[" + "0," * 5000 + "0]")
+    monkeypatch.setattr("professor.rio.ingest.MAX_ZIP_MEMBER_BYTES", 1000)
+    with pytest.raises(IngestError, match="over the 1,000-byte limit"):
+        load_files([big])
+
+
 def test_engagement_import() -> None:
     g = load_documents(_sharphound_docs()).graph
     csv_text = (

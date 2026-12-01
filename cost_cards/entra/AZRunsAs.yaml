@@ -1,0 +1,17 @@
+edge_kind: AZRunsAs
+card_version: 1
+effort:      {low: 0, typical: 0, high: 0}
+noise:       {low: 0, typical: 1, high: 2}
+reliability: {low: 1, typical: 1, high: 1}
+removal_cost: {typical: 40, unit: admin_hours}
+removable: false
+detectable: false
+rationale: >
+  An app registration acts through its service principal, so control of the app is control of
+  the principal at no extra cost. The link is structural: it cannot be removed without
+  deleting the app, so the fix belongs on the edges into the app.
+sources:
+  - title: "BloodHound documentation: AZRunsAs edge"
+    url: https://bloodhound.specterops.io/resources/edges/az-runs-as
+  - title: "MITRE ATT&CK T1078.004: Valid Accounts: Cloud Accounts"
+    url: https://attack.mitre.org/techniques/T1078/004/

@@ -231,3 +231,53 @@ each. Newest at the bottom.
       and after, ticket cards, and a veto box that re-solves. This also gives the UI demo steps 4
       and 6 (budget solve; veto with Arturo, after which the kept edge becomes a detection).
       Checked in a real browser with Playwright.
+
+26. **Bank of Spain and the robust-mode demo (step 5).**
+    - *Shape.* The AD domain comes from the same generator as Royal Mint, at about 10x the
+      size. An Entra ID tenant is attached as one OpenGraph document. It has synced users with
+      both sync edges (password writeback on), cloud users, directory roles, app registrations
+      with service principals, and VMs with managed identities. On top of that sit planted
+      hybrid misconfigurations. The tenant uses its own seeded RNG, so adding it never changes
+      the AD half (tested).
+    - *New cards.* The tenant uses two edge kinds that had no cost card: `AZRunsAs` (structural,
+      not removable) and `AZManagedIdentity`. I added both, with BloodHound documentation and
+      ATT&CK sources (checked that the pages exist), and bumped the card set to 1.2.0.
+    - *Tier Zero role holders.* The Global Administrators, the role-assignable group that holds
+      Privileged Role Administrator, and the managed identity that holds Privileged
+      Authentication Administrator are tagged Tier Zero in the tenant document, the way a CE
+      export tags them. My first version did not tag them. Its plans then "fixed" Global
+      Administrator role assignments and every persona started at route cost 0. Ingest is
+      unchanged: it still closes Tier Zero over group membership only.
+    - *Your decision 3.* I checked Bank of Spain first. At half the min-cut budget (28.5 h, the
+      standard benchmark budget) robust mode swaps one fix: the nominal plan removes the legacy
+      service account's DCSync rights, and the robust plan removes AZMGGrantAppRoles from the
+      privileged service principal instead. The swap is the same at 16, 32, 64 and 200
+      samples. The DCSync fix is chosen by 52–81% of sample optima, depending on the sample
+      count. With 200 samples the swap raises the mean objective (4.767 to 4.914) but lowers the
+      worst sample (3.187 to 3.091), and the `worst` objective keeps the nominal plan.
+      bench/RESULTS.md says this and the UI shows both numbers. So Bank of Spain at 28.5 h is
+      the demo, and no illustrative scenario was added.
+    - *Samples.* bench/RESULTS.md records 200 samples for Bank of Spain, not 2000. A 200-sample
+      run peaks at about 1.7 GB RSS, free memory on this 15.7 GB machine drops close to zero,
+      and memory grows with the sample count. This follows your decision 2: record what fits,
+      don't retry. The UI uses 32 samples (about 12 s), which gives the same swap; the API
+      allows 1–500.
+    - *UI.* The header has a scenario picker. The Endgame panel has a Robust toggle: fixes
+      stable in under 50% of samples turn amber, swapped-out nominal fixes are listed with
+      their stability (always amber), and robust-only picks are tagged.
+
+27. **Threat model and the hardening it found** (docs/threat-model.md).
+    - The API now refuses non-loopback `Host` headers (DNS rebinding). `serve --allow-host`
+      adds names for LAN use.
+    - The API accepted a file path as a scenario name, which made it parse arbitrary local YAML
+      and echo validation errors. Scenario names over the API must now match the shipped-name
+      pattern.
+    - Live sessions are capped at 16, oldest evicted.
+    - Ingest raises typed `IngestError` for over-deep JSON, invalid zips, and zip members over
+      4 GiB uncompressed (zip bombs).
+
+28. **Container.** A multi-stage Dockerfile: the web build on node 22, then the app on
+    python 3.12-slim with uv 0.13.7 and the locked dependencies. It runs as a non-root user.
+    compose.yaml publishes port 8000 on the host's loopback only, with a read-only root
+    filesystem, no capabilities and no-new-privileges. Docker Desktop is quit (your
+    instruction), so `docker compose up` is untested until it runs again (PROGRESS.md).

@@ -8,6 +8,7 @@ import {
   type GraphOut,
   type Persona,
   type PlanOut,
+  type ScenarioOut,
   type Session,
   type SolveOut,
 } from "./api";
@@ -35,18 +36,36 @@ export function App() {
   const [mode, setMode] = useState<"heist" | "endgame">("heist");
   const [endgame, setEndgame] = useState<SolveOut | null>(null);
   const [fullCut, setFullCut] = useState(0);
+  const [scenarios, setScenarios] = useState<ScenarioOut[]>([]);
+  const [scenario, setScenario] = useState("royal-mint");
 
   useEffect(() => {
+    Promise.all([api.personas(), api.scenarios()])
+      .then(([ps, sc]) => {
+        setPersonas(ps);
+        setScenarios(sc);
+      })
+      .catch((e: unknown) => setError(String(e)));
+  }, []);
+
+  useEffect(() => {
+    let live = true;
     (async () => {
-      const [ps, s] = await Promise.all([api.personas(), api.createSession("royal-mint")]);
+      const s = await api.createSession(scenario);
       const [g, p] = await Promise.all([api.graph(s.id), api.plan(s.id)]);
-      setPersonas(ps);
+      if (!live) return;
       setSession(s);
       setGraph(g);
       setPlan(p);
+      setEndgame(null);
+      setCard(null);
       setFullCut(Math.ceil(p.containment.cost ?? 0));
-    })().catch((e: unknown) => setError(String(e)));
-  }, []);
+      setError(null);
+    })().catch((e: unknown) => live && setError(String(e)));
+    return () => {
+      live = false;
+    };
+  }, [scenario]);
 
   const edges = useMemo(() => new Map(graph?.edges.map((e) => [e.id, e]) ?? []), [graph]);
   const names = useMemo(() => new Map(graph?.nodes.map((n) => [n.id, n.name]) ?? []), [graph]);
@@ -59,7 +78,17 @@ export function App() {
       ),
     [plan, mode, endgame],
   );
-  const label = (id: string) => (id === "T0" ? "TIER ZERO" : shortName(names.get(id) ?? id));
+  const label = useCallback(
+    (id: string) => (id === "T0" ? "TIER ZERO" : shortName(names.get(id) ?? id)),
+    [names],
+  );
+  const describe = useCallback(
+    (edgeId: string) => {
+      const e = edges.get(edgeId);
+      return e ? `${label(e.src)} —${e.kind}→ ${label(e.dst)}` : edgeId;
+    },
+    [edges, label],
+  );
 
   const announce = useCallback((text: string) => {
     const id = Date.now() + Math.random();
@@ -115,6 +144,7 @@ export function App() {
   if (!session || !graph || !plan) return <div className="loading">Unrolling the blueprints…</div>;
 
   const route = plan.routes.find((r) => r.persona === active);
+  const title = scenarios.find((s) => s.name === session.scenario)?.title ?? session.scenario;
 
   return (
     <div className="app">
@@ -123,7 +153,20 @@ export function App() {
           THE PROFESSOR <span>· Heist Board</span>
         </div>
         <div className="meta">
-          Royal Mint · seed {session.seed} · cards v{session.card_set.version} (
+          <select
+            value={scenario}
+            onChange={(e) => setScenario(e.target.value)}
+            data-testid="scenario"
+            aria-label="Scenario"
+          >
+            {scenarios.map((s) => (
+              <option key={s.name} value={s.name}>
+                {s.title}
+              </option>
+            ))}
+            {scenarios.length === 0 && <option value={scenario}>{title}</option>}
+          </select>{" "}
+          · seed {session.seed} · cards v{session.card_set.version} (
           {session.card_set.hash.slice(0, 8)}) · Plans. Never executes.
         </div>
       </header>
@@ -168,9 +211,11 @@ export function App() {
           </nav>
           {mode === "endgame" ? (
             <Endgame
+              key={session.id}
               sessionId={session.id}
               personas={personas}
               maxBudget={fullCut}
+              describe={describe}
               onPlan={setEndgame}
             />
           ) : (

@@ -3,7 +3,7 @@
 from dataclasses import asdict
 
 from bench.ijcai24_compare import TZ, collapse, disconnected
-from bench.run import Row, merge
+from bench.run import RobustRow, Row, merge, parse_robust_case
 from professor.kinds import T0_ID, TIER_ZERO_EDGE_KIND
 from tests.helpers import build
 
@@ -63,3 +63,28 @@ def test_merge_replaces_rerun_cases_and_keeps_order() -> None:
         ("scaled-10000", 4),
     ]
     assert robust == []
+
+
+def _robust(case: str, budget: float, value: float) -> RobustRow:
+    return RobustRow(case, budget, "average", 8, 7, 2, 1, 1, False, 1.0, 1.0, value, value,
+                     value, value, 0.0)  # fmt: skip
+
+
+def test_robust_rows_merge_by_case_and_budget() -> None:
+    old = {
+        "rows": [asdict(_row("scaled-1000", 0.5, 2))],
+        "robust": [asdict(_robust("royal-mint", 5.75, 1)), asdict(_robust("bank-of-spain", 6, 2))],
+    }
+    new = [_robust("bank-of-spain", 6, 3), _robust("bank-of-spain", 28.5, 4)]
+    rows, robust = merge(old, [_row("bank-of-spain", 0.5, 5)], new)
+    assert [r.case for r in rows] == ["bank-of-spain", "scaled-1000"]
+    assert [(r.case, r.budget, r.mean_value) for r in robust] == [
+        ("royal-mint", 5.75, 1),
+        ("bank-of-spain", 6, 3),
+        ("bank-of-spain", 28.5, 4),
+    ]
+
+
+def test_parse_robust_case() -> None:
+    assert parse_robust_case("royal-mint") == ("royal-mint", None)
+    assert parse_robust_case("bank-of-spain@6") == ("bank-of-spain", 6.0)

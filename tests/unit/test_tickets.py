@@ -105,7 +105,7 @@ def test_cli_tickets(tmp_path: Path) -> None:
 
 
 def test_api_solve_with_veto() -> None:
-    client = TestClient(create_app())
+    client = TestClient(create_app(), base_url="http://127.0.0.1")
     sid = client.post("/api/sessions", json={"scenario": "royal-mint"}).json()["id"]
     first = client.post(f"/api/sessions/{sid}/solve", json={"budget": 11.5}).json()
     assert first["optimal"] and first["exposure_before"] == 100.0

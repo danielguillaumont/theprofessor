@@ -75,13 +75,18 @@ def serve(
     ui: Annotated[
         Path | None, typer.Option(help="Built Heist Board directory (web/dist) to serve at /.")
     ] = None,
+    allow_host: Annotated[
+        list[str] | None,
+        typer.Option(help="Extra Host header to accept besides localhost (repeatable)."),
+    ] = None,
 ) -> None:
     """Run the API (and optionally the Heist Board UI)."""
     import uvicorn
 
     from professor.api import create_app
 
-    uvicorn.run(create_app(static_dir=ui), host=host, port=port, log_level="info")
+    app_ = create_app(static_dir=ui, allowed_hosts=allow_host or ())
+    uvicorn.run(app_, host=host, port=port, log_level="info")
 
 
 StateOpt = Annotated[Path, typer.Option("--state", help="Plan state file.")]

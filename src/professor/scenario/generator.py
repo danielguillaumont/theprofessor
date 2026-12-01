@@ -12,6 +12,7 @@ import uuid
 from dataclasses import dataclass, field
 from typing import Any
 
+from professor.scenario.entra import AdUser, generate_tenant
 from professor.scenario.spec import ScenarioSpec
 
 FIRST = [
@@ -182,9 +183,12 @@ def _local(computer: _Obj, right: str, *principals: _Obj) -> None:
 def generate_documents(spec: ScenarioSpec, seed: int | None = None) -> list[dict[str, Any]]:
     """Build the scenario and return SharpHound v6 documents (one per object type).
 
-    ``seed`` overrides ``spec.seed``. Complexity O(objects + planted relationships).
+    With ``spec.entra`` set, an OpenGraph document for the synced Entra ID tenant follows the
+    SharpHound documents. ``seed`` overrides ``spec.seed``. Complexity O(objects + planted
+    relationships).
     """
-    rng = random.Random(spec.seed if seed is None else seed)
+    seed = spec.seed if seed is None else seed
+    rng = random.Random(seed)
     d = _Domain(spec, rng)
 
     domain = d.add("Domain", d.name, oid=d.sid, functionallevel="2016")
@@ -349,7 +353,17 @@ def generate_documents(spec: ScenarioSpec, seed: int | None = None) -> list[dict
         gpos=gpos,
         du=du,
     )
-    return _documents(d)
+    docs = _documents(d)
+    if spec.entra is not None:
+        ad_users = [
+            AdUser(
+                o.oid, o.props["name"], bool(o.props["enabled"]), o.props["name"].startswith("ADM.")
+            )
+            for o in d.objs.values()
+            if o.kind == "User" and o.props["name"].split("@")[0] not in ("ADMINISTRATOR", "KRBTGT")
+        ]
+        docs.append(generate_tenant(spec.entra, seed, d.name, ad_users))
+    return docs
 
 
 def _plant(

@@ -25,12 +25,17 @@ def generate(spec: ScenarioSpec, seed: int | None = None) -> Graph:
 
 
 def write_documents(docs: list[dict[str, Any]], out_dir: str | Path, prefix: str) -> list[Path]:
-    """Write SharpHound-format documents as ``<prefix>_<type>.json`` files; return the paths."""
+    """Write documents as ``<prefix>_<type>.json`` files; return the paths.
+
+    SharpHound documents are named by their ``meta.type``; an OpenGraph tenant document is
+    written as ``<prefix>_entra.json``.
+    """
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     paths = []
     for doc in docs:
-        path = out / f"{prefix}_{doc['meta']['type']}.json"
+        kind = doc["meta"]["type"] if "meta" in doc else "entra"
+        path = out / f"{prefix}_{kind}.json"
         path.write_text(json.dumps(doc, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         paths.append(path)
     return paths
