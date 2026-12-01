@@ -251,27 +251,53 @@ def make_fix(problem: Problem, planning_edge: str, action: Action) -> Fix:
     return Fix(opt.detect_target, "detect", opt.detection_cost, planning_edge)
 
 
+class AttackerOracle:
+    """Attacker best responses for a fixed :class:`Problem`.
+
+    One Moscow view per persona is built once (O(P(V + E))); each query is then
+    O(P (V + E) log V) Dijkstra runs with removed edges blocked and detection uplifts added.
+    """
+
+    def __init__(self, problem: Problem) -> None:
+        self.problem = problem
+        self._views = {
+            p.key: WeightedView(problem.graph, p.weight()) for p in problem.personas.personas
+        }
+        any_view = next(iter(self._views.values()))
+        self._pos = {e: i for i, e in enumerate(any_view.edge_ids)}
+        self._sources = [any_view.index[s] for s in problem.starts]
+        self._target = any_view.node_index(T0_ID)
+
+    def best_responses(
+        self, removed: Iterable[str], detected: Iterable[str]
+    ) -> dict[str, tuple[float, tuple[str, ...]] | None]:
+        """Each persona's cheapest route ``(cost, planning edge ids)``; ``None`` if contained."""
+        blocked = {self._pos[e] for e in removed}
+        det = [self._pos[e] for e in detected]
+        out: dict[str, tuple[float, tuple[str, ...]] | None] = {}
+        for p in self.problem.personas.personas:
+            view = self._views[p.key]
+            extra = {i: self.problem.detect_uplift(p.key, view.edge_ids[i]) for i in det}
+            best = view.dijkstra(self._sources, self._target, blocked_edges=blocked, extra=extra)
+            if best is None:
+                out[p.key] = None
+            else:
+                out[p.key] = (best[0], tuple(view.edge_ids[i] for i in best[1]))
+        return out
+
+
 def persona_values(
-    problem: Problem, removed: Iterable[str], detected: Iterable[str]
+    problem: Problem,
+    removed: Iterable[str],
+    detected: Iterable[str],
+    oracle: AttackerOracle | None = None,
 ) -> dict[str, float | None]:
     """Each persona's cheapest route cost with planning edges ``removed`` / ``detected``.
 
-    ``None`` means contained. O(P (V + E) log V).
+    ``None`` means contained. O(P (V + E) log V) plus view construction if no ``oracle``.
     """
-    removed_set, detected_set = set(removed), set(detected)
-    out: dict[str, float | None] = {}
-    for p in problem.personas.personas:
-        view = WeightedView(problem.graph, p.weight())
-        blocked = {i for i, e in enumerate(view.edge_ids) if e in removed_set}
-        extra = {
-            i: problem.detect_uplift(p.key, e)
-            for i, e in enumerate(view.edge_ids)
-            if e in detected_set
-        }
-        sources = [view.index[s] for s in problem.starts]
-        best = view.dijkstra(sources, view.node_index(T0_ID), blocked_edges=blocked, extra=extra)
-        out[p.key] = None if best is None else best[0]
-    return out
+    responses = (oracle or AttackerOracle(problem)).best_responses(removed, detected)
+    return {k: None if r is None else r[0] for k, r in responses.items()}
 
 
 def objective_of(problem: Problem, values: Mapping[str, float | None]) -> float:
@@ -293,6 +319,7 @@ def evaluate(
     bound: float | None = None,
     runtime_s: float = 0.0,
     iterations: int = 0,
+    oracle: AttackerOracle | None = None,
 ) -> Plan:
     """Turn planning-edge decisions into a :class:`Plan`, recomputing every value exactly.
 
@@ -308,7 +335,7 @@ def evaluate(
         raise SolverError(f"plan spends {spend} > budget {problem.budget}")
     removed = [e for e, a in decided if a == "remove"]
     detected = [e for e, a in decided if a == "detect"]
-    values = persona_values(problem, removed, detected)
+    values = persona_values(problem, removed, detected, oracle)
     return Plan(
         solver=solver,
         fixes=fixes,

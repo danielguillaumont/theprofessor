@@ -94,3 +94,10 @@ each. Newest at the bottom.
     probes, giving about 1k / 10k / 100k nodes with the same shape. All of it is synthetic
     (`.TEST` domains, seed 7). To make 100k possible, the name generator now falls back to a
     counter suffix after 100 collisions. Royal Mint itself is unchanged (same node and edge hash).
+
+17. **Double-oracle warm start.** §6.2 asks for warm starts between iterations. The master MIP
+    persists across iterations (route sets only grow), and each solve gets the incumbent's true
+    value as an objective floor. That floor is valid because the restricted master overestimates
+    any fixed plan. SCIP solution hints were tried first, but OR-Tools 9.15's SCIP fails the
+    re-solve with `INVALIDCALL` (-8) on a 1k-node graph, so hints are not used. `bench/run.py
+    --check` now fails if the double oracle does not converge on the small CI graphs.

@@ -177,7 +177,7 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 
 ### Phase 3 — The Endgame (weeks 5–6)
 - [x] Exact MIP solver.
-- [ ] Double-oracle solver.
+- [x] Double-oracle solver.
 - [ ] Robust mode with stability scores.
 - [ ] Veto loop + Arturo estimates.
 - [ ] Hypothesis property tests (see §8).

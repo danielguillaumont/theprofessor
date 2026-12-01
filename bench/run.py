@@ -36,6 +36,7 @@ from professor.paths import default_cards_dir  # noqa: E402
 from professor.rio.cost_cards import load_card_set  # noqa: E402
 from professor.rio.personas import load_personas  # noqa: E402
 from professor.scenario import load_spec  # noqa: E402
+from professor.solver.double_oracle import solve_double_oracle  # noqa: E402
 from professor.solver.exact import solve_exact  # noqa: E402
 from professor.solver.problem import Plan, Problem, fix_options, prepare  # noqa: E402
 
@@ -52,7 +53,11 @@ def _exact(problem: Problem, limit: float) -> Plan:
     return solve_exact(problem, time_limit_s=limit)
 
 
-SOLVERS: dict[str, Solver] = {"exact": _exact}
+def _double_oracle(problem: Problem, limit: float) -> Plan:
+    return solve_double_oracle(problem, time_limit_s=limit)
+
+
+SOLVERS: dict[str, Solver] = {"exact": _exact, "double-oracle": _double_oracle}
 
 
 @dataclass
@@ -75,6 +80,7 @@ class Row:
     spend: float
     runtime_s: float
     prepare_s: float
+    iterations: int
 
 
 def build_case(name: str) -> Graph:
@@ -121,6 +127,7 @@ def run_case(name: str, solvers: list[str], limit: float) -> list[Row]:
                     spend=round(plan.spend, 3),
                     runtime_s=round(plan.runtime_s, 3),
                     prepare_s=round(prep, 3),
+                    iterations=plan.iterations,
                 )
             )
     return rows
@@ -161,8 +168,8 @@ def to_markdown(env: dict[str, Any], rows: list[Row]) -> str:
         "cost, with a contained persona scoring its big-M. Raw rows: `bench/results/solvers.json`.",
         "",
         "| Case | Nodes / edges | Planning graph | Budget | Solver | Objective | Gap | "
-        "Optimal | Contained | Fixes | Time (s) |",
-        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        "Optimal | Contained | Fixes | Iter. | Time (s) |",
+        "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
     ]
     for r in rows:
         gap = "—" if r.gap is None else f"{r.gap:.2%}"
@@ -170,7 +177,7 @@ def to_markdown(env: dict[str, Any], rows: list[Row]) -> str:
             f"| {r.case} | {r.nodes:,} / {r.edges:,} | {r.planning_nodes:,} / "
             f"{r.planning_edges:,} | {r.budget:g} ({r.budget_fraction:.0%}) | {r.solver} | "
             f"{r.objective:,.3f} | {gap} | {'yes' if r.optimal else 'no'} | {r.contained}/3 | "
-            f"{r.fixes} | {r.runtime_s:.2f} |"
+            f"{r.fixes} | {r.iterations or '—'} | {r.runtime_s:.2f} |"
         )
     lines.append(END)
     return "\n".join(lines)
@@ -188,13 +195,30 @@ def write_markdown(section: str) -> None:
 
 
 def check(rows: list[Row]) -> list[str]:
-    """Regression checks for CI: exact proves optimality on small graphs."""
+    """Regression checks for CI on small graphs.
+
+    Exact must prove optimality and contain every persona at the full min-cut budget. The double
+    oracle must converge, never beat exact, and match it whenever it claims optimality.
+    """
     problems = []
+    exact = {(r.case, r.budget): r for r in rows if r.solver == "exact"}
     for r in rows:
-        if r.solver == "exact" and not r.optimal:
-            problems.append(f"{r.case} budget {r.budget}: exact did not prove optimality")
-        if r.solver == "exact" and r.budget_fraction == 1.0 and r.contained != 3:
-            problems.append(f"{r.case}: exact at full min-cut budget left a persona uncontained")
+        if r.solver == "exact":
+            if not r.optimal:
+                problems.append(f"{r.case} budget {r.budget}: exact did not prove optimality")
+            if r.budget_fraction == 1.0 and r.contained != 3:
+                problems.append(f"{r.case}: exact at full min-cut budget left a persona free")
+            continue
+        if not r.optimal:
+            problems.append(f"{r.case} budget {r.budget}: {r.solver} did not converge")
+        ref = exact.get((r.case, r.budget))
+        if ref is None or not ref.optimal:
+            continue
+        tol = 1e-6 * max(1.0, abs(ref.objective))
+        if r.objective > ref.objective + tol:
+            problems.append(f"{r.case} budget {r.budget}: {r.solver} beat exact")
+        if r.optimal and abs(r.objective - ref.objective) > tol:
+            problems.append(f"{r.case} budget {r.budget}: {r.solver} claims optimal but differs")
     return problems
 
 
@@ -216,7 +240,8 @@ def main() -> int:
     for r in rows:
         print(
             f"{r.case:>14} b={r.budget:<8g} {r.solver:<14} obj={r.objective:<12.3f} "
-            f"gap={r.gap} opt={r.optimal} contained={r.contained}/3 t={r.runtime_s}s"
+            f"gap={r.gap} opt={r.optimal} contained={r.contained}/3 it={r.iterations} "
+            f"t={r.runtime_s}s"
         )
     if not args.quick:
         RESULTS_JSON.parent.mkdir(parents=True, exist_ok=True)

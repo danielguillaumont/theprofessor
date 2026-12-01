@@ -6,6 +6,7 @@ the full Moscow pipeline (prune, then contract) and expanded back to original ed
 """
 
 import math
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -22,8 +23,9 @@ from professor.moscow import (
     prune_to_tier_zero,
     shortest_path,
 )
+from professor.solver.double_oracle import solve_double_oracle
 from professor.solver.exact import solve_exact
-from professor.solver.problem import prepare
+from professor.solver.problem import Plan, Problem, prepare
 from tests.helpers import build, effort, effort_personas
 
 GOLDEN = sorted((Path(__file__).parent / "graphs").glob("*.yaml"))
@@ -98,12 +100,13 @@ def test_interdiction_goldens_cover_most_graphs() -> None:
     assert len(INTERDICTION) >= 10
 
 
+@pytest.mark.parametrize("solver", [solve_exact, solve_double_oracle], ids=["exact", "oracle"])
 @pytest.mark.parametrize("path", INTERDICTION, ids=[p.stem for p in INTERDICTION])
-def test_golden_interdiction_exact(path: Path) -> None:
+def test_golden_interdiction(path: Path, solver: Callable[[Problem], Plan]) -> None:
     g, doc = load(path)
     for case in doc["expected"]["interdiction"]:
         problem = prepare(g, g.principal_ids(), effort_personas(), case["budget"])
-        plan = solve_exact(problem)
+        plan = solver(problem)
         assert plan.optimal
         assert sorted(f.edge_id for f in plan.fixes) == sorted(case["fixes"]), case
         assert all(f.action == "remove" for f in plan.fixes)

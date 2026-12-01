@@ -24,6 +24,8 @@ jobs:
         run: uv run mypy src
       - name: Tests
         run: uv run pytest -q --cov --cov-report=term-missing
+      - name: Solver benchmark checks (small graphs)
+        run: uv run python bench/run.py --quick --check
 
   web:
     runs-on: ubuntu-latest
