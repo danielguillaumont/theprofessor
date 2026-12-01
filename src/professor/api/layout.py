@@ -2,7 +2,9 @@
 
 Tier Zero sits on the right. Every other node is placed in the column given by its hop
 distance to ``T0`` (reverse BFS), so attack routes read left to right towards the vault. Within
-a column nodes are ordered by kind and then name. The same graph always gets the same layout.
+a column nodes are ordered by kind and then name; tall columns wrap into blocks of at most
+``MAX_ROWS`` rows so the board stays wider than it is tall. The same graph always gets the same
+layout.
 """
 
 from collections import deque
@@ -10,8 +12,10 @@ from collections import deque
 from professor.graph import Graph
 from professor.kinds import T0_ID
 
-COLUMN_GAP = 10.0
+MAX_ROWS = 28
 ROW_GAP = 1.0
+SUB_GAP = 1.6
+LEVEL_GAP = 4.0
 
 
 def layered_layout(graph: Graph) -> dict[str, tuple[float, float]]:
@@ -34,9 +38,14 @@ def layered_layout(graph: Graph) -> dict[str, tuple[float, float]]:
     for node in graph.nodes():
         columns.setdefault(level.get(node.id, far), []).append(node.id)
     pos: dict[str, tuple[float, float]] = {}
-    for col, ids in columns.items():
-        ids.sort(key=lambda i: (graph.node(i).kind, graph.node(i).name, i))
-        half = (len(ids) - 1) / 2
-        for row, node_id in enumerate(ids):
-            pos[node_id] = (-col * COLUMN_GAP, (row - half) * ROW_GAP)
+    x = 0.0
+    for col in sorted(columns):
+        ids = sorted(columns[col], key=lambda i: (graph.node(i).kind, graph.node(i).name, i))
+        rows = min(len(ids), MAX_ROWS)
+        blocks = -(-len(ids) // MAX_ROWS)
+        half = (rows - 1) / 2
+        for k, node_id in enumerate(ids):
+            block, row = divmod(k, MAX_ROWS)
+            pos[node_id] = (x - block * SUB_GAP, (row - half) * ROW_GAP)
+        x -= (blocks - 1) * SUB_GAP + LEVEL_GAP
     return pos

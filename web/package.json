@@ -1,0 +1,31 @@
+{
+  "name": "heist-board",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "5.3.0",
+    "framer-motion": "14.14.0",
+    "graphology": "0.26.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sigma": "4.0.6"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "gifenc": "1.0.3",
+    "graphology-types": "0.24.8",
+    "playwright": "1.65.1",
+    "pngjs": "7.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0"
+  }
+}
