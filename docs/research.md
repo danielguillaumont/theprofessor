@@ -42,6 +42,25 @@ The contribution is engineering and practice, not new math:
 4. **Hybrid identity**: AD and Entra ID through BloodHound CE exports and OpenGraph.
 5. **A real tool**: install, UI, exports, and benchmarks against published research code.
 
+## Comparison with the IJCAI 2024 code
+
+`bench/ijcai24_compare.py` runs the IJCAI 2024 authors' published Spiral algorithm and The
+Professor on the same graphs, and records the results in `bench/RESULTS.md`. The two tools solve
+different problems:
+
+- IJCAI 2024 maximizes the number of start nodes cut off from Domain Admins, using b unit-cost
+  edge removals.
+- The Professor maximizes the attacker's cheapest weighted route under an admin-hour budget.
+
+Both run on the same reduced graph (Tier Zero merged into one target, unit removal costs), and
+every plan is scored on both objectives. Their repository has no license, so their code is
+fetched into the gitignored `private/` folder at run time and never committed.
+
+Their code runs unmodified, with Gurobi as published, under the size-limited license that ships
+with pip `gurobipy`. That limit means only graphs whose cut model fits within 2,000 constraints
+are compared. DECISIONS.md entry 20 lists the runtime adjustments: seeding, and reaching Gurobi
+through `gurobipy` instead of the `gurobi_cl` binary.
+
 ## Pathfinding semantics
 
 Which edges an attacker can walk is taken from BloodHound CE v9.10.1's own schema

@@ -181,8 +181,8 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 - [x] Robust mode with stability scores.
 - [x] Veto loop + Arturo estimates.
 - [x] Hypothesis property tests (see §8).
-- [ ] Benchmarks at 1k / 10k / 100k nodes vs exact and vs the IJCAI 2024 published code on the same graphs.
-- **Gate:** optimality gap and runtimes published in `bench/RESULTS.md` and checked in CI on small graphs.
+- [x] Benchmarks at 1k / 10k / 100k nodes vs exact and vs the IJCAI 2024 published code on the same graphs.
+- **Gate:** optimality gap and runtimes published in `bench/RESULTS.md` and checked in CI on small graphs. ✅ Passed 2026-12-01 (bench/RESULTS.md).
 
 ### Phase 4 — The Getaway (weeks 7–8)
 - [ ] Denver: Sigma rules with positive/negative samples; compile to KQL; tests.

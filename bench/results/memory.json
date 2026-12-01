@@ -1,0 +1,21 @@
+{
+  "note": "Peak memory of the solver benchmark runs, measured with bench/peakmem.py (psutil, 1 s polling) on the machine in solvers.json's environment.",
+  "runs": [
+    {
+      "command": "uv run --with psutil python bench/peakmem.py uv run python bench/run.py --sizes 10000 --append --skip-royal-mint --robust-samples 0",
+      "case": "scaled-10000",
+      "exit": 0,
+      "peak_rss_gb": 0.62,
+      "min_available_gb": 1.05,
+      "total_gb": 15.7
+    },
+    {
+      "command": "uv run --with psutil python bench/peakmem.py uv run python bench/run.py --sizes 100000 --append --skip-royal-mint --robust-samples 0",
+      "case": "scaled-100000",
+      "exit": 0,
+      "peak_rss_gb": 3.31,
+      "min_available_gb": 0.32,
+      "total_gb": 15.7
+    }
+  ]
+}

@@ -132,3 +132,40 @@ each. Newest at the bottom.
       "Tier Zero touch" means the source or target is Tier Zero.
     - *Sign-in CSV:* columns `principal,sign_ins`. Activity fields appear only when a CSV was
       imported; absent is never reported as zero.
+
+20. **IJCAI 2024 comparison: how "vs the published code on the same graphs" is done.**
+    - *Different problem:* their code maximizes the number of start nodes cut off from Domain
+      Admins with b unit-cost edge removals. We maximize the prior-weighted cheapest attacker
+      route under an admin-hour budget. Rather than force one objective on both, both tools run
+      on the same reduced graph (Tier Zero merged into one target, parallel edges merged, unit
+      removal costs) with the same b, and every plan is scored on both objectives.
+      `bench/ijcai24_compare.py` documents the reduction.
+    - *No license:* their repository has none, so nothing from it is vendored or committed. The
+      script runs it from gitignored `private/ijcai24`, and their graph files are not used.
+    - *Gurobi (owner decision, 2026-12-01):* no commercial license. Use the size-limited license
+      bundled with pip `gurobipy` (2,000 variables / 2,000 constraints), compare only on graphs
+      small enough for it, and record which sizes were and weren't compared. Their code must not
+      be changed to use another solver.
+    - *`GUROBI_CMD` -> `GUROBI`:* their cut LP calls PuLP's `GUROBI_CMD`, which shells out to the
+      `gurobi_cl` binary. pip `gurobipy` doesn't ship that binary (checked:
+      `GUROBI_CMD().available()` is False, `GUROBI().available()` is True). The harness reroutes
+      the call at runtime to PuLP's `GUROBI`, the same Gurobi engine and license reached through
+      `gurobipy`. Their files are not edited and no other solver is used. This is the only way to
+      run their code with the license the owner chose.
+    - *Extra graph:* the plan's sizes (1k / 10k / 100k) are all above the license limit (scaled-1000
+      reduces to 3,689 edges, so their cut model has 3,690 constraints). The harness also runs a
+      `scaled-400` graph (1,415 edges), so their code is compared on two graphs, not only Royal
+      Mint. scaled-1000 is attempted once, and Gurobi's refusal is recorded.
+    - *Seeding:* Spiral's `random` calls are seeded and `PYTHONHASHSEED` is fixed in their child
+      process, so set iteration order (and so their LP) is the same on every run (hard rule 3).
+
+21. **Benchmark sizes run one at a time (owner decision, 2026-12-01).** The earlier combined
+    1k + 10k run was killed by Claude Code when free memory got critically low. Sizes now run
+    separately (1k, then 10k, then 100k), each recorded as it completes. If one runs out of memory,
+    RESULTS.md records the largest completed size and the memory limit, and work moves on with no
+    repeated retries. `bench/run.py` gained `--append`, which merges rows into
+    `bench/results/solvers.json` instead of replacing them, so the separate runs build one table.
+
+22. **Demo step 5 (robust swap) (owner decision, 2026-12-01).** Check Bank of Spain in Phase 4. If
+    no fix is unstable there, add a small seeded scenario where robust mode really swaps a fix,
+    and say in the README that the scenario was built to illustrate it.

@@ -6,6 +6,10 @@ Usage::
     uv run python bench/run.py --sizes 1000,10000,100000
     uv run python bench/run.py --quick --check # CI: small graphs, fail on regressions
 
+    # one size at a time (memory), merged into one table:
+    uv run python bench/run.py --sizes 1000
+    uv run python bench/run.py --sizes 10000 --append --skip-royal-mint --robust-samples 0
+
 Each case is a synthetic graph (Royal Mint or Royal Mint scaled, see ``bench/scale.py``) solved at
 budgets that are fractions of its min-cut cost, with the three personas and the card-driven fix
 options (removal and detection). Every number written comes from the run itself.
@@ -240,15 +244,55 @@ def to_markdown(env: dict[str, Any], rows: list[Row], robust: list[RobustRow]) -
             f"{r.objective:,.3f} | {gap} | {'yes' if r.optimal else 'no'} | {r.contained}/3 | "
             f"{r.fixes} | {r.iterations or '—'} | {r.runtime_s:.2f} |"
         )
+    if robust:
+        lines += [
+            "",
+            "### Robust mode",
+            "",
+            "Latin-hypercube samples of every cost card's range, at half the min-cut budget. "
+            "Candidates are the nominal plan and the most frequent sample-optimal plans, each "
+            "scored on every sample. *Stability* = share of samples whose optimal plan includes "
+            "the fix.",
+            "",
+            "| Case | Budget | Objective | Samples | Candidates | Swapped vs nominal | Mean "
+            "stability | Min nominal stability | Mean value | Worst value | Time (s) |",
+            "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
+        ]
+        for rr in robust:
+            lines.append(
+                f"| {rr.case} | {rr.budget:g} | {rr.objective} | {rr.samples:,} | "
+                f"{rr.candidates} | {'yes' if rr.swapped else 'no'} | {rr.mean_stability:.2%} | "
+                f"{rr.min_nominal_stability:.2%} | {rr.mean_value:,.3f} | {rr.worst_value:,.3f} | "
+                f"{rr.runtime_s:.2f} |"
+            )
     lines.append(END)
     return "\n".join(lines)
 
 
-def write_markdown(section: str) -> None:
+def _case_order(case: str) -> tuple[int, int]:
+    return (0, 0) if case == "royal-mint" else (1, int(case.removeprefix("scaled-")))
+
+
+def merge(
+    old: dict[str, Any], rows: list[Row], robust: list[RobustRow]
+) -> tuple[list[Row], list[RobustRow]]:
+    """Merge a previous solvers.json with this run: rows of cases run now replace older ones.
+
+    Robust rows are kept from the old file unless this run computed new ones.
+    """
+    ran = {r.case for r in rows}
+    kept = [Row(**r) for r in old.get("rows", []) if r["case"] not in ran]
+    merged = sorted([*kept, *rows], key=lambda r: (_case_order(r.case), r.budget_fraction))
+    old_robust = [RobustRow(**r) for r in old.get("robust", [])]
+    return merged, robust or old_robust
+
+
+def write_markdown(section: str, start: str = START, end: str = END) -> None:
+    """Replace the marked section of RESULTS.md (or append it)."""
     text = RESULTS_MD.read_text(encoding="utf-8")
-    if START in text and END in text:
-        head, rest = text.split(START, 1)
-        _, tail = rest.split(END, 1)
+    if start in text and end in text:
+        head, rest = text.split(start, 1)
+        _, tail = rest.split(end, 1)
         text = head + section + tail
     else:
         text = text.rstrip("\n") + "\n\n" + section + "\n"
@@ -291,11 +335,21 @@ def main() -> int:
     ap.add_argument("--quick", action="store_true", help="Royal Mint and 1k only, no file output")
     ap.add_argument("--check", action="store_true", help="exit 1 on regressions")
     ap.add_argument("--robust-samples", type=int, default=2000, help="0 skips robust mode")
+    ap.add_argument("--append", action="store_true", help="merge into solvers.json by case")
+    ap.add_argument("--skip-royal-mint", action="store_true")
+    ap.add_argument(
+        "--render-only", action="store_true", help="rewrite RESULTS.md from solvers.json, no runs"
+    )
     args = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    if args.render_only:
+        saved = json.loads(RESULTS_JSON.read_text(encoding="utf-8"))
+        rows, robust = merge(saved, [], [])
+        write_markdown(to_markdown(saved["environment"], rows, robust))
+        return 0
 
     sizes = ["1000"] if args.quick else [s for s in args.sizes.split(",") if s]
-    cases = ["royal-mint", *(f"scaled-{s}" for s in sizes)]
+    cases = [*([] if args.skip_royal_mint else ["royal-mint"]), *(f"scaled-{s}" for s in sizes)]
     solvers = [s for s in args.solvers.split(",") if s]
     rows = [row for case in cases for row in run_case(case, solvers, args.time_limit)]
     robust = (
@@ -311,11 +365,15 @@ def main() -> int:
             f"t={r.runtime_s}s"
         )
     if not args.quick:
+        if args.append and RESULTS_JSON.exists():
+            rows, robust = merge(json.loads(RESULTS_JSON.read_text(encoding="utf-8")), rows, robust)
         RESULTS_JSON.parent.mkdir(parents=True, exist_ok=True)
-        RESULTS_JSON.write_text(
-            json.dumps({"environment": env, "rows": [asdict(r) for r in rows]}, indent=2) + "\n",
-            encoding="utf-8",
-        )
+        data = {
+            "environment": env,
+            "rows": [asdict(r) for r in rows],
+            "robust": [asdict(r) for r in robust],
+        }
+        RESULTS_JSON.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
         write_markdown(to_markdown(env, rows, robust))
     if args.check:
         failures = check(rows)
