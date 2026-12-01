@@ -170,7 +170,7 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 
 ### Phase 2 — The Heist (weeks 3–4)
 - [x] Personas, scalarized costs.
-- [ ] Counterplay re-planning with codenames.
+- [x] Counterplay re-planning with codenames.
 - [ ] FastAPI endpoints: load scenario, paths, apply fix, re-plan.
 - [ ] Heist Board UI: Sigma.js graph, persona switcher, plan cards, animated re-route.
 - **Gate:** live re-plan animates on Royal Mint in the UI; recorded GIF in README.

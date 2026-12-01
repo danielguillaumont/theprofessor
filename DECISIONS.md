@@ -53,3 +53,17 @@ each. Newest at the bottom.
     (`ADCSESC*`, `ClaimSpecialIdentity`, `DCFor`, `CoerceToTGT`, ...) from facts in the raw files,
     and BUILD_PLAN does not ask Rio to reimplement CE's post-processing. Full-parity ingest is
     "export from CE, ingest the CE JSON", which Rio supports. The gap is documented, not hidden.
+
+## Phase 2
+
+12. **Persona priors.** §6.2's objective weights personas by π_p, but §5.3 gives no values. The
+    shipped personas use near-equal priors (0.34 / 0.33 / 0.33) so no attacker dominates by
+    default; they live in `personas.yaml` and can be changed there.
+
+13. **Codenames after Plan Valencia.** §6.5 lists Plan Paris, Plan Chernobyl, Plan Valencia, "…".
+    Further fallbacks use neutral city names (Geneva, Porto, Bruges, Seville, Krakow, Turin,
+    Ghent), then repeat with a number. Show character names (Oslo, Helsinki, Nairobi, ...) are
+    avoided because hard rule 5 limits character names to module names.
+
+14. **The first route is "Plan A"; a persona with no route is "Contained".** Taken from the demo
+    script (§10: "Plan A — Tokyo's route", "Plan Paris activated").
