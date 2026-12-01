@@ -34,7 +34,11 @@ const shrink = (png) => {
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: W, height: H } });
+const initialPlan = page.waitForResponse(
+  (r) => r.url().endsWith("/plan") && r.request().method() === "GET",
+);
 await page.goto(url);
+const initial = await (await initialPlan).json();
 await page.waitForSelector("[data-testid=codename]", { timeout: 30000 });
 await page.waitForTimeout(2600);
 
@@ -51,7 +55,17 @@ const grab = async (n) => {
   }
 };
 
-const log = { url, steps: [] };
+const server = await (await page.request.get(url.replace(/\/$/, "") + "/api/health")).json();
+const log = {
+  url,
+  server,
+  initial: {
+    exposure: initial.exposure,
+    routes: initial.routes.map((r) => ({ persona: r.persona, codename: r.codename, cost: r.path?.cost })),
+    containment: initial.containment,
+  },
+  steps: [],
+};
 await grab(8);
 for (let step = 0; step < 12; step++) {
   const codename = await page.textContent("[data-testid=codename]");
@@ -72,9 +86,11 @@ for (let step = 0; step < 12; step++) {
   }
   const btn = page.locator(".steps li button.cut:not([disabled])").first();
   const row = await btn.locator("xpath=..").innerText();
-  await btn.click();
-  await page.waitForSelector(".banner", { timeout: 5000 }).catch(() => undefined);
-  const banners = await page.locator(".banner").allInnerTexts();
+  const [response] = await Promise.all([
+    page.waitForResponse((r) => r.url().endsWith("/fixes") && r.request().method() === "POST"),
+    btn.click(),
+  ]);
+  const fix = await response.json();
   if (step === 0 && process.env.MIDFRAME) {
     await page.waitForTimeout(500);
     await page.screenshot({ path: process.env.MIDFRAME });
@@ -82,9 +98,16 @@ for (let step = 0; step < 12; step++) {
   await grab(11);
   log.steps.push({
     cut: row.replace(/\s+/g, " ").replace(/ cut$/, ""),
-    banners,
-    exposure: await page.textContent("[data-testid=exposure]"),
-    codename: await page.textContent("[data-testid=codename]"),
+    edge_id: fix.plan.fixes.at(-1),
+    events: fix.events,
+    exposure: fix.plan.exposure,
+    exposure_before: fix.plan.exposure_before,
+    cheapest: fix.plan.cheapest,
+    containment: fix.plan.containment,
+    shown: {
+      exposure: await page.textContent("[data-testid=exposure]"),
+      codename: await page.textContent("[data-testid=codename]"),
+    },
   });
 }
 await grab(10);

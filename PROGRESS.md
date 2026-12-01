@@ -2,9 +2,11 @@
 
 ## Done
 - **Phase 1 — The Plan**: all tasks done; gate passed 2026-12-01 (see bench/RESULTS.md).
+- **Phase 2 — The Heist**: personas, counterplay, FastAPI, Heist Board UI; gate passed 2026-12-01
+  (GIF in README, run log in bench/phase2/).
 
 ## Current
-- Phase 2 — The Heist.
+- Phase 3 — The Endgame: exact MIP solver.
 
 ## For you to decide when you're back
 - **Raw SharpHound parity.** Ingesting raw SharpHound files misses edges that BloodHound CE
@@ -17,4 +19,8 @@ Decisions taken on your behalf are in DECISIONS.md.
 ## Environment notes
 - The three `firedoor-*` containers were stopped (not removed) to free memory, at your request.
   Restart them with `docker start <name>` when you need them.
-- A local BloodHound CE stack (`professor-bhce`) is running in Docker for the gate.
+- The local BloodHound CE stack (`professor-bhce`, compose file in `private/bhce/`) is stopped;
+  its volumes are kept so the Phase 1 gate can be rerun.
+- Dev-dependency note: Starlette now warns that its TestClient prefers `httpx2`. Swapping the
+  dependency was blocked by the session's permission check, so `httpx` stays for now (only a
+  deprecation warning). Swap it if you agree.

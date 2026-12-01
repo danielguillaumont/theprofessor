@@ -68,3 +68,30 @@ Reimplementing CE's post-processing in Rio is not in BUILD_PLAN; see DECISIONS.m
 docker compose -p professor-bhce -f <BloodHound CE compose file> up -d
 BHCE_SECRET=<local admin secret> uv run python bench/bhce_compare.py private/ce-sample/ad_sampledata.zip
 ```
+
+## Phase 2 gate: live re-plan animates on Royal Mint — PASSED (2026-12-01)
+
+**Gate (BUILD_PLAN §7):** live re-plan animates on Royal Mint in the UI; recorded GIF in README.
+
+| Item | Value |
+| --- | --- |
+| Scenario | Royal Mint, seed 7 (synthetic, `ROYALMINT.TEST`) |
+| Cost cards | v1.0.0, hash `ecb09eb073e2…` |
+| Server | `uv run professor serve --ui web/dist` (API v0.1.0, 127.0.0.1) |
+| Driver | `web/scripts/record.mjs` (Playwright, headless Chromium) clicks the UI's `cut` buttons |
+| Evidence | `docs/media/heist-board.gif` (sha256 `e7b6302aaea7…`), run log `bench/phase2/heist-run.json` (API responses) |
+
+Initial plan: exposure 100%; Plan A route costs Tokyo 1.74, Berlin 9.0, Palermo 3.5 (scalarized
+persona units); min-cut containment = 5 edges, 23 admin-hours.
+
+| Cut | Edge removed | Tokyo | Berlin | Palermo | Exposure |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `DCSync` svc_legacy → domain | Plan Paris | Plan A | Plan A | 100% |
+| 2 | `AllowedToDelegate` svc_sql → DC01 | Plan Chernobyl | Plan Paris | Plan Paris | 100% |
+| 3 | `HasSession` SRV-SQL01 → adm | Plan Valencia | Plan Chernobyl | Plan Chernobyl | 100% |
+| 4 | `HasSession` SRV-HR01 → adm | Plan Geneva | Plan Valencia | Plan Valencia | 100% |
+| 5 | `HasSession` WS-0026 → adm | Contained | Contained | Contained | 0% |
+
+The UI showed the matching codename and exposure after each cut (`shown` in the log), and the
+re-route animation (old route ghosted, new route drawn edge by edge, codename banner) played for
+each re-plan. The five edges cut are exactly the initial min-cut plan.

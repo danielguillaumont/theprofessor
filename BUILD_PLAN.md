@@ -166,14 +166,14 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 - [x] Seeded scenario generator; Royal Mint scenario.
 - [x] Moscow: pruning, contraction, Yen, min cut.
 - [x] Golden-graph tests.
-- **Gate:** paths and reachability match BloodHound CE on a GOAD or BadBlood lab export (script + documented comparison).
+- **Gate:** paths and reachability match BloodHound CE on a GOAD or BadBlood lab export (script + documented comparison). ✅ Passed 2026-12-01 on the SpecterOps CE sample data (bench/RESULTS.md; dataset choice in DECISIONS.md).
 
 ### Phase 2 — The Heist (weeks 3–4)
 - [x] Personas, scalarized costs.
 - [x] Counterplay re-planning with codenames.
 - [x] FastAPI endpoints: load scenario, paths, apply fix, re-plan.
 - [x] Heist Board UI: Sigma.js graph, persona switcher, plan cards, animated re-route.
-- **Gate:** live re-plan animates on Royal Mint in the UI; recorded GIF in README.
+- **Gate:** live re-plan animates on Royal Mint in the UI; recorded GIF in README. ✅ Passed 2026-12-01 (bench/RESULTS.md).
 
 ### Phase 3 — The Endgame (weeks 5–6)
 - [ ] Exact MIP solver.

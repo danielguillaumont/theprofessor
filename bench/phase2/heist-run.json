@@ -1,0 +1,254 @@
+{
+  "url": "http://127.0.0.1:8000/",
+  "server": {
+    "status": "ok",
+    "version": "0.1.0"
+  },
+  "initial": {
+    "exposure": 100,
+    "routes": [
+      {
+        "persona": "tokyo",
+        "codename": "Plan A",
+        "cost": 1.7400000000000002
+      },
+      {
+        "persona": "berlin",
+        "codename": "Plan A",
+        "cost": 9
+      },
+      {
+        "persona": "palermo",
+        "codename": "Plan A",
+        "cost": 3.4999999999999996
+      }
+    ],
+    "containment": {
+      "feasible": true,
+      "edges": [
+        "AllowedToDelegate:S-1-5-21-447712782-261973069-523938499-1284->S-1-5-21-447712782-261973069-523938499-1290",
+        "HasSession:S-1-5-21-447712782-261973069-523938499-1293->S-1-5-21-447712782-261973069-523938499-1278",
+        "HasSession:S-1-5-21-447712782-261973069-523938499-1301->S-1-5-21-447712782-261973069-523938499-1278",
+        "HasSession:S-1-5-21-447712782-261973069-523938499-1337->S-1-5-21-447712782-261973069-523938499-1278",
+        "DCSync:S-1-5-21-447712782-261973069-523938499-1288->S-1-5-21-447712782-261973069-523938499"
+      ],
+      "cost": 23
+    }
+  },
+  "steps": [
+    {
+      "cut": "SVC_LEGACY DCSync ROYALMINT",
+      "edge_id": "DCSync:S-1-5-21-447712782-261973069-523938499-1288->S-1-5-21-447712782-261973069-523938499",
+      "events": [
+        {
+          "persona": "tokyo",
+          "rerouted": true,
+          "previous": "Plan A",
+          "current": "Plan Paris"
+        },
+        {
+          "persona": "berlin",
+          "rerouted": false,
+          "previous": "Plan A",
+          "current": "Plan A"
+        },
+        {
+          "persona": "palermo",
+          "rerouted": false,
+          "previous": "Plan A",
+          "current": "Plan A"
+        }
+      ],
+      "exposure": 100,
+      "exposure_before": 100,
+      "cheapest": {
+        "tokyo": 3.5999999999999996,
+        "berlin": 9,
+        "palermo": 3.4999999999999996
+      },
+      "containment": {
+        "feasible": true,
+        "edges": [
+          "AllowedToDelegate:S-1-5-21-447712782-261973069-523938499-1284->S-1-5-21-447712782-261973069-523938499-1290",
+          "HasSession:S-1-5-21-447712782-261973069-523938499-1293->S-1-5-21-447712782-261973069-523938499-1278",
+          "HasSession:S-1-5-21-447712782-261973069-523938499-1301->S-1-5-21-447712782-261973069-523938499-1278",
+          "HasSession:S-1-5-21-447712782-261973069-523938499-1337->S-1-5-21-447712782-261973069-523938499-1278"
+        ],
+        "cost": 21
+      },
+      "shown": {
+        "exposure": "100.0% → 100.0%",
+        "codename": "Plan Paris"
+      }
+    },
+    {
+      "cut": "SVC_SQL AllowedToDelegate DC01",
+      "edge_id": "AllowedToDelegate:S-1-5-21-447712782-261973069-523938499-1284->S-1-5-21-447712782-261973069-523938499-1290",
+      "events": [
+        {
+          "persona": "tokyo",
+          "rerouted": true,
+          "previous": "Plan Paris",
+          "current": "Plan Chernobyl"
+        },
+        {
+          "persona": "berlin",
+          "rerouted": true,
+          "previous": "Plan A",
+          "current": "Plan Paris"
+        },
+        {
+          "persona": "palermo",
+          "rerouted": true,
+          "previous": "Plan A",
+          "current": "Plan Paris"
+        }
+      ],
+      "exposure": 100,
+      "exposure_before": 100,
+      "cheapest": {
+        "tokyo": 5.300000000000001,
+        "berlin": 15.5,
+        "palermo": 6.5
+      },
+      "containment": {
+        "feasible": true,
+        "edges": [
+          "HasSession:S-1-5-21-447712782-261973069-523938499-1293->S-1-5-21-447712782-261973069-523938499-1278",
+          "HasSession:S-1-5-21-447712782-261973069-523938499-1301->S-1-5-21-447712782-261973069-523938499-1278",
+          "HasSession:S-1-5-21-447712782-261973069-523938499-1337->S-1-5-21-447712782-261973069-523938499-1278"
+        ],
+        "cost": 18
+      },
+      "shown": {
+        "exposure": "100.0% → 100.0%",
+        "codename": "Plan Chernobyl"
+      }
+    },
+    {
+      "cut": "SRV-SQL01 HasSession ADM",
+      "edge_id": "HasSession:S-1-5-21-447712782-261973069-523938499-1293->S-1-5-21-447712782-261973069-523938499-1278",
+      "events": [
+        {
+          "persona": "tokyo",
+          "rerouted": true,
+          "previous": "Plan Chernobyl",
+          "current": "Plan Valencia"
+        },
+        {
+          "persona": "berlin",
+          "rerouted": true,
+          "previous": "Plan Paris",
+          "current": "Plan Chernobyl"
+        },
+        {
+          "persona": "palermo",
+          "rerouted": true,
+          "previous": "Plan Paris",
+          "current": "Plan Chernobyl"
+        }
+      ],
+      "exposure": 100,
+      "exposure_before": 100,
+      "cheapest": {
+        "tokyo": 5.300000000000001,
+        "berlin": 15.5,
+        "palermo": 6.5
+      },
+      "containment": {
+        "feasible": true,
+        "edges": [
+          "HasSession:S-1-5-21-447712782-261973069-523938499-1301->S-1-5-21-447712782-261973069-523938499-1278",
+          "HasSession:S-1-5-21-447712782-261973069-523938499-1337->S-1-5-21-447712782-261973069-523938499-1278"
+        ],
+        "cost": 12
+      },
+      "shown": {
+        "exposure": "100.0% → 100.0%",
+        "codename": "Plan Valencia"
+      }
+    },
+    {
+      "cut": "SRV-HR01 HasSession ADM",
+      "edge_id": "HasSession:S-1-5-21-447712782-261973069-523938499-1301->S-1-5-21-447712782-261973069-523938499-1278",
+      "events": [
+        {
+          "persona": "tokyo",
+          "rerouted": true,
+          "previous": "Plan Valencia",
+          "current": "Plan Geneva"
+        },
+        {
+          "persona": "berlin",
+          "rerouted": true,
+          "previous": "Plan Chernobyl",
+          "current": "Plan Valencia"
+        },
+        {
+          "persona": "palermo",
+          "rerouted": true,
+          "previous": "Plan Chernobyl",
+          "current": "Plan Valencia"
+        }
+      ],
+      "exposure": 100,
+      "exposure_before": 100,
+      "cheapest": {
+        "tokyo": 5.300000000000001,
+        "berlin": 15.5,
+        "palermo": 6.5
+      },
+      "containment": {
+        "feasible": true,
+        "edges": [
+          "HasSession:S-1-5-21-447712782-261973069-523938499-1337->S-1-5-21-447712782-261973069-523938499-1278"
+        ],
+        "cost": 6
+      },
+      "shown": {
+        "exposure": "100.0% → 100.0%",
+        "codename": "Plan Geneva"
+      }
+    },
+    {
+      "cut": "WS-0026 HasSession ADM",
+      "edge_id": "HasSession:S-1-5-21-447712782-261973069-523938499-1337->S-1-5-21-447712782-261973069-523938499-1278",
+      "events": [
+        {
+          "persona": "tokyo",
+          "rerouted": true,
+          "previous": "Plan Geneva",
+          "current": "Contained"
+        },
+        {
+          "persona": "berlin",
+          "rerouted": true,
+          "previous": "Plan Valencia",
+          "current": "Contained"
+        },
+        {
+          "persona": "palermo",
+          "rerouted": true,
+          "previous": "Plan Valencia",
+          "current": "Contained"
+        }
+      ],
+      "exposure": 0,
+      "exposure_before": 100,
+      "cheapest": {
+        "tokyo": null,
+        "berlin": null,
+        "palermo": null
+      },
+      "containment": {
+        "feasible": true,
+        "edges": [],
+        "cost": 0
+      },
+      "shown": {
+        "exposure": "100.0% → 0.0%",
+        "codename": "Contained"
+      }
+    }
+  ]
+}
