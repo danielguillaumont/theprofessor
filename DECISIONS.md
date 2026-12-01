@@ -279,5 +279,41 @@ each. Newest at the bottom.
 28. **Container.** A multi-stage Dockerfile: the web build on node 22, then the app on
     python 3.12-slim with uv 0.13.7 and the locked dependencies. It runs as a non-root user.
     compose.yaml publishes port 8000 on the host's loopback only, with a read-only root
-    filesystem, no capabilities and no-new-privileges. Docker Desktop is quit (your
-    instruction), so `docker compose up` is untested until it runs again (PROGRESS.md).
+    filesystem, no capabilities and no-new-privileges. Tested on 2026-12-01 once Docker was
+    running again: `docker compose up` built the image and passed the health check. It served
+    the Heist Board with Royal Mint (seed 7, cards 1.2.0) at http://127.0.0.1:8000, answered
+    the API, and refused a foreign `Host` header with 400.
+
+29. **Public site** (BUILD_PLAN §9). A second Vite entry (`web/site.html`,
+    `web/vite.site.config.ts`) builds a static site into `web/dist-site/`. It reuses the Heist
+    Board's graph view and has the §9 sections: hero, Play it, crew, three attackers, the
+    Endgame, under the hood, safety, footer.
+    - *Play it runs real code.* `web/src/site/heist_engine.py` is a stdlib-only port of the
+      server's re-planning: the same Dijkstra tie-breaking, the same Dinic min cut, the same
+      exposure and codenames. It runs in Pyodide in a web worker. Pyodide 314.0.8 is
+      self-hosted from the npm package, so the page loads nothing from a CDN.
+    - *Conformance (§8).* `scripts/site_data.py` records four cut sequences through the real
+      API into `tests/conformance/expected_royal_mint.json`. The engine must match every step
+      under CPython (`tests/conformance/`) and under Pyodide (`npm run conformance`, run in
+      CI).
+    - *The Endgame is recorded, not computed in the browser.* The MIP and robust mode need
+      OR-Tools, which Pyodide doesn't have. `scripts/site_data.py` solves Bank of Spain
+      nominally at every 1.5 h budget step, plus each single veto at 28.5 h, and writes
+      `data/endgame.json`.
+    - *Robust mode at fewer budgets* (your decision). A robust solve at every 1.5 h step ran
+      the machine out of memory, and Claude Code stopped the run. Robust solves (32 samples) are
+      now recorded every 4.5 h, at the 28.5 h demo budget and at full containment (57 h): 15
+      budgets. While Robust mode is on, the site's slider snaps to those budgets, and a small
+      note under the Endgame lists them. Finished solves are cached in the system temp dir,
+      and `--max-seconds` stops a run early so a later run resumes. The full run then took
+      under 7 minutes. `tests/conformance/test_site_data.py` re-solves a sample
+      of those runs and the robust swap, and they must match exactly. That enforces hard rule 6.
+    - *Benchmarks* on the site come from `bench/results/solvers.json`, copied unchanged
+      (tested). The 100k rows are drawn hollow and labelled not proven optimal.
+    - *Deploy.* `.github/workflows/pages.yml` runs only on manual dispatch. The repository is
+      private, and turning on Pages or making the repo public is your call, so nothing was
+      published.
+
+30. **Demo video.** You will record the 5-minute demo yourself (your decision). The site footer
+    has no video link until it exists. BUILD_PLAN keeps "Threat model, README, 5-minute demo
+    video" unticked until then. The threat model and README are done.

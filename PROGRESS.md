@@ -12,14 +12,28 @@
   Flow, Navigator, redaction), Lisbon change tickets (CLI, API, "Endgame · tickets" UI mode).
 
 ## Current
-- Phase 4: Bank of Spain scenario (large hybrid AD + Entra, robust mode in the UI). Next:
-  public site + Pyodide demo, threat model / README / demo video, signed release + SBOM.
-- Docker Desktop is quit (your instruction). `docker compose` waits until Docker is running
-  again, so the other Phase 4 tasks go first.
-- Demo step 5 (robust swap) uses Bank of Spain at its half-min-cut budget (28.5 h): a real
-  swap, so no illustrative scenario was needed (DECISIONS 26).
+- Phase 4: public site + Pyodide demo + conformance tests (built, not yet committed).
+  - Done: site (all §9 sections), in-browser engine, CPython and Pyodide conformance (both
+    pass), CI steps, manual-only Pages workflow, README rewrite, CHANGELOG, release workflow
+    (SBOMs + Sigstore, manual-only), threat model T9, demo-video recorder `web/scripts/demo.mjs`.
+  - **Blocked on memory.** `uv run python scripts/site_data.py` (Bank of Spain Endgame data,
+    robust at every 1.5 h step) was stopped by Claude Code at budget 30.0 of 57 because the
+    machine was critically low on memory (1.6 GB free of 15.7 GB afterwards). Nothing was
+    written; `web/site-public/data/endgame.json` is still missing, so the site's Endgame
+    section and `tests/conformance/test_site_data.py` can't pass yet, and nothing has been
+    committed. Not restarted, per the memory rule.
+  - Still to do after that: run the demo-video recorder, bump to 1.0.0, tag, push.
+- `docker compose up` works (tested once Docker was running again; DECISIONS 28).
+- Demo step 5 (robust swap) uses Bank of Spain at 28.5 h: a real swap (DECISIONS 26).
 
 ## For you to decide when you're back
+- **Site data run.** Free memory (close other apps), then tell me to rerun
+  `scripts/site_data.py`, which takes about an hour. Or tell me to record robust mode at fewer budgets (for example every
+  4.5 h plus 28.5), which would be much lighter.
+- **Publishing.** Turning on GitHub Pages (needs the repo public, or a paid plan) and running the
+  Release workflow from the v1.0.0 tag (its Sigstore signature goes to a public log that names
+  the repo) are both yours to start. Both workflows run only on manual dispatch. No git
+  signing key is configured here, so the tag itself will be unsigned.
 - **Double oracle at 100k.** With a 60 s limit it does not converge at 100k, and at full budget
   it returns a much weaker plan than exact, which proves optimality in 39 s. At 10k and below
   both agree and the double oracle is often faster. All numbers are in bench/RESULTS.md. Making

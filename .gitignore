@@ -13,6 +13,7 @@ build/
 *.egg-info/
 node_modules/
 web/dist/
+web/dist-site/
 # Real BloodHound exports must never be committed (CLAUDE.md hard rule 4).
 private/
 *.zip

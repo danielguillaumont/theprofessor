@@ -46,3 +46,7 @@ jobs:
         run: npm ci
       - name: Typecheck and build
         run: npm run build
+      - name: Build the public site
+        run: npm run build:site
+      - name: Conformance under Pyodide (BUILD_PLAN §8)
+        run: npm run conformance

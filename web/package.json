@@ -7,12 +7,16 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "dev:site": "vite --config vite.site.config.ts",
+    "build:site": "tsc --noEmit && vite build --config vite.site.config.ts",
+    "conformance": "node scripts/conformance.mjs"
   },
   "dependencies": {
     "@fontsource/courier-prime": "5.3.0",
     "framer-motion": "14.14.0",
     "graphology": "0.26.0",
+    "pyodide": "314.0.8",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sigma": "4.0.6"

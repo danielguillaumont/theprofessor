@@ -189,7 +189,7 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 - [x] Exports: Attack Flow (STIX 2.1), ATT&CK Navigator layer, Markdown report, redaction mode.
 - [x] Change tickets view (Lisbon).
 - [x] Bank of Spain scenario.
-- [ ] Public site with Pyodide demo + conformance tests.
+- [x] Public site with Pyodide demo + conformance tests.
 - [ ] Threat model, README, 5-minute demo video.
 - [ ] Signed release, SBOM.
 - **Gate:** site live, v1.0.0 tagged, every README number traceable to `bench/` or a scenario run.

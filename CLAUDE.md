@@ -48,6 +48,9 @@ docker compose up                # API + UI with Royal Mint loaded
 uv run professor serve --ui web/dist  # API on 127.0.0.1:8000 (+ built UI)
 cd web && npm ci && npm run dev  # front end (proxies /api to :8000)
 cd web && npm run build          # typecheck + production build
+uv run python scripts/site_data.py  # site data + conformance fixtures (--fast: skip Endgame; --max-seconds N: resumable)
+cd web && npm run build:site     # public site -> web/dist-site (self-hosted Pyodide)
+cd web && npm run conformance    # site engine vs server, under Pyodide
 ```
 
 Keep this section accurate; update it when commands change.
