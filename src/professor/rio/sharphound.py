@@ -132,7 +132,9 @@ def _parse_object(obj: Mapping[str, Any], kind: str, b: GraphBuilder) -> None:
         oid,
         [kind],
         str(props.get("name") or oid),
-        tier_zero=default_tier_zero(oid, kind, props),
+        tier_zero=default_tier_zero(
+            oid, kind, {**props, "isdc": props.get("isdc") or obj.get("IsDC")}
+        ),
         enabled=True if enabled is None else bool(enabled),
         source=Source.AD,
     )
@@ -182,6 +184,10 @@ def _parse_object(obj: Mapping[str, Any], kind: str, b: GraphBuilder) -> None:
     for item in _results(obj.get("ChildObjects")):
         cid, ckind = _ref(item)
         b.add_edge("Contains", oid, cid, src_kind=kind, dst_kind=ckind)
+    parent = obj.get("ContainedBy")  # SharpHound v6 (CE) records containment on the child
+    if isinstance(parent, Mapping) and parent.get("ObjectIdentifier"):
+        pid, pkind = _ref(parent)
+        b.add_edge("Contains", pid, oid, src_kind=pkind, dst_kind=kind)
     for link in _results(obj.get("Links")):
         if link.get("GUID"):
             b.add_edge("GPLink", _norm(link["GUID"]), oid, src_kind="GPO", dst_kind=kind)

@@ -316,3 +316,40 @@ def test_members_of_tier_zero_groups_become_tier_zero() -> None:
     res = load_documents([groups])
     assert {f"{DOM}-1300", f"{DOM}-1301"} <= set(res.graph.tier_zero_ids())
     assert res.stats.tier_zero_by_membership == 2
+
+
+def test_sharphound_v6_contained_by_and_is_dc() -> None:
+    """SharpHound v6 (CE) records containment on the child and flags DCs with IsDC."""
+    ous = _sh(
+        "ous",
+        [
+            {
+                "ObjectIdentifier": "OU-1",
+                "Properties": {"name": "SERVERS"},
+                "ChildObjects": [],
+                "ContainedBy": {"ObjectIdentifier": DOM, "ObjectType": "Domain"},
+            }
+        ],
+    )
+    computers = _sh(
+        "computers",
+        [
+            {
+                "ObjectIdentifier": f"{DOM}-3001",
+                "Properties": {"name": "DC9.EXAMPLE.TEST"},
+                "IsDC": True,
+                "ContainedBy": {"ObjectIdentifier": "OU-1", "ObjectType": "OU"},
+            },
+            {
+                "ObjectIdentifier": f"{DOM}-3002",
+                "Properties": {"name": "WS9.EXAMPLE.TEST"},
+                "IsDC": False,
+                "ContainedBy": None,
+            },
+        ],
+    )
+    g = load_documents([ous, computers]).graph
+    assert g.has_edge(f"Contains:{DOM}->OU-1")
+    assert g.has_edge(f"Contains:OU-1->{DOM}-3001")
+    assert f"{DOM}-3001" in g.tier_zero_ids()
+    assert f"{DOM}-3002" not in g.tier_zero_ids()
