@@ -1,0 +1,14 @@
+description: The diamond with its cheapest fix vetoed; the cut moves upstream.
+users: [u]
+tier_zero: [da]
+locked: ["WriteDacl:a->da"]
+edges:
+  - [u, GenericAll, a, 1, 4]
+  - [a, WriteDacl, da, 1, 2]
+  - [u, AdminTo, b, 2, 1]
+  - [b, HasSession, da, 2, 3]
+expected:
+  reachable: [u]
+  shortest: {cost: 2}
+  k_paths: [2, 4]
+  min_cut: {cost: 5, edges: ["GenericAll:u->a", "AdminTo:u->b"]}

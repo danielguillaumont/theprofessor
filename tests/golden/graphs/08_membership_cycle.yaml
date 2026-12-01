@@ -1,0 +1,14 @@
+description: Two groups nested in each other; no contraction, and paths stay simple.
+users: [u]
+tier_zero: [da]
+edges:
+  - [u, MemberOf, a, 0, 3]
+  - [a, MemberOf, b, 0, 2]
+  - [b, MemberOf, a, 0, 2]
+  - [b, GenericAll, da, 1, 1]
+expected:
+  reachable: [u]
+  shortest: {cost: 1, edges: ["MemberOf:u->a", "MemberOf:a->b", "GenericAll:b->da", "TierZero:da->T0"]}
+  k_paths: [1]
+  min_cut: {cost: 1, edges: ["GenericAll:b->da"]}
+  contracted_nodes: []

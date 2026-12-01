@@ -1,0 +1,13 @@
+description: Cutting one deep edge is cheaper than cutting every entry point.
+users: [u1, u2]
+tier_zero: [da]
+edges:
+  - [u1, GenericAll, h, 1, 3]
+  - [u2, GenericAll, h, 1, 3]
+  - [h, AdminTo, m, 1, 4]
+  - [m, WriteDacl, da, 1, 10]
+expected:
+  reachable: [u1, u2]
+  shortest: {cost: 3}
+  k_paths: [3, 3]
+  min_cut: {cost: 4, edges: ["AdminTo:h->m"]}

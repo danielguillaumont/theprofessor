@@ -1,0 +1,15 @@
+description: Steps taken after reaching Tier Zero are pruned; they can never matter.
+users: [u]
+tier_zero: [da, ea]
+edges:
+  - [u, GenericAll, da, 5, 1]
+  - [da, GenericAll, x, 0, 1]
+  - [x, AdminTo, ea, 0, 1]
+  - [u, AdminTo, y, 1, 2]
+  - [y, GenericAll, ea, 1, 3]
+expected:
+  reachable: [u]
+  shortest: {cost: 2}
+  k_paths: [2, 5]
+  min_cut: {cost: 3, edges: ["GenericAll:u->da", "AdminTo:u->y"]}
+  pruned_edges: ["GenericAll:da->x"]

@@ -1,0 +1,11 @@
+description: Two different rights between the same pair; both must be removed.
+users: [u]
+tier_zero: [da]
+edges:
+  - [u, GenericAll, da, 3, 2]
+  - [u, WriteDacl, da, 1, 2]
+expected:
+  reachable: [u]
+  shortest: {cost: 1, edges: ["WriteDacl:u->da", "TierZero:da->T0"]}
+  k_paths: [1, 3]
+  min_cut: {cost: 4, edges: ["GenericAll:u->da", "WriteDacl:u->da"]}

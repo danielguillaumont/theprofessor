@@ -1,0 +1,13 @@
+description: Two attackers share a pivot; paths are ranked across start nodes.
+users: [a, b]
+tier_zero: [da]
+edges:
+  - [a, GenericAll, da, 4, 1]
+  - [b, AdminTo, c, 1, 1]
+  - [c, HasSession, da, 1, 1]
+  - [a, MemberOf, c, 0, 5]
+expected:
+  reachable: [a, b]
+  shortest: {cost: 1, edges: ["MemberOf:a->c", "HasSession:c->da", "TierZero:da->T0"]}
+  k_paths: [1, 2, 4]
+  min_cut: {cost: 2, edges: ["GenericAll:a->da", "HasSession:c->da"]}

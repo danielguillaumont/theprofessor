@@ -1,0 +1,10 @@
+description: No route to Tier Zero at all.
+users: [u]
+tier_zero: [da]
+edges:
+  - [u, GenericAll, x, 1, 1]
+expected:
+  reachable: []
+  shortest: null
+  k_paths: []
+  min_cut: {cost: 0, edges: []}

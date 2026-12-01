@@ -1,0 +1,15 @@
+description: Three users funnel through one group; the cheapest cut is downstream of the funnel.
+users: [u1, u2, u3]
+tier_zero: [da]
+edges:
+  - [u1, MemberOf, g, 0, 1]
+  - [u2, MemberOf, g, 0, 1]
+  - [u3, MemberOf, g, 0, 1]
+  - [g, GenericAll, h, 1, 5]
+  - [h, AddMember, da, 1, 2]
+expected:
+  reachable: [u1, u2, u3]
+  shortest: {cost: 2}
+  k_paths: [2, 2, 2]
+  min_cut: {cost: 2, edges: ["AddMember:h->da"]}
+  contracted_nodes: []

@@ -1,0 +1,10 @@
+description: One user with GenericAll on Domain Admins.
+users: [u]
+tier_zero: [da]
+edges:  # [src, kind, dst, effort, removal_cost]
+  - [u, GenericAll, da, 2, 3]
+expected:
+  reachable: [u]
+  shortest: {cost: 2, edges: ["GenericAll:u->da", "TierZero:da->T0"]}
+  k_paths: [2]
+  min_cut: {cost: 3, edges: ["GenericAll:u->da"]}

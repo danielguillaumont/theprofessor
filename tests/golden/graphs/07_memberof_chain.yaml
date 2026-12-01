@@ -1,0 +1,14 @@
+description: A nested-group chain with no decision points collapses to one edge.
+users: [u]
+tier_zero: [da]
+edges:
+  - [u, MemberOf, g1, 0, 3]
+  - [g1, MemberOf, g2, 0, 1]
+  - [g2, MemberOf, g3, 0, 2]
+  - [g3, GenericAll, da, 2, 5]
+expected:
+  reachable: [u]
+  shortest: {cost: 2}
+  k_paths: [2]
+  min_cut: {cost: 1, edges: ["MemberOf:g1->g2"]}
+  contracted_nodes: [g1, g2]

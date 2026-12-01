@@ -1,0 +1,13 @@
+description: Two disjoint routes; the cut takes the cheaper edge on each.
+users: [u]
+tier_zero: [da]
+edges:
+  - [u, GenericAll, a, 1, 4]
+  - [a, WriteDacl, da, 1, 2]
+  - [u, AdminTo, b, 2, 1]
+  - [b, HasSession, da, 2, 3]
+expected:
+  reachable: [u]
+  shortest: {cost: 2, edges: ["GenericAll:u->a", "WriteDacl:a->da", "TierZero:da->T0"]}
+  k_paths: [2, 4]
+  min_cut: {cost: 3, edges: ["WriteDacl:a->da", "AdminTo:u->b"]}

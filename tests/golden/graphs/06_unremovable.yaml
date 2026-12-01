@@ -1,0 +1,13 @@
+description: A route made only of edges no configuration change can remove.
+users: [u]
+tier_zero: [da]
+unremovable: ["GenericAll:u->g", "AdminTo:g->da"]
+edges:
+  - [u, GenericAll, g, 1, 1]
+  - [g, AdminTo, da, 1, 1]
+  - [u, WriteDacl, da, 5, 1]
+expected:
+  reachable: [u]
+  shortest: {cost: 2}
+  k_paths: [2, 5]
+  min_cut: {feasible: false}
