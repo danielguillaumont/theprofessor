@@ -293,3 +293,26 @@ def test_engagement_import() -> None:
         apply_engagement_csv(g, "edge_id,status\nx,maybe\n")
     with pytest.raises(IngestError):
         apply_engagement_csv(g, "foo\n1\n")
+
+
+def test_members_of_tier_zero_groups_become_tier_zero() -> None:
+    groups = _sh(
+        "groups",
+        [
+            {
+                "ObjectIdentifier": f"{DOM}-512",
+                "Properties": {"name": "DA@EXAMPLE.TEST"},
+                "Members": [{"ObjectIdentifier": f"{DOM}-1300", "ObjectType": "Group"}],
+                "Aces": [],
+            },
+            {
+                "ObjectIdentifier": f"{DOM}-1300",
+                "Properties": {"name": "NESTED@EXAMPLE.TEST"},
+                "Members": [{"ObjectIdentifier": f"{DOM}-1301", "ObjectType": "User"}],
+                "Aces": [],
+            },
+        ],
+    )
+    res = load_documents([groups])
+    assert {f"{DOM}-1300", f"{DOM}-1301"} <= set(res.graph.tier_zero_ids())
+    assert res.stats.tier_zero_by_membership == 2

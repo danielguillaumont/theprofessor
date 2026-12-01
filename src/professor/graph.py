@@ -25,24 +25,40 @@ class Source(StrEnum):
 
 @dataclass(frozen=True, slots=True)
 class CostVector:
-    """Attacker-side cost of walking one edge.
+    """Attacker-side cost of walking one edge (or a chain of edges).
 
-    ``effort`` and ``noise`` are non-negative scores; ``reliability`` is the probability the
-    step works, in ``(0, 1]``.
+    ``effort`` and ``noise`` are non-negative scores. ``risk`` is ``1 - reliability``: the chance
+    a single step fails. The model scalarizes over ``(effort, noise, risk)`` (BUILD_PLAN §5.3),
+    so all three components add along a path, which keeps chain contraction exact.
     """
 
     effort: float = 1.0
     noise: float = 1.0
-    reliability: float = 1.0
+    risk: float = 0.0
 
     def __post_init__(self) -> None:
-        if self.effort < 0 or self.noise < 0:
+        if self.effort < 0 or self.noise < 0 or self.risk < 0:
             raise GraphError(f"cost components must be non-negative: {self}")
-        if not 0.0 < self.reliability <= 1.0:
-            raise GraphError(f"reliability must be in (0, 1]: {self}")
+
+    @classmethod
+    def from_reliability(cls, effort: float, noise: float, reliability: float) -> "CostVector":
+        """Build a single-step cost from a reliability in ``(0, 1]``."""
+        if not 0.0 < reliability <= 1.0:
+            raise GraphError(f"reliability must be in (0, 1], got {reliability}")
+        return cls(effort, noise, 1.0 - reliability)
+
+    @property
+    def reliability(self) -> float:
+        """``1 - risk``; only meaningful for single steps."""
+        return 1.0 - self.risk
+
+    def __add__(self, other: "CostVector") -> "CostVector":
+        return CostVector(
+            self.effort + other.effort, self.noise + other.noise, self.risk + other.risk
+        )
 
 
-ZERO_COST = CostVector(effort=0.0, noise=0.0, reliability=1.0)
+ZERO_COST = CostVector(effort=0.0, noise=0.0, risk=0.0)
 
 
 @dataclass(frozen=True, slots=True)

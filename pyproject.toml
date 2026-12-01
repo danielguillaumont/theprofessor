@@ -48,6 +48,9 @@ src = ["src", "tests", "bench"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "T20", "N"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["professor", "tests"]
+
 [tool.ruff.lint.per-file-ignores]
 "bench/**" = ["T20"]
 "scripts/**" = ["T20"]
@@ -60,6 +63,7 @@ files = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "-ra"
 
 [tool.coverage.run]

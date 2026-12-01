@@ -81,4 +81,9 @@ def test_cost_vector_validation() -> None:
     with pytest.raises(GraphError):
         CostVector(effort=-1)
     with pytest.raises(GraphError):
-        CostVector(reliability=0)
+        CostVector(risk=-0.1)
+    with pytest.raises(GraphError):
+        CostVector.from_reliability(1, 1, 0)
+    c = CostVector.from_reliability(1, 2, 0.75) + CostVector.from_reliability(2, 1, 0.5)
+    assert c == CostVector(3, 3, 0.75)
+    assert CostVector(1, 1, 0.25).reliability == 0.75

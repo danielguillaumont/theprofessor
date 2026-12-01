@@ -65,7 +65,9 @@ class CostCard:
 
     def typical_cost(self) -> CostVector:
         """Point estimate of the attacker cost vector."""
-        return CostVector(self.effort.typical, self.noise.typical, self.reliability.typical)
+        return CostVector.from_reliability(
+            self.effort.typical, self.noise.typical, self.reliability.typical
+        )
 
 
 @dataclass(frozen=True, slots=True)

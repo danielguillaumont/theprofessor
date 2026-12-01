@@ -14,6 +14,7 @@ from professor.kinds import is_traversable
 log = logging.getLogger(__name__)
 
 _DCSYNC_PAIR = ("GetChanges", "GetChangesAll")
+_MEMBERSHIP = ("MemberOf", "AZMemberOf")
 
 
 @dataclass(slots=True)
@@ -37,6 +38,7 @@ class BuildStats:
     dropped_non_traversable: int = 0
     dropped_self_loops: int = 0
     derived_dcsync: int = 0
+    tier_zero_by_membership: int = 0
 
 
 @dataclass(slots=True)
@@ -133,6 +135,7 @@ class GraphBuilder:
                 present.add(("DCSync", src, dst))
                 stats.derived_dcsync += 1
 
+        stats.tier_zero_by_membership = self._close_tier_zero_membership()
         graph = Graph()
         for rec in self._nodes.values():
             stats.placeholders += rec.placeholder
@@ -158,3 +161,21 @@ class GraphBuilder:
         if stats.placeholders:
             log.info("created %d placeholder nodes for unresolved ids", stats.placeholders)
         return graph, stats
+
+    def _close_tier_zero_membership(self) -> int:
+        """Members (direct or nested) of Tier Zero groups are Tier Zero, as in BloodHound CE's
+        default Tier Zero selectors. Returns how many nodes were newly flagged. O(V + E)."""
+        members_of: dict[str, list[str]] = {}
+        for kind, src, dst in self._edges:
+            if kind in _MEMBERSHIP:
+                members_of.setdefault(dst, []).append(src)
+        stack = [n for n, rec in self._nodes.items() if rec.tier_zero]
+        added = 0
+        while stack:
+            for member in members_of.get(stack.pop(), []):
+                rec = self._nodes[member]
+                if not rec.tier_zero:
+                    rec.tier_zero = True
+                    added += 1
+                    stack.append(member)
+        return added
