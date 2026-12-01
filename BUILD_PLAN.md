@@ -169,7 +169,7 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 - **Gate:** paths and reachability match BloodHound CE on a GOAD or BadBlood lab export (script + documented comparison).
 
 ### Phase 2 — The Heist (weeks 3–4)
-- [ ] Personas, scalarized costs.
+- [x] Personas, scalarized costs.
 - [ ] Counterplay re-planning with codenames.
 - [ ] FastAPI endpoints: load scenario, paths, apply fix, re-plan.
 - [ ] Heist Board UI: Sigma.js graph, persona switcher, plan cards, animated re-route.

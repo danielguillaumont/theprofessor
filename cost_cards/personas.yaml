@@ -1,0 +1,35 @@
+# Attacker personas (BUILD_PLAN §5.3).
+#
+# A persona prices an edge as  effort_w * effort + noise_w * noise + risk_w * (1 - reliability).
+# Weights are relative: what matters is how a persona trades the three components against each
+# other. `prior` is the persona's weight pi_p in the planning objective (BUILD_PLAN §6.2); the
+# priors must sum to 1. Change a weight, explain why, and bump `version`.
+version: "1.0.0"
+personas:
+  tokyo:
+    name: Tokyo
+    summary: Fast and loud. Takes the quickest route and does not care who notices.
+    prior: 0.34
+    weights: {effort: 1.0, noise: 0.1, risk: 2.0}
+    rationale:
+      effort: Time matters most; every extra step is a real cost.
+      noise: Almost ignored. Expects to be done before anyone reacts to an alert.
+      risk: A failed step wastes time, so unreliable steps are moderately expensive.
+  berlin:
+    name: Berlin
+    summary: Patient and stealthy. Will take a long way round to stay out of the logs.
+    prior: 0.33
+    weights: {effort: 0.3, noise: 2.0, risk: 1.0}
+    rationale:
+      effort: Has time. Extra steps are cheap compared with being seen.
+      noise: Dominant cost. A route that writes audit events is avoided whenever possible.
+      risk: A failed step can leave traces, but less than a loud success; moderate weight.
+  palermo:
+    name: Palermo
+    summary: Tolerates long chains. Methodical, cares about steps that work.
+    prior: 0.33
+    weights: {effort: 0.1, noise: 0.7, risk: 4.0}
+    rationale:
+      effort: Long chains do not deter him, so effort carries very little weight.
+      noise: Some care about detection, less than Berlin.
+      risk: Wants every link to hold; unreliable steps (cracking, coercion) are avoided.
