@@ -1,6 +1,6 @@
 [project]
 name = "the-professor"
-version = "0.1.0"
+version = "1.0.0"
 description = "Attack-path remediation planner for Active Directory and Entra ID. Plans, never executes."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
