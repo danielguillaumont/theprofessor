@@ -11,8 +11,8 @@
   Spain, threat model, hardened container, public site with Pyodide demo and conformance tests,
   README, CHANGELOG, release workflow, and launch files (SECURITY.md, CONTRIBUTING.md,
   CITATION.cff, issue templates, release notes, social preview, demo script). Version 1.0.0;
-  tag `v1.0.0` (annotated, unsigned) points at the launch commit and is pushed to the private
-  repo together with `main`. 277 tests, ruff, mypy, both web builds and
+  tag `v1.0.0` (annotated, unsigned) is pushed to the private repo but still points at
+  0b9e43b, before the launch commit (see step 2 below). 277 tests, ruff, mypy, both web builds and
   the Pyodide conformance check pass locally.
 
 ## Ready for review: go-public checklist
@@ -26,7 +26,8 @@ Pre-launch checks done on 2026-12-01:
 - No `private/` files anywhere in history.
 - Every commit uses your GitHub noreply address, and no commit has AI attribution.
 
-Tag `v1.0.0` was moved to the launch commit (it was 0b9e43b). See DECISIONS 32.
+**Tag `v1.0.0` still points at 0b9e43b, before the launch work.** I wasn't permitted to
+force-push the tag. Step 2 below has the fix.
 
 Do these in order.
 
@@ -67,10 +68,18 @@ uv run pytest tests/conformance -q             # CPython conformance + recorded-
 To preview `web/dist-site/`, use a server that sends `.mjs` as JavaScript. Python's
 `http.server` on Windows sends `text/plain`, which breaks Pyodide. GitHub Pages is fine.
 
-### 2. Confirm the tag
+### 2. Point `v1.0.0` at the launch commit
+`v1.0.0` points at 0b9e43b. A release from that commit would still use the CHANGELOG as its
+notes, and the old README and Endgame framing. Nothing has consumed the tag yet (private repo,
+no release), so moving it is safe:
 ```bash
-git fetch --tags --force && git rev-parse v1.0.0^{commit}   # should be the launch commit on main
+git fetch origin && git tag -f -a v1.0.0 -m "The Professor v1.0.0" origin/main
+git push --force origin v1.0.0
+git ls-remote origin "refs/tags/v1.0.0^{}"    # should match: git rev-parse origin/main
 ```
+If you'd rather never move a pushed tag, leave `v1.0.0` alone. In that case, bump to 1.0.1
+(`pyproject.toml`, `src/professor/__init__.py`, `web/package.json`, `CITATION.cff`, `uv lock`), rename
+`docs/releases/v1.0.0.md` to `v1.0.1.md`, tag `v1.0.1`, and release that instead.
 
 ### 3. Make the repository public
 Settings → General → Danger Zone → Change visibility → Public, or:

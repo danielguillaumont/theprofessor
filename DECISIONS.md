@@ -341,7 +341,7 @@ each. Newest at the bottom.
       pages and DOI were taken from the IJCAI proceedings page.
     - `docs/social-preview.png` (1280×640) was rendered from HTML in the site's style with
       Courier Prime. It uses abstract art only.
-    - Moved tag `v1.0.0`: it pointed at 0b9e43b, which lacks the launch docs. Nothing had
-      consumed it (private repo, no release), so it now points at the launch commit, and the
-      Release workflow will ship these files.
+    - Tag `v1.0.0` still points at 0b9e43b, which predates the launch docs, the release
+      notes and the Endgame reframing. Moving it needs a force-push of a published tag, which
+      I was not permitted to do, so it's your call (PROGRESS, step 2).
     - gitleaks 8.30.1 over the full history found no leaks.
