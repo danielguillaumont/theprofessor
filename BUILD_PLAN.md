@@ -192,9 +192,9 @@ Do not start a phase until the previous gate passes. Each gate is checked by CI 
 - [x] Change tickets view (Lisbon).
 - [x] Bank of Spain scenario.
 - [x] Public site with Pyodide demo + conformance tests.
-- [ ] Threat model, README, 5-minute demo video.
-- [ ] Signed release, SBOM.
-- **Gate:** site live, v1.0.0 tagged, every README number traceable to `bench/` or a scenario run.
+- [ ] Threat model, README, 5-minute demo video. (Threat model and README done; the video is being recorded by the owner from `docs/demo-script.md`.)
+- [x] Signed release, SBOM.
+- **Gate:** site live, v1.0.0 tagged, every README number traceable to `bench/` or a scenario run. ✅ Passed 2026-12-01 (bench/RESULTS.md, "Phase 4 gate").
 
 ## 8. Test plan
 

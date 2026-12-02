@@ -345,3 +345,22 @@ each. Newest at the bottom.
       notes and the Endgame reframing. Moving it needs a force-push of a published tag, which
       I was not permitted to do, so it's your call (PROGRESS, step 2).
     - gitleaks 8.30.1 over the full history found no leaks.
+
+33. **Go-public, done on your instruction (2026-12-01).** Steps, in order:
+    1. CI was green on `be266a8`.
+    2. Tag `v1.0.0` was deleted and recreated at `be266a8`, locally and on the remote. It
+       previously pointed at 0b9e43b (tag object e7bbd25).
+    3. The repo was made public.
+    4. The description, homepage and topics were set.
+    5. Private vulnerability reporting was enabled.
+    6. Pages was enabled with source GitHub Actions, and the Pages workflow ran.
+    7. The Release workflow ran from the tag.
+    8. All four badges were checked.
+    9. The Phase 4 gate was recorded.
+
+    Two notes:
+    - The license badge is green and the CI badge reads "passing". The release (v1.0.0) and
+      Python (3.12) badges are value-only badges, which shields.io draws in blue. They have
+      no pass/fail state, so I left their colours alone.
+    - "5-minute demo video" stays unticked in BUILD_PLAN until your video exists. The Phase 4
+      gate doesn't depend on it.

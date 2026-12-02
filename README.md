@@ -13,8 +13,9 @@
 three attacker personas re-plan at once. Run log:
 [`bench/phase2/heist-run.json`](bench/phase2/heist-run.json).*
 
-**[Try it in your browser →](https://danielguillaumont.github.io/theprofessor/)** The demo runs
-the planner's re-planning code locally with Pyodide. Nothing is uploaded.
+**[Try it in your browser →](https://danielguillaumont.github.io/theprofessor/)**
+(live site: https://danielguillaumont.github.io/theprofessor/). The demo runs the planner's
+re-planning code locally with Pyodide. Nothing is uploaded.
 
 The Professor reads a BloodHound export and prices every attack edge with a cost card that
 cites its sources. It then picks the few changes that make the attackers' routes to Tier Zero
