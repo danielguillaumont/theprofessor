@@ -13,6 +13,7 @@ const nearest = (options: number[], runs: EndgameData["runs"], budget: number) =
 /** "The Endgame": recorded Bank of Spain solves. Budget, robust toggle, veto at the demo budget. */
 export function EndgameDemo({ data }: { data: EndgameData }) {
   const demoIndex = Math.max(0, data.runs.findIndex((r) => r.budget === data.demo_budget));
+  const fullIndex = data.runs.length - 1;
   const [index, setIndex] = useState(demoIndex);
   const [robust, setRobust] = useState(false);
   const [veto, setVeto] = useState<string | null>(null);
@@ -22,6 +23,7 @@ export function EndgameDemo({ data }: { data: EndgameData }) {
   const stops = robust ? withRobust : all;
   const run = data.runs[index];
   const atDemo = run.budget === data.demo_budget;
+  const atFull = index === fullIndex;
   const vetoed = veto && atDemo && !robust ? data.vetoes.find((v) => v.edge_id === veto) : undefined;
   const plan: SolveOut = vetoed ? vetoed.plan : robust && run.robust ? run.robust : run.nominal;
   const r = robust && run.robust ? run.robust.robust : null;
@@ -64,35 +66,46 @@ export function EndgameDemo({ data }: { data: EndgameData }) {
           Robust mode <small>({data.robust_samples} cost samples)</small>
         </label>
         {!atDemo && (
-          <button className="ghost" onClick={() => setIndex(demoIndex)}>
-            jump to {data.demo_budget} h (half the full cut)
+          <button className="ghost" onClick={() => (setIndex(demoIndex), setVeto(null))}>
+            {data.demo_budget} h: half the full cut
+          </button>
+        )}
+        {!atFull && (
+          <button className="ghost" onClick={() => (setIndex(fullIndex), setVeto(null))}>
+            {data.full_containment_cost} h: full containment
           </button>
         )}
       </div>
       <div className="eg-grid">
         <div>
-          <div className="big">
-            {plan.exposure_before.toFixed(1)}% → {plan.exposure_after.toFixed(1)}%
-          </div>
-          <div className="muted">principals with a path to Tier Zero</div>
-          <table className="routes">
-            <thead>
-              <tr>
-                <th>persona</th>
-                <th>cheapest route before</th>
-                <th>after</th>
-              </tr>
-            </thead>
-            <tbody>
-              {data.personas.map((p) => (
-                <tr key={p.key}>
-                  <td>{p.name}</td>
-                  <td>{cost(plan.cheapest_before[p.key])}</td>
-                  <td>{cost(plan.cheapest_after[p.key])}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {plan.exposure_after === 0 ? (
+            <>
+              <div className="k">Principals with a path to Tier Zero</div>
+              <div className="big" data-testid="eg-headline">
+                {plan.exposure_before.toFixed(1)}% → 0%
+              </div>
+              <div className="muted">Every attacker is cut off from Tier Zero.</div>
+            </>
+          ) : (
+            <>
+              <div className="k">Attacker's cheapest route to Tier Zero (higher is safer)</div>
+              <ul className="headline-routes" data-testid="eg-headline">
+                {data.personas.map((p) => (
+                  <li key={p.key}>
+                    <span className="who">{p.name}</span>
+                    <span className="big">
+                      {cost(plan.cheapest_before[p.key])} → {cost(plan.cheapest_after[p.key])}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="muted">
+                Principals with a path to Tier Zero: {plan.exposure_before.toFixed(1)}% →{" "}
+                {plan.exposure_after.toFixed(1)}%. Below full containment the plan makes routes costlier
+                more than it cuts principals off.
+              </div>
+            </>
+          )}
           <div className="muted">
             spend {plan.spend} of {plan.budget} h ·{" "}
             {r ? `robust pick over ${r.samples} cost samples` : plan.optimal ? "proven optimal" : "not proven optimal"}

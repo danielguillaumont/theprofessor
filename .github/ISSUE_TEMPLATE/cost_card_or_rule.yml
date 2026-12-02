@@ -1,0 +1,41 @@
+name: Cost card or detection rule
+description: Propose a new or corrected cost card, or a new or corrected Sigma rule.
+labels: [cost-card-or-rule]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Cost cards need a rationale and at least one public source. Sigma rules need positive and
+        negative log samples. Use synthetic log samples only.
+  - type: input
+    id: edge
+    attributes:
+      label: Edge kind
+      placeholder: e.g. GenericAll, ADCSESC1, AZAddMembers
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Proposal
+      options:
+        - New cost card
+        - Correct an existing cost card
+        - New Sigma rule
+        - Correct an existing Sigma rule
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: Proposed values or rule logic
+      description: Effort / noise / reliability ranges and removal cost, or the rule's detection logic.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Sources
+      description: Public references that support the values or the rule.
+    validations:
+      required: true

@@ -1,0 +1,123 @@
+cff-version: 1.2.0
+message: >-
+  If you use The Professor, please cite it as below. Please also cite the research it builds
+  on (listed under references): the core model is budgeted shortest-path interdiction and the
+  University of Adelaide's Active Directory hardening work. The math is theirs.
+title: "The Professor: attack-path remediation planner for Active Directory and Entra ID"
+type: software
+authors:
+  - alias: danielguillaumont
+version: 1.0.0
+date-released: "2026-12-01"
+license: Apache-2.0
+repository-code: "https://github.com/danielguillaumont/theprofessor"
+url: "https://danielguillaumont.github.io/theprofessor/"
+keywords:
+  - active-directory
+  - entra-id
+  - attack-path
+  - bloodhound
+  - network-interdiction
+  - shortest-path-interdiction
+  - game-theory
+  - detection-engineering
+references:
+  - type: article
+    title: "Shortest-path network interdiction"
+    authors:
+      - family-names: Israeli
+        given-names: E.
+      - family-names: Wood
+        given-names: R. K.
+    journal: Networks
+    volume: 40
+    issue: 2
+    start: 97
+    end: 111
+    year: 2002
+  - type: article
+    title: "Finding the k shortest loopless paths in a network"
+    authors:
+      - family-names: Yen
+        given-names: J. Y.
+    journal: Management Science
+    volume: 17
+    issue: 11
+    start: 712
+    end: 716
+    year: 1971
+  - type: conference-paper
+    title: "Practical Fixed-Parameter Algorithms for Defending Active Directory Style Attack Graphs"
+    authors:
+      - family-names: Guo
+        given-names: M.
+      - family-names: Li
+        given-names: J.
+      - family-names: Neumann
+        given-names: A.
+      - family-names: Neumann
+        given-names: F.
+      - family-names: Nguyen
+        given-names: H.
+    collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2022)"
+    year: 2022
+    url: "https://ojs.aaai.org/index.php/AAAI/article/view/21167"
+  - type: conference-paper
+    title: "Scalable Edge Blocking Algorithms for Defending Active Directory Style Attack Graphs"
+    authors:
+      - family-names: Guo
+        given-names: M.
+      - family-names: Ward
+        given-names: M.
+      - family-names: Neumann
+        given-names: A.
+      - family-names: Neumann
+        given-names: F.
+      - family-names: Nguyen
+        given-names: H.
+    collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI 2023)"
+    year: 2023
+    url: "https://ojs.aaai.org/index.php/AAAI/article/view/25701"
+  - type: conference-paper
+    title: "A Scalable Double Oracle Algorithm for Hardening Large Active Directory Systems"
+    authors:
+      - family-names: Zhang
+        given-names: Y.
+      - family-names: Ward
+        given-names: M.
+      - family-names: Guo
+        given-names: M.
+      - family-names: Nguyen
+        given-names: H.
+    collection-title: "Proceedings of the ACM Asia Conference on Computer and Communications Security (AsiaCCS 2023)"
+    year: 2023
+    doi: "10.1145/3579856.3590343"
+  - type: conference-paper
+    title: "Practical Anytime Algorithms for Judicious Partitioning of Active Directory Attack Graphs"
+    authors:
+      - family-names: Zhang
+        given-names: Y.
+      - family-names: Ward
+        given-names: M.
+      - family-names: Nguyen
+        given-names: H.
+    collection-title: "Proceedings of the Thirty-Third International Joint Conference on Artificial Intelligence (IJCAI 2024)"
+    start: 7074
+    end: 7081
+    year: 2024
+    url: "https://www.ijcai.org/proceedings/2024/782"
+  - type: conference-paper
+    title: "Adaptive Wizard for Removing Cross-Tier Misconfigurations in Active Directory"
+    authors:
+      - family-names: Ngo
+        given-names: Huy Q.
+      - family-names: Guo
+        given-names: Mingyu
+      - family-names: Nguyen
+        given-names: Hung X.
+    collection-title: "Proceedings of the Thirty-Fourth International Joint Conference on Artificial Intelligence (IJCAI 2025)"
+    start: 7661
+    end: 7669
+    year: 2025
+    doi: "10.24963/ijcai.2025/852"
+    url: "https://www.ijcai.org/proceedings/2025/852"

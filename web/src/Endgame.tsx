@@ -61,6 +61,42 @@ export function Endgame({ sessionId, personas, maxBudget, describe, onPlan }: Pr
   const swappedOut = r ? r.nominal_fixes.filter((f) => !kept.has(f.edge_id)) : [];
   const nominalIds = new Set(r?.nominal_fixes.map((f) => f.edge_id) ?? []);
 
+  // Below full containment the plan raises route costs more than it cuts principals off, so
+  // the cheapest routes lead; at full containment the exposure drop to 0% leads.
+  const metrics = (p: SolveOut) => (
+    <div className="metrics">
+      <div>
+        <span className="k">Exposure</span>
+        <span className="v" data-testid="endgame-exposure">
+          {p.exposure_before.toFixed(1)}% → {p.exposure_after.toFixed(1)}%
+        </span>
+      </div>
+      <div>
+        <span className="k">Spend</span>
+        <span className="v">
+          {p.spend} / {p.budget} h {p.optimal ? "· optimal" : ""}
+        </span>
+      </div>
+    </div>
+  );
+  const routes = (p: SolveOut) => (
+    <>
+      <div className="k">Attacker's cheapest route to Tier Zero (higher is safer)</div>
+      <table className="routes">
+        <tbody>
+          {personas.map((x) => (
+            <tr key={x.key}>
+              <td>{x.name}</td>
+              <td>{fmt(p.cheapest_before[x.key])}</td>
+              <td>→</td>
+              <td>{fmt(p.cheapest_after[x.key])}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+
   return (
     <div className="endgame" data-testid="endgame">
       <label className="budget">
@@ -92,32 +128,17 @@ export function Endgame({ sessionId, personas, maxBudget, describe, onPlan }: Pr
       )}
       {plan && (
         <>
-          <div className="metrics">
-            <div>
-              <span className="k">Exposure</span>
-              <span className="v" data-testid="endgame-exposure">
-                {plan.exposure_before.toFixed(1)}% → {plan.exposure_after.toFixed(1)}%
-              </span>
-            </div>
-            <div>
-              <span className="k">Spend</span>
-              <span className="v">
-                {plan.spend} / {plan.budget} h {plan.optimal ? "· optimal" : ""}
-              </span>
-            </div>
-          </div>
-          <table className="routes">
-            <tbody>
-              {personas.map((p) => (
-                <tr key={p.key}>
-                  <td>{p.name}</td>
-                  <td>{fmt(plan.cheapest_before[p.key])}</td>
-                  <td>→</td>
-                  <td>{fmt(plan.cheapest_after[p.key])}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+          {plan.exposure_after === 0 ? (
+            <>
+              {metrics(plan)}
+              <div className="k">Every attacker is cut off from Tier Zero.</div>
+            </>
+          ) : (
+            <>
+              {routes(plan)}
+              {metrics(plan)}
+            </>
+          )}
           {r && (
             <div className={`robust-summary ${r.swapped ? "swapped" : ""}`} data-testid="robust-summary">
               {r.swapped

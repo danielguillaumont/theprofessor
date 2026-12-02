@@ -1,0 +1,61 @@
+name: Bug report
+description: Something in The Professor doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never attach real BloodHound, SharpHound or tenant exports**, and never paste real domain
+        names, usernames or tenant IDs. Reproduce with a seeded scenario
+        (`professor scenario royal-mint`) or a minimal hand-made file on a `.test` domain.
+        Security issues go to SECURITY.md, not here.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Output of `professor version` (or the release / commit).
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Ingest / cost cards (Rio)
+        - Paths / cuts (Moscow)
+        - Solver / robust mode (The Professor)
+        - Tickets / vetoes / Arturo (Lisbon)
+        - Detections / exports (Denver)
+        - Heist Board UI or API
+        - Public site / in-browser demo
+        - Docker / install
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands, scenario and seed, budget, vetoes.
+      placeholder: |
+        uv run professor plan --scenario royal-mint --budget 11.5
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: env
+    attributes:
+      label: Environment
+      description: OS, Python version, how you installed (Docker, uv, wheel).
+  - type: checkboxes
+    id: data
+    attributes:
+      label: Data
+      options:
+        - label: Everything attached or pasted here is synthetic.
+          required: true

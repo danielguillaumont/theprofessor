@@ -9,71 +9,122 @@
   (bench/RESULTS.md, "Phase 3 gate").
 - **Phase 4**: Denver (31 Sigma rules with samples, KQL), exports, Lisbon change tickets, Bank of
   Spain, threat model, hardened container, public site with Pyodide demo and conformance tests,
-  README, CHANGELOG, release workflow. Version 1.0.0; tag `v1.0.0` (annotated, unsigned) is
-  pushed to the private repo together with `main`. 277 tests, ruff, mypy, both web builds and
+  README, CHANGELOG, release workflow, and launch files (SECURITY.md, CONTRIBUTING.md,
+  CITATION.cff, issue templates, release notes, social preview, demo script). Version 1.0.0;
+  tag `v1.0.0` (annotated, unsigned) points at the launch commit and is pushed to the private
+  repo together with `main`. 277 tests, ruff, mypy, both web builds and
   the Pyodide conformance check pass locally.
 
-## Ready for review
+## Ready for review: go-public checklist
 
-Phase 4 is code-complete. The gate (site live, signed release) is waiting on the publishing
-steps below, which are yours. The demo video is yours too (DECISIONS 30).
+Phase 4 is code-complete, and the repo is ready to go public. The Phase 4 gate (site live,
+signed release) waits on your steps below. The demo video is yours: `docs/demo-script.md` has
+the script, with every number filled in from recorded runs.
 
-### What to look at
-- [ ] **README.md**: pitch, quickstart, benchmarks and safety. Every figure comes from
-      `bench/RESULTS.md` or `bench/results/solvers.json`.
-- [ ] **The site** (`web/src/site/`): all eight §9 sections. Things to try:
-  - Play it: cut steps and watch the re-plans.
-  - Endgame: move the budget slider, turn on Robust at 28.5 h (amber swapped-out DCSync fix),
-    and veto a fix to see the detection ticket with its Sigma rule.
-  - The small note under the Endgame lists the robust budgets.
-- [ ] **One thing to judge.** At 28.5 h the Bank of Spain plan moves exposure only from 95.6%
-      to 95.4%. The plan makes the cheapest routes costlier (Tokyo 1.60 → 1.90, Berlin 6.50
-      → 9.00, Palermo 3.00 → 3.50) more than it cuts principals off. At 57 h exposure drops
-      to 0%. The site shows the real numbers. Check you're happy with how the Endgame copy
-      frames this.
-- [ ] **CHANGELOG.md** (the release notes).
-- [ ] **`.github/workflows/release.yml`** and **`pages.yml`**: both run only on manual dispatch.
-- [ ] **docs/threat-model.md** T9 (supply chain) now describes the release.
-- [ ] **DECISIONS.md** 29–30: site design, robust mode at fewer budgets, the demo video.
-- [ ] **CI** for `v1.0.0` / `main` (Actions tab).
+Pre-launch checks done on 2026-12-01:
+- gitleaks 8.30.1 over the full history (all commits): **no leaks found**.
+- No `private/` files anywhere in history.
+- Every commit uses your GitHub noreply address, and no commit has AI attribution.
 
-### Run it locally
+Tag `v1.0.0` was moved to the launch commit (it was 0b9e43b). See DECISIONS 32.
+
+Do these in order.
+
+### 1. Review
+- [ ] **README.md**:
+  - Pitch, badges, GIF, "Try it in your browser", quickstart, how it works (with the
+    *Harden* explanation), benchmarks, safety, research credits, roadmap (*Contain*, v1.1).
+  - The badges for license and latest release only render once the repo is public and the
+    release exists.
+- [ ] **The Endgame framing** (site and Heist Board):
+  - Mid budgets lead with route cost. For example, at 28.5 h: Tokyo 1.60 → 2.60, Berlin
+    6.50 → 9.00, Palermo 3.00 → 3.50.
+  - At full budget (57 h) the headline is exposure, 95.6% → 0%.
+  - (Earlier I wrote Tokyo 1.60 → 1.90 here. That was the post-veto plan; corrected in
+    DECISIONS 31.)
+- [ ] **`docs/demo-script.md`**: the 5-minute script. Closing line: "Exposure cut from 95.6% to
+      0% with 57 admin-hours… and the tool never touched a single machine."
+- [ ] **SECURITY.md, CONTRIBUTING.md, CITATION.cff, `.github/ISSUE_TEMPLATE/`**,
+      `docs/releases/v1.0.0.md` (release notes) and CHANGELOG.md.
+- [ ] **CITATION.cff authors.** You're listed by your GitHub alias only. Replace it with
+      `given-names` / `family-names` if you want your name there.
+- [ ] **Validate CITATION.cff.** My run of `uvx cffconvert --validate -i CITATION.cff` was
+      blocked by a permission check. I only checked that it parses and has the required keys.
+      Run it yourself, or check the "Cite this repository" box once public.
+- [ ] **`docs/social-preview.png`** (1280×640).
+- [ ] **CI** is green for the latest `main` push (Actions tab).
+
+Run it locally:
 ```bash
 uv sync && (cd web && npm ci)
-docker compose up                                  # Heist Board at http://127.0.0.1:8000
+docker compose up                              # Heist Board at http://127.0.0.1:8000
 # or: (cd web && npm run build) && uv run professor serve --ui web/dist
-cd web && npm run dev:site                         # public site at http://localhost:5174/site.html
-cd web && npm run build:site                       # production build in web/dist-site/
-cd web && npm run conformance                      # site engine vs server, under Pyodide
-uv run pytest tests/conformance -q                 # same check under CPython + recorded-data replay
+cd web && npm run dev:site                     # public site at http://localhost:5174/site.html
+cd web && npm run build:site                   # production build in web/dist-site/
+cd web && npm run conformance                  # site engine vs server, under Pyodide
+uv run pytest tests/conformance -q             # CPython conformance + recorded-data replay
 ```
-To preview the production site, serve `web/dist-site/` over HTTP. Use a server that sends
-`.mjs` as JavaScript; Python's `http.server` on Windows sends `text/plain`, which breaks
-Pyodide. GitHub Pages is fine.
+To preview `web/dist-site/`, use a server that sends `.mjs` as JavaScript. Python's
+`http.server` on Windows sends `text/plain`, which breaks Pyodide. GitHub Pages is fine.
 
-### Publishing (your steps, in this order)
-Before going public: history has no `private/` files, every commit uses your GitHub noreply
-address, and no commit has AI attribution (checked 2026-12-01).
-1. **Make the repo public.** Settings → General → Danger Zone → Change visibility → Public.
-   Or: `gh repo edit danielguillaumont/theprofessor --visibility public --accept-visibility-change-consequences`
-2. **Turn on Pages.** Settings → Pages → Build and deployment → Source: **GitHub Actions**.
-   Then Actions → **Pages** → Run workflow (branch `main`). The site will be at
-   https://danielguillaumont.github.io/theprofessor/ and the CI badge on it will start
-   rendering.
-3. **Signed release.** Actions → **Release** → Run workflow → "Use workflow from": **Tags →
-   v1.0.0**.
-   - It re-runs the checks, builds the wheel, sdist, web UI and site tarballs, writes the
-     CycloneDX SBOMs and `SHA256SUMS`, and signs every asset with Sigstore (a public
-     transparency-log entry).
-   - It then creates the GitHub release `v1.0.0`.
-   - To verify an asset:
-     `python -m sigstore verify github --cert-identity https://github.com/danielguillaumont/theprofessor/.github/workflows/release.yml@refs/tags/v1.0.0 <file>`
-4. **Tell me when these are done.** I'll then:
-   - Tick "Signed release, SBOM".
-   - Record the Phase 4 gate in bench/RESULTS.md.
-   - Add the site link to the README.
-   - Once the video exists, add its link to the README and the site footer, and tick
-     "Threat model, README, 5-minute demo video".
+### 2. Confirm the tag
+```bash
+git fetch --tags --force && git rev-parse v1.0.0^{commit}   # should be the launch commit on main
+```
+
+### 3. Make the repository public
+Settings → General → Danger Zone → Change visibility → Public, or:
+```bash
+gh repo edit danielguillaumont/theprofessor --visibility public --accept-visibility-change-consequences
+```
+
+### 4. Description, homepage and topics (prepared, not run)
+```bash
+gh repo edit danielguillaumont/theprofessor   --description "Attack-path remediation planner for Active Directory and Entra ID. Plans, never executes."   --homepage "https://danielguillaumont.github.io/theprofessor/"   --add-topic bloodhound --add-topic active-directory --add-topic entra-id   --add-topic attack-path --add-topic purple-team --add-topic network-interdiction   --add-topic game-theory --add-topic detection-engineering --add-topic sigma   --add-topic kql --add-topic python --add-topic security-tools
+```
+
+### 5. Social preview
+Settings → General → Social preview → Edit → Upload an image → `docs/social-preview.png`.
+There's no API for this.
+
+### 6. Private vulnerability reporting (SECURITY.md points to it)
+Settings → Security → "Private vulnerability reporting" → Enable, or:
+```bash
+gh api -X PUT repos/danielguillaumont/theprofessor/private-vulnerability-reporting
+```
+
+### 7. GitHub Pages
+Settings → Pages → Build and deployment → Source: **GitHub Actions**. Then run the workflow:
+```bash
+gh workflow run pages.yml --ref main
+gh run watch "$(gh run list --workflow pages.yml --limit 1 --json databaseId --jq '.[0].databaseId')"
+```
+Then open https://danielguillaumont.github.io/theprofessor/. "Play it" starts Python in a
+few seconds. The Endgame slider and Robust toggle work, and the CI badge renders.
+
+### 8. Signed release
+Actions → **Release** → Run workflow → "Use workflow from": **Tags → v1.0.0**, or:
+```bash
+gh workflow run release.yml --ref v1.0.0
+```
+- It re-runs the checks, builds the wheel, sdist, web UI and site tarballs, writes the
+  CycloneDX SBOMs and `SHA256SUMS`, and signs every asset with Sigstore (a public
+  transparency-log entry).
+- It then creates release `v1.0.0` with `docs/releases/v1.0.0.md` as its notes.
+- Verify one asset (see the release notes for the full commands):
+  `python -m sigstore verify github --cert-identity https://github.com/danielguillaumont/theprofessor/.github/workflows/release.yml@refs/tags/v1.0.0 the_professor-1.0.0-py3-none-any.whl`
+
+### 9. Final checks
+- [ ] README badges all render: CI, license, latest release `v1.0.0`, Python 3.12.
+- [ ] The "Try it in your browser" link works.
+- [ ] The release page shows the notes and every asset has a `.sigstore.json`.
+
+### 10. Tell me when it's live
+I'll then:
+- Tick "Signed release, SBOM".
+- Record the Phase 4 gate in bench/RESULTS.md.
+- Once the video exists, add its link to the README and the site footer, and tick
+  "Threat model, README, 5-minute demo video".
 
 ## Open questions (from earlier, still yours)
 - **Double oracle at 100k.** With a 60 s limit it does not converge at 100k, and at full budget
@@ -90,7 +141,7 @@ address, and no commit has AI attribution (checked 2026-12-01).
   reaching Tier Zero on the CE sample data. Exporting from CE and ingesting that JSON matches
   exactly. Reimplementing CE post-processing is not in BUILD_PLAN; tell me if you want it.
 
-Decisions taken on your behalf, and the ones you made, are in DECISIONS.md (latest: 26–30).
+Decisions taken on your behalf, and the ones you made, are in DECISIONS.md (latest: 26–32).
 
 ## Environment notes
 - Docker Desktop is running again (its WSL VM holds about 1.6 GB). Quit it if you need the

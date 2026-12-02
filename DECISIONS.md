@@ -317,3 +317,31 @@ each. Newest at the bottom.
 30. **Demo video.** You will record the 5-minute demo yourself (your decision). The site footer
     has no video link until it exists. BUILD_PLAN keeps "Threat model, README, 5-minute demo
     video" unticked until then. The threat model and README are done.
+
+31. **Endgame framing matches the objective** (your decision). Today's objective, now called
+    *Harden*, maximizes the attackers' cheapest route cost. So below full containment it
+    raises route costs more than it cuts principals off. On Bank of Spain at 28.5 h, Berlin
+    goes 6.50 → 9.00 while exposure only moves 95.6% → 95.4%.
+    - The site and the Heist Board now lead with the cheapest route per persona, with
+      exposure second. They lead with exposure only when it reaches 0% (57 h: 95.6% → 0%).
+    - That full-budget figure is the headline in the README, the release notes and the
+      closing line of `docs/demo-script.md`.
+    - A *Contain* objective (maximize principals cut off within the budget) is on the v1.1
+      roadmap: in the README, the CHANGELOG, and BUILD_PLAN under "Planned for v1.1". It is
+      not started.
+    - Correction: PROGRESS.md earlier quoted Tokyo 1.60 → 1.90 at 28.5 h. That was the plan
+      after vetoing the AZAddMembers fix. The nominal plan gives 1.60 → 2.60.
+
+32. **Launch preparation.**
+    - Added SECURITY.md (GitHub private vulnerability reporting, no email), CONTRIBUTING.md,
+      CITATION.cff, issue templates (bug, feature, cost card or rule; blank issues off), and
+      release notes in `docs/releases/v1.0.0.md`, which the release workflow now uses.
+    - CITATION.cff lists the author by GitHub alias only, because no full name is recorded in
+      the repo. Its references are the papers in docs/research.md; the IJCAI 2025 authors,
+      pages and DOI were taken from the IJCAI proceedings page.
+    - `docs/social-preview.png` (1280×640) was rendered from HTML in the site's style with
+      Courier Prime. It uses abstract art only.
+    - Moved tag `v1.0.0`: it pointed at 0b9e43b, which lacks the launch docs. Nothing had
+      consumed it (private repo, no release), so it now points at the launch commit, and the
+      Release workflow will ship these files.
+    - gitleaks 8.30.1 over the full history found no leaks.

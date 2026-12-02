@@ -1,5 +1,10 @@
 # Changelog
 
+## Planned for v1.1
+
+- A *Contain* objective that maximizes principals cut off from Tier Zero within the budget,
+  next to today's *Harden* objective (maximize the attackers' cheapest route cost).
+
 ## v1.0.0
 
 First release. The Professor plans attack-path remediation for Active Directory and Entra ID

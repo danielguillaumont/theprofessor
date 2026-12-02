@@ -27,7 +27,8 @@ shortest-path interdiction or edge blocking for Active Directory attack graphs.
 - Y. Zhang, M. Ward, H. Nguyen. "Practical Anytime Algorithms for Judicious Partitioning of
   Active Directory Attack Graphs". IJCAI 2024, pp. 7074–7081.
   <https://www.ijcai.org/proceedings/2024/782> (publishes source code and data).
-- "Adaptive Wizard for Removing Cross-Tier Misconfigurations in Active Directory". IJCAI 2025.
+- H. Q. Ngo, M. Guo, H. X. Nguyen. "Adaptive Wizard for Removing Cross-Tier Misconfigurations
+  in Active Directory". IJCAI 2025, pp. 7661–7669. DOI 10.24963/ijcai.2025/852.
   <https://www.ijcai.org/proceedings/2025/852>
 
 ## How The Professor differs

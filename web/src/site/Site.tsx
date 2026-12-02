@@ -31,8 +31,9 @@ function Hero() {
         <p className="tag">Every move planned. Every counter anticipated. Never sets foot inside.</p>
         <p className="lede">
           An attack-path remediation planner for Active Directory and Entra ID. It reads your
-          BloodHound export and tells you which few changes cut the most attack paths, against three
-          kinds of attacker, within the hours you have.
+          BloodHound export and picks the few changes that make attackers' routes to Tier Zero as
+          costly as your admin-hours allow, against three kinds of attacker. With enough hours it
+          cuts every one of them off.
         </p>
         <div className="cta">
           <a className="button" href="#play">Play it</a>
@@ -196,10 +197,12 @@ export function Site() {
       <section>
         <h2>The Endgame</h2>
         <p className="lede">
-          Give the planner a budget in admin-hours and it picks the fixes. Robust mode resamples every
-          cost card and keeps the fixes that stay good. A swapped fix turns amber. Veto a fix and it
-          re-solves with that edge locked. This is the large hybrid scenario: an AD domain synced to
-          Entra ID.
+          Give the planner a budget in admin-hours and it picks the fixes. Today's objective,
+          Harden, maximizes the attackers' cheapest route cost to Tier Zero, so at mid budgets
+          routes get costlier long before principals are cut off. At full budget every principal is
+          cut off. Robust mode resamples every cost card and keeps the fixes that stay good. A
+          swapped fix turns amber. Veto a fix and it re-solves with that edge locked. This is the
+          large hybrid scenario: an AD domain synced to Entra ID.
         </p>
         {endgame ? <EndgameDemo data={endgame} /> : <div className="loading-box">Loading…</div>}
       </section>

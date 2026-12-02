@@ -42,6 +42,8 @@ This file is the source of truth for scope and order of work. Read `CLAUDE.md` f
 
 Out of scope for v1 (do not start): MCP server, AI narrator, drift watch, decoy placement, per-edge success probabilities, any live collection.
 
+Planned for v1.1 (owner's decision, 2026-12-01; do not start in v1): a *Contain* objective that maximizes the number of principals cut off from Tier Zero within the budget, offered next to today's objective, renamed *Harden* (maximize the attackers' cheapest route cost).
+
 ## 4. Repository layout
 
 ```
