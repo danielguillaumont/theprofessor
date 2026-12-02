@@ -6,7 +6,9 @@ message: >-
 title: "The Professor: attack-path remediation planner for Active Directory and Entra ID"
 type: software
 authors:
-  - alias: danielguillaumont
+  - given-names: Daniel
+    family-names: Guillaumont
+    alias: danielguillaumont
 version: 1.0.0
 date-released: "2026-12-01"
 license: Apache-2.0

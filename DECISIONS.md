@@ -336,8 +336,8 @@ each. Newest at the bottom.
     - Added SECURITY.md (GitHub private vulnerability reporting, no email), CONTRIBUTING.md,
       CITATION.cff, issue templates (bug, feature, cost card or rule; blank issues off), and
       release notes in `docs/releases/v1.0.0.md`, which the release workflow now uses.
-    - CITATION.cff lists the author by GitHub alias only, because no full name is recorded in
-      the repo. Its references are the papers in docs/research.md; the IJCAI 2025 authors,
+    - CITATION.cff first listed the author by GitHub alias only, because no full name was
+      recorded in the repo. At your request it now names Daniel Guillaumont, keeping the alias. Its references are the papers in docs/research.md; the IJCAI 2025 authors,
       pages and DOI were taken from the IJCAI proceedings page.
     - `docs/social-preview.png` (1280×640) was rendered from HTML in the site's style with
       Courier Prime. It uses abstract art only.

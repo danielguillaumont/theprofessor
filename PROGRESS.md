@@ -33,7 +33,6 @@ All four gates passed, and the Phase 4 gate is recorded in bench/RESULTS.md.
       image → `docs/social-preview.png`. There's no API for this.
 - [ ] **Record the 5-minute demo video** from `docs/demo-script.md`. Once it exists, tell me
       and I'll link it in the README and the site footer, and tick the last BUILD_PLAN item.
-- [ ] Optional: put your name in `CITATION.cff` instead of the GitHub alias.
 
 ## Open questions (from earlier, still yours)
 - **Double oracle at 100k.** With a 60 s limit it does not converge at 100k, and at full budget
